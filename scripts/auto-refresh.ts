@@ -192,12 +192,18 @@ async function refreshChampions(rows: FeedRow[]): Promise<string[]> {
     const moved = SIG_ANCHORS.filter((a) => old[String(a)] !== curve[String(a)]);
     if (moved.length === 0) continue;
     const swing = Math.max(...moved.map((a) => Math.abs(curve[String(a)]! - (old[String(a)] ?? 0)) / (old[String(a)] || 1)));
-    const big = swing > BHR_REVIEW_THRESHOLD;
+    // A hand-estimated curve (bhrSource "ESTIMATED …": sig-200 anchor plus a
+    // median shape, used when a champion is obtainable before MCOCHUB lists
+    // it) is expected to move by more than the review threshold; the real
+    // curve replaces it without review.
+    const bhrSource = existing._meta?.bhrSource;
+    const estimated = typeof bhrSource === 'string' && bhrSource.startsWith('ESTIMATED');
+    const big = swing > BHR_REVIEW_THRESHOLD && !estimated;
     if (!big || INCLUDE_RISKY) {
       existing.prestige = { ...existing.prestige, rank5: curve };
       existing._meta = { ...existing._meta, bhrSource: `mcochub.insaneskull.com (JSON API, R5 11-anchor curve, refreshed ${today})`, lastVerified: today };
     }
-    const line = `BHR curve for **${existing.name}**: ${moved.length} anchors moved, largest ${(swing * 100).toFixed(1)}% (sig 200: ${old['200'] ?? 'n/a'} → ${curve['200']}).`;
+    const line = `BHR curve for **${existing.name}**: ${moved.length} anchors moved, largest ${(swing * 100).toFixed(1)}% (sig 200: ${old['200'] ?? 'n/a'} → ${curve['200']})${estimated ? '; replaces the estimated curve' : ''}.`;
     (big ? risky : changes).push(line);
   }
 
