@@ -3480,13 +3480,13 @@
       "id": "ghost",
       "name": "Ghost",
       "class": "Tech",
-      "ascendable": false,
+      "ascendable": true,
       "sigCurve": null,
       "tags": [],
       "_meta": {
         "bhrSource": "ESTIMATED — sig 200 anchors from mcoc.gg champions.json on 2026-11-24 (R5 38540, R4 32500); sig curve shape is the median of 2019+ 7★ R5 curves (typically within ~300 BHR, up to ~3% at low sig). Replaced by the MCOCHUB feed curve as soon as it lists the champion.",
-        "lastVerified": "2026-11-24",
-        "ascendableSource": "Kabam Quantum Tangle (2026-11-20): Ghost is not Ascendable at launch; no MCOCHUB badge 2026-11-24"
+        "lastVerified": "2026-11-30",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-11-30); Kabam said not ascendable at the 2026-11-20 launch"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/1/15/Ghost_portrait.png/revision/latest/scale-to-width-down/200?cb=20230824222814",
       "sevenStarReleased": true,
@@ -10855,20 +10855,32 @@
       "id": "star-lord-kitty-pryde",
       "name": "Star-Lord (Kitty Pryde)",
       "class": "Tech",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
-          "0": 1,
-          "200": 1
+          "0": 29910,
+          "20": 32980,
+          "40": 34240,
+          "60": 35280,
+          "80": 36220,
+          "100": 37070,
+          "120": 37870,
+          "140": 38630,
+          "160": 39350,
+          "180": 40040,
+          "200": 40700
         }
       },
       "sigCurve": null,
       "tags": [],
       "_meta": {
-        "bhrSource": "PENDING — announced stub added 2026-11-04 (Kabam Empire of Doom Part One, release announced for 2026-11-12; class per Fandom upcoming list); MCOCHUB feed fills BHR + ascendable and flips sevenStarReleased"
+        "bhrSource": "ESTIMATED — sig 200 anchors from mcoc.gg champions.json on 2026-11-30 (R5 40700, R4 34330); sig curve shape is the median of 2019+ 7★ R5 curves (typically within ~300 BHR, up to ~3% at low sig). Replaced by the MCOCHUB feed curve as soon as it lists the champion.",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-11-30)",
+        "lastVerified": "2026-11-30"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/3/3f/Star-Lord_%28Kitty_Pryde%29_portrait.png/revision/latest/scale-to-width-down/200?cb=20261103065213",
-      "sevenStarReleased": false
+      "sevenStarReleased": true,
+      "released": "2026"
     },
     {
       "id": "star-lord-stellar-forged",

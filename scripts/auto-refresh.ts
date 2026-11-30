@@ -30,7 +30,7 @@ import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fetchRankCurves } from './lib/mcocgg.js';
 import { guideUrl } from './lib/fetch-guide.js';
-import { fetchFeed, findSeedMatch, idFromName, isAscendable, normaliseName, SIG_ANCHORS, type FeedRow } from './lib/mcochub.js';
+import { fetchFeed, fetchIndex, findSeedMatch, idFromName, isAscendable, normaliseName, SIG_ANCHORS, type FeedRow } from './lib/mcochub.js';
 
 const WEEKLY = process.argv.slice(2).includes('--weekly');
 const INCLUDE_RISKY = process.argv.slice(2).includes('--include-risky');
@@ -260,9 +260,26 @@ async function fillMissingR4(): Promise<void> {
 
 // ── Ascension sweep ─────────────────────────────────────────────────────
 
-async function sweepAscendable(rows: FeedRow[]): Promise<void> {
+async function sweepAscendable(feedRows: FeedRow[]): Promise<void> {
   const seed = readSeed();
   const unread: string[] = [];
+  // The feed lags the site: champions obtainable at 7★ before MCOCHUB has
+  // a curve for them (Doom and the Victorious Four in Nov 2026) are only
+  // on the index page. Walk the index when it reads, else fall back to
+  // the feed rows alone.
+  let rows = feedRows;
+  try {
+    const index = await fetchIndex();
+    const seen = new Set(feedRows.map((r) => findSeedMatch(r, seed.champions)?.id).filter(Boolean));
+    const extra = index.filter((r) => {
+      const champ = findSeedMatch(r, seed.champions);
+      return champ && champ.sevenStarReleased !== false && !seen.has(champ.id);
+    });
+    rows = [...feedRows, ...extra];
+    if (extra.length > 0) checked.push(`Ascension sweep: ${extra.length} champion pages not in the prestige feed read from the index (${extra.map((r) => r.name).join(', ')}).`);
+  } catch (e) {
+    notes.push(`MCOCHUB champion index unreadable (${(e as Error).message.slice(0, 80)}); ascension sweep covered the feed only.`);
+  }
   for (const row of rows) {
     const champ = findSeedMatch(row, seed.champions);
     if (!champ || champ.sevenStarReleased === false) continue;
