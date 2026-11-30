@@ -2642,7 +2642,7 @@
     {
       "id": "doctor-doom-stellar-forged",
       "name": "Doctor Doom (Stellar-Forged)",
-      "class": "Cosmic",
+      "class": "Skill",
       "ascendable": false,
       "prestige": {
         "rank5": {
@@ -6323,7 +6323,7 @@
     {
       "id": "magik-stellar-forged",
       "name": "Magik (Stellar-Forged)",
-      "class": "Mutant",
+      "class": "Mystic",
       "ascendable": false,
       "prestige": {
         "rank5": {
