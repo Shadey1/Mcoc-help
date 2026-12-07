@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ChampionClass } from '@prestige-tools/engine';
 import { ClassIcon, classColors } from './class-icon';
 import {
@@ -134,20 +134,40 @@ export function ChampionPortrait({
   // Fandom's CDN drops some requests when a page asks for hundreds of
   // portraits at once. A single error used to swap in the class icon for
   // the rest of the session, so retry a couple of times before giving up.
+  // The <img> stays invisible until it has actually loaded, with the class
+  // icon showing underneath, so a failed attempt waiting for its retry never
+  // shows the browser's broken-image glyph and overflowing alt text.
   const [attempt, setAttempt] = useState(0);
   const [imageFailed, setImageFailed] = useState(false);
-  useEffect(() => {
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const retryTimer = useRef<number | undefined>(undefined);
+  // Reset during render when the URL changes, not in an effect: a mount
+  // effect would run after imgRef and undo a load it had already seen.
+  const [trackedUrl, setTrackedUrl] = useState(portraitUrl);
+  if (trackedUrl !== portraitUrl) {
+    setTrackedUrl(portraitUrl);
     setAttempt(0);
     setImageFailed(false);
-  }, [portraitUrl]);
+    setImageLoaded(false);
+  }
+  useEffect(() => () => window.clearTimeout(retryTimer.current), [portraitUrl]);
   const onImageError = () => {
+    setImageLoaded(false);
     if (attempt >= RETRY_DELAYS_MS.length) {
       setImageFailed(true);
       return;
     }
     const delay = RETRY_DELAYS_MS[attempt]! + Math.random() * 1000;
-    window.setTimeout(() => setAttempt((a) => a + 1), delay);
+    window.clearTimeout(retryTimer.current);
+    retryTimer.current = window.setTimeout(() => setAttempt((a) => a + 1), delay);
   };
+  const onImageLoad = () => setImageLoaded(true);
+  // An image can finish loading from the static HTML before React hydrates
+  // and attaches onLoad; catch that case when the element mounts.
+  const imgRef = useCallback((el: HTMLImageElement | null) => {
+    if (el?.complete && el.naturalWidth > 0) setImageLoaded(true);
+  }, []);
+  const hiddenUntilLoaded: React.CSSProperties = imageLoaded ? {} : { opacity: 0 };
   const src =
     portraitUrl && attempt > 0
       ? `${portraitUrl}${portraitUrl.includes('?') ? '&' : '?'}retry=${attempt}`
@@ -177,23 +197,26 @@ export function ChampionPortrait({
         className={fill ? 'relative w-full' : 'relative inline-block'}
         style={containerStyle}
       >
-        {showImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={src}
-            alt={`${name} portrait`}
-            onError={onImageError}
-            loading="lazy"
-            className="absolute inset-0 w-full h-full"
-            style={{ objectFit: 'cover' }}
-          />
-        ) : (
+        {!imageLoaded && (
           <div
             className="absolute inset-0 flex items-center justify-center"
             style={{ backgroundColor: `${bg}1F` }}
           >
             <ClassIcon klass={klass} size={fill ? 40 : Math.round(size * 0.5)} />
           </div>
+        )}
+        {showImage && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={src}
+            alt={`${name} portrait`}
+            ref={imgRef}
+            onLoad={onImageLoad}
+            onError={onImageError}
+            loading="lazy"
+            className="absolute inset-0 w-full h-full"
+            style={{ objectFit: 'cover', ...hiddenUntilLoaded }}
+          />
         )}
         {showClassOverlay && (
           <div className="absolute bottom-1 right-1 bg-[var(--color-paper)] rounded-full p-0.5 shadow-sm z-10">
@@ -271,10 +294,12 @@ export function ChampionPortrait({
           <img
             src={src}
             alt={`${name} portrait`}
+            ref={imgRef}
+            onLoad={onImageLoad}
             onError={onImageError}
             loading="lazy"
             className={`absolute inset-0 w-full h-full ${popClasses}`}
-            style={imgStyle}
+            style={{ ...imgStyle, ...hiddenUntilLoaded }}
           />
         </div>
       );
@@ -284,11 +309,14 @@ export function ChampionPortrait({
         <img
           src={src}
           alt={`${name} portrait`}
+          ref={imgRef}
+          onLoad={onImageLoad}
           onError={onImageError}
           loading="lazy"
           className={`absolute ${popClasses}`}
           style={{
             ...imgStyle,
+            ...hiddenUntilLoaded,
             top: 0,
             left: PORTRAIT_LEFT_PCT,
             width: PORTRAIT_WIDTH_PCT,
@@ -299,8 +327,9 @@ export function ChampionPortrait({
     }
   }
 
-  // No-image fallback: class icon centered on the backdrop, under the frame.
-  const iconLayer = !showImage && (
+  // Class icon centered on the backdrop, under the frame: the fallback when
+  // there is no image, and the placeholder until the portrait has loaded.
+  const iconLayer = !imageLoaded && (
     <div
       className="absolute flex items-center justify-center"
       style={{
