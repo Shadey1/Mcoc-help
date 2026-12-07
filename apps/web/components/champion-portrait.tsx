@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ChampionClass } from '@prestige-tools/engine';
 import { ClassIcon, classColors } from './class-icon';
 import {
@@ -87,6 +87,8 @@ type ChampionPortraitProps = {
   hoverPop?: boolean;
 };
 
+const RETRY_DELAYS_MS = [1500, 5000];
+
 const FRAME_SRC: Record<Exclude<Rarity, null>, string> = {
   '7-star': '/frames/t7.png',
   'unreleased': '/frames/t6.png',
@@ -129,7 +131,27 @@ export function ChampionPortrait({
   clipToFrame = false,
   hoverPop = false,
 }: ChampionPortraitProps) {
+  // Fandom's CDN drops some requests when a page asks for hundreds of
+  // portraits at once. A single error used to swap in the class icon for
+  // the rest of the session, so retry a couple of times before giving up.
+  const [attempt, setAttempt] = useState(0);
   const [imageFailed, setImageFailed] = useState(false);
+  useEffect(() => {
+    setAttempt(0);
+    setImageFailed(false);
+  }, [portraitUrl]);
+  const onImageError = () => {
+    if (attempt >= RETRY_DELAYS_MS.length) {
+      setImageFailed(true);
+      return;
+    }
+    const delay = RETRY_DELAYS_MS[attempt]! + Math.random() * 1000;
+    window.setTimeout(() => setAttempt((a) => a + 1), delay);
+  };
+  const src =
+    portraitUrl && attempt > 0
+      ? `${portraitUrl}${portraitUrl.includes('?') ? '&' : '?'}retry=${attempt}`
+      : portraitUrl ?? undefined;
   const showImage = portraitUrl && !imageFailed;
   const hasFrame = rarity !== null;
 
@@ -158,9 +180,9 @@ export function ChampionPortrait({
         {showImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={portraitUrl}
+            src={src}
             alt={`${name} portrait`}
-            onError={() => setImageFailed(true)}
+            onError={onImageError}
             loading="lazy"
             className="absolute inset-0 w-full h-full"
             style={{ objectFit: 'cover' }}
@@ -247,9 +269,9 @@ export function ChampionPortrait({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={portraitUrl}
+            src={src}
             alt={`${name} portrait`}
-            onError={() => setImageFailed(true)}
+            onError={onImageError}
             loading="lazy"
             className={`absolute inset-0 w-full h-full ${popClasses}`}
             style={imgStyle}
@@ -260,9 +282,9 @@ export function ChampionPortrait({
       portraitLayer = (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={portraitUrl}
+          src={src}
           alt={`${name} portrait`}
-          onError={() => setImageFailed(true)}
+          onError={onImageError}
           loading="lazy"
           className={`absolute ${popClasses}`}
           style={{
