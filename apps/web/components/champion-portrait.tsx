@@ -1,8 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ChampionClass } from '@prestige-tools/engine';
 import { ClassIcon, classColors } from './class-icon';
+import { usePortraitLoad } from '../lib/use-portrait-load';
 import {
   BOTTOM_FADE_MASK,
   BOTTOM_FADE_MIN_SIZE_PX,
@@ -87,8 +87,6 @@ type ChampionPortraitProps = {
   hoverPop?: boolean;
 };
 
-const RETRY_DELAYS_MS = [1500, 5000];
-
 const FRAME_SRC: Record<Exclude<Rarity, null>, string> = {
   '7-star': '/frames/t7.png',
   'unreleased': '/frames/t6.png',
@@ -131,48 +129,19 @@ export function ChampionPortrait({
   clipToFrame = false,
   hoverPop = false,
 }: ChampionPortraitProps) {
-  // Fandom's CDN drops some requests when a page asks for hundreds of
-  // portraits at once. A single error used to swap in the class icon for
-  // the rest of the session, so retry a couple of times before giving up.
-  // The <img> stays invisible until it has actually loaded, with the class
-  // icon showing underneath, so a failed attempt waiting for its retry never
-  // shows the browser's broken-image glyph and overflowing alt text.
-  const [attempt, setAttempt] = useState(0);
-  const [imageFailed, setImageFailed] = useState(false);
-  const [imageLoaded, setImageLoaded] = useState(false);
-  const retryTimer = useRef<number | undefined>(undefined);
-  // Reset during render when the URL changes, not in an effect: a mount
-  // effect would run after imgRef and undo a load it had already seen.
-  const [trackedUrl, setTrackedUrl] = useState(portraitUrl);
-  if (trackedUrl !== portraitUrl) {
-    setTrackedUrl(portraitUrl);
-    setAttempt(0);
-    setImageFailed(false);
-    setImageLoaded(false);
-  }
-  useEffect(() => () => window.clearTimeout(retryTimer.current), [portraitUrl]);
-  const onImageError = () => {
-    setImageLoaded(false);
-    if (attempt >= RETRY_DELAYS_MS.length) {
-      setImageFailed(true);
-      return;
-    }
-    const delay = RETRY_DELAYS_MS[attempt]! + Math.random() * 1000;
-    window.clearTimeout(retryTimer.current);
-    retryTimer.current = window.setTimeout(() => setAttempt((a) => a + 1), delay);
-  };
-  const onImageLoad = () => setImageLoaded(true);
-  // An image can finish loading from the static HTML before React hydrates
-  // and attaches onLoad; catch that case when the element mounts.
-  const imgRef = useCallback((el: HTMLImageElement | null) => {
-    if (el?.complete && el.naturalWidth > 0) setImageLoaded(true);
-  }, []);
+  // Requests are queued, throttled and retried in usePortraitLoad. The <img>
+  // stays invisible until it has actually loaded, with the class icon
+  // showing underneath, so a failed attempt never shows the browser's
+  // broken-image glyph and overflowing alt text.
+  const {
+    containerRef,
+    src,
+    loaded: imageLoaded,
+    onLoad: onImageLoad,
+    onError: onImageError,
+  } = usePortraitLoad(portraitUrl);
   const hiddenUntilLoaded: React.CSSProperties = imageLoaded ? {} : { opacity: 0 };
-  const src =
-    portraitUrl && attempt > 0
-      ? `${portraitUrl}${portraitUrl.includes('?') ? '&' : '?'}retry=${attempt}`
-      : portraitUrl ?? undefined;
-  const showImage = portraitUrl && !imageFailed;
+  const showImage = src !== undefined;
   const hasFrame = rarity !== null;
 
   // Bottom fade applies at card sizes only. Heuristic: skip when an explicit
@@ -196,6 +165,7 @@ export function ChampionPortrait({
       <div
         className={fill ? 'relative w-full' : 'relative inline-block'}
         style={containerStyle}
+        ref={containerRef}
       >
         {!imageLoaded && (
           <div
@@ -210,10 +180,8 @@ export function ChampionPortrait({
           <img
             src={src}
             alt={`${name} portrait`}
-            ref={imgRef}
             onLoad={onImageLoad}
             onError={onImageError}
-            loading="lazy"
             className="absolute inset-0 w-full h-full"
             style={{ objectFit: 'cover', ...hiddenUntilLoaded }}
           />
@@ -294,10 +262,8 @@ export function ChampionPortrait({
           <img
             src={src}
             alt={`${name} portrait`}
-            ref={imgRef}
             onLoad={onImageLoad}
             onError={onImageError}
-            loading="lazy"
             className={`absolute inset-0 w-full h-full ${popClasses}`}
             style={{ ...imgStyle, ...hiddenUntilLoaded }}
           />
@@ -309,10 +275,8 @@ export function ChampionPortrait({
         <img
           src={src}
           alt={`${name} portrait`}
-          ref={imgRef}
           onLoad={onImageLoad}
           onError={onImageError}
-          loading="lazy"
           className={`absolute ${popClasses}`}
           style={{
             ...imgStyle,
@@ -353,7 +317,7 @@ export function ChampionPortrait({
     .join(' ');
 
   return (
-    <div className={containerClasses} style={containerStyle}>
+    <div ref={containerRef} className={containerClasses} style={containerStyle}>
       {backdrop}
       {iconLayer}
       {frameLayer}
