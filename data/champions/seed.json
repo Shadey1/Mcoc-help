@@ -2640,9 +2640,28 @@
       }
     },
     {
+      "id": "doctor-doom-doomsday",
+      "name": "Doctor Doom (Doomsday)",
+      "class": "Science",
+      "ascendable": false,
+      "prestige": {
+        "rank5": {
+          "0": 1,
+          "200": 1
+        }
+      },
+      "sigCurve": null,
+      "tags": [],
+      "_meta": {
+        "bhrSource": "PENDING — auto-added stub from Fandom on 2026-12-07; backfill BHR + ascendable before flipping sevenStarReleased"
+      },
+      "portraitUrl": null,
+      "sevenStarReleased": false
+    },
+    {
       "id": "doctor-doom-stellar-forged",
       "name": "Doctor Doom (Stellar-Forged)",
-      "class": "Cosmic",
+      "class": "Skill",
       "ascendable": false,
       "prestige": {
         "rank5": {
@@ -6323,7 +6342,7 @@
     {
       "id": "magik-stellar-forged",
       "name": "Magik (Stellar-Forged)",
-      "class": "Mutant",
+      "class": "Mystic",
       "ascendable": false,
       "prestige": {
         "rank5": {
