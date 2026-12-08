@@ -2640,6 +2640,25 @@
       }
     },
     {
+      "id": "doctor-doom-doomsday",
+      "name": "Doctor Doom (Doomsday)",
+      "class": "Science",
+      "ascendable": false,
+      "prestige": {
+        "rank5": {
+          "0": 1,
+          "200": 1
+        }
+      },
+      "sigCurve": null,
+      "tags": [],
+      "_meta": {
+        "bhrSource": "PENDING — stub from Fandom's upcoming list, added 2026-12-08 (bot found it 2026-12-07 but a flaky test blocked the ship); MCOCHUB feed fills BHR + ascendable and flips sevenStarReleased"
+      },
+      "portraitUrl": null,
+      "sevenStarReleased": false
+    },
+    {
       "id": "doctor-doom-stellar-forged",
       "name": "Doctor Doom (Stellar-Forged)",
       "class": "Cosmic",

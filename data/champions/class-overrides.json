@@ -3,10 +3,14 @@
   "_format": "Keys are champion IDs from seed.json. Values are one of: Mutant, Skill, Science, Mystic, Cosmic, Tech. Each entry can optionally include a reason for why the override exists, stored under \"_reasons\" — not used by the script, just documentation.",
   "overrides": {
     "maestro": "Cosmic",
-    "spider-woman": "Science"
+    "spider-woman": "Science",
+    "doctor-doom-stellar-forged": "Cosmic",
+    "magik-stellar-forged": "Mutant"
   },
   "_reasons": {
     "maestro": "Fandom infobox returns 'Combined' from disambiguation/recombination page. In-game class confirmed Cosmic.",
-    "spider-woman": "Fandom page exists but has no |class= field in the infobox. In-game class confirmed Science."
+    "spider-woman": "Fandom page exists but has no |class= field in the infobox. In-game class confirmed Science.",
+    "doctor-doom-stellar-forged": "Stellar-Forged variant is deliberately a different class from the base champion; Fandom keeps listing the wrong one. Class confirmed by Dave 2026-12-08.",
+    "magik-stellar-forged": "Stellar-Forged variant is deliberately a different class from the base champion; Fandom keeps listing the wrong one. Class confirmed by Dave 2026-12-08."
   }
 }
