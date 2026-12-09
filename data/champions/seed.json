@@ -782,8 +782,8 @@
       "sigCurve": null,
       "tags": [],
       "_meta": {
-        "bhrSource": "ESTIMATED — sig 200 anchors from mcoc.gg champions.json on 2026-11-24 (R5 39900, R4 33620); sig curve shape is the median of 2019+ 7★ R5 curves (typically within ~300 BHR, up to ~3% at low sig). Replaced by the MCOCHUB feed curve as soon as it lists the champion.",
-        "lastVerified": "2026-11-24",
+        "bhrSource": "mcochub.insaneskull.com (JSON API, R5 11-anchor curve, refreshed 2026-12-09)",
+        "lastVerified": "2026-12-09",
         "ascendableSource": "Kabam November 2026 calendar: Beast joins the Ascension Roster via the Beast Double Track Event (2026-11-04 to 2027-01-27); MCOCHUB Ascendable badge 2026-11-24"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/c/c5/Beast_portrait.png/revision/latest/scale-to-width-down/200?cb=20160721192517",
@@ -791,16 +791,16 @@
       "released": "2015",
       "prestige": {
         "rank5": {
-          "0": 29320,
-          "20": 32330,
-          "40": 33560,
-          "60": 34590,
-          "80": 35510,
-          "100": 36340,
-          "120": 37130,
-          "140": 37870,
-          "160": 38570,
-          "180": 39250,
+          "0": 27620,
+          "20": 32780,
+          "40": 33930,
+          "60": 34900,
+          "80": 35760,
+          "100": 36550,
+          "120": 37290,
+          "140": 37990,
+          "160": 38650,
+          "180": 39290,
           "200": 39900
         }
       }
@@ -2616,8 +2616,8 @@
       "sigCurve": null,
       "tags": [],
       "_meta": {
-        "bhrSource": "ESTIMATED — sig 200 anchors from mcoc.gg champions.json on 2026-11-24 (R5 40150, R4 33880); sig curve shape is the median of 2019+ 7★ R5 curves (typically within ~300 BHR, up to ~3% at low sig). Replaced by the MCOCHUB feed curve as soon as it lists the champion.",
-        "lastVerified": "2026-11-24",
+        "bhrSource": "mcochub.insaneskull.com (JSON API, R5 11-anchor curve, refreshed 2026-12-09)",
+        "lastVerified": "2026-12-09",
         "ascendableSource": "Kabam 7-Star Doom Pieces and Ascension (2026-11-02): A1 via Von Doom Armory talismans, A2 via offers, A3/A4 top Reclamation War ranks; MCOCHUB Ascendable badge 2026-11-24"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/e/e7/Doctor_Doom_portrait.png/revision/latest/scale-to-width-down/200?cb=20230824214057",
@@ -2625,16 +2625,16 @@
       "released": "2019",
       "prestige": {
         "rank5": {
-          "0": 29510,
-          "20": 32540,
-          "40": 33770,
-          "60": 34810,
-          "80": 35730,
-          "100": 36570,
-          "120": 37360,
-          "140": 38110,
-          "160": 38810,
-          "180": 39500,
+          "0": 30020,
+          "20": 33090,
+          "40": 34240,
+          "60": 35200,
+          "80": 36050,
+          "100": 36830,
+          "120": 37570,
+          "140": 38260,
+          "160": 38920,
+          "180": 39540,
           "200": 40150
         }
       }
@@ -2643,39 +2643,65 @@
       "id": "doctor-doom-doomsday",
       "name": "Doctor Doom (Doomsday)",
       "class": "Science",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
-          "0": 1,
-          "200": 1
+          "0": 29620,
+          "20": 32550,
+          "40": 33790,
+          "60": 34820,
+          "80": 35750,
+          "100": 36600,
+          "120": 37390,
+          "140": 38130,
+          "160": 38850,
+          "180": 39530,
+          "200": 40180
         }
       },
       "sigCurve": null,
       "tags": [],
       "_meta": {
-        "bhrSource": "PENDING — stub from Fandom's upcoming list, added 2026-12-08 (bot found it 2026-12-07 but a flaky test blocked the ship); MCOCHUB feed fills BHR + ascendable and flips sevenStarReleased"
+        "bhrSource": "mcochub.insaneskull.com (JSON API, R5 11-anchor curve, refreshed 2026-12-09)",
+        "lastVerified": "2026-12-09",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-09)",
+        "addedBy": "auto-refresh 2026-12-09"
       },
-      "portraitUrl": null,
-      "sevenStarReleased": false
+      "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/f/f0/Doctor_Doom_%28Doomsday%29_portrait.png/revision/latest/scale-to-width-down/200?cb=20261208090443",
+      "sevenStarReleased": true,
+      "released": "2026"
     },
     {
       "id": "doctor-doom-stellar-forged",
       "name": "Doctor Doom (Stellar-Forged)",
       "class": "Cosmic",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
-          "0": 1,
-          "200": 1
+          "0": 28910,
+          "20": 32740,
+          "40": 33950,
+          "60": 34960,
+          "80": 35860,
+          "100": 36690,
+          "120": 37460,
+          "140": 38200,
+          "160": 38890,
+          "180": 39560,
+          "200": 40200
         }
       },
       "sigCurve": null,
       "tags": [],
       "_meta": {
-        "bhrSource": "PENDING — announced stub added 2026-11-04 (end reward of the Stellar-Forged chase, Kabam Empire of Doom; Fandom upcoming list has no class yet, Cosmic per community chase guides — the weekly Fandom class refresh will correct it); MCOCHUB feed fills BHR + ascendable and flips sevenStarReleased"
+        "bhrSource": "mcochub.insaneskull.com (JSON API, R5 11-anchor curve, refreshed 2026-12-09)",
+        "lastVerified": "2026-12-09",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-09)",
+        "addedBy": "auto-refresh 2026-12-09"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/9/9a/Doctor_Doom_%28Stellar-Forged%29_portrait.png/revision/latest/scale-to-width-down/200?cb=20261103065110",
-      "sevenStarReleased": false
+      "sevenStarReleased": true,
+      "released": "2026"
     },
     {
       "id": "doctor-octopus",
@@ -3503,8 +3529,8 @@
       "sigCurve": null,
       "tags": [],
       "_meta": {
-        "bhrSource": "ESTIMATED — sig 200 anchors from mcoc.gg champions.json on 2026-11-24 (R5 38540, R4 32500); sig curve shape is the median of 2019+ 7★ R5 curves (typically within ~300 BHR, up to ~3% at low sig). Replaced by the MCOCHUB feed curve as soon as it lists the champion.",
-        "lastVerified": "2026-11-30",
+        "bhrSource": "mcochub.insaneskull.com (JSON API, R5 11-anchor curve, refreshed 2026-12-09)",
+        "lastVerified": "2026-12-09",
         "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-11-30); Kabam said not ascendable at the 2026-11-20 launch"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/1/15/Ghost_portrait.png/revision/latest/scale-to-width-down/200?cb=20230824222814",
@@ -3512,15 +3538,15 @@
       "released": "2018",
       "prestige": {
         "rank5": {
-          "0": 28320,
-          "20": 31230,
-          "40": 32420,
-          "60": 33410,
-          "80": 34290,
-          "100": 35100,
-          "120": 35860,
-          "140": 36580,
-          "160": 37260,
+          "0": 28410,
+          "20": 31210,
+          "40": 32400,
+          "60": 33400,
+          "80": 34280,
+          "100": 35090,
+          "120": 35850,
+          "140": 36570,
+          "160": 37250,
           "180": 37910,
           "200": 38540
         }
@@ -4205,15 +4231,33 @@
       "id": "hercules",
       "name": "Hercules",
       "class": "Cosmic",
-      "ascendable": false,
+      "ascendable": true,
       "sigCurve": null,
       "tags": [],
       "_meta": {
-        "bhrSource": "partner-only stub — not yet released at 7★",
-        "lastVerified": "2026-06-10"
+        "bhrSource": "mcochub.insaneskull.com (JSON API, R5 11-anchor curve, refreshed 2026-12-09)",
+        "lastVerified": "2026-12-09",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-09)",
+        "addedBy": "auto-refresh 2026-12-09"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/0/06/Hercules_portrait.png/revision/latest/scale-to-width-down/200?cb=20210710214126",
-      "sevenStarReleased": false
+      "sevenStarReleased": true,
+      "prestige": {
+        "rank5": {
+          "0": 29590,
+          "20": 31860,
+          "40": 33110,
+          "60": 34150,
+          "80": 35070,
+          "100": 35920,
+          "120": 36720,
+          "140": 37470,
+          "160": 38180,
+          "180": 38860,
+          "200": 39520
+        }
+      },
+      "released": "2026"
     },
     {
       "id": "high-evolutionary",
@@ -4632,25 +4676,25 @@
       "ascendable": true,
       "prestige": {
         "rank5": {
-          "0": 29020,
-          "20": 32000,
-          "40": 33220,
-          "60": 34240,
-          "80": 35140,
-          "100": 35970,
-          "120": 36750,
-          "140": 37480,
-          "160": 38180,
-          "180": 38850,
+          "0": 29220,
+          "20": 31960,
+          "40": 33180,
+          "60": 34200,
+          "80": 35120,
+          "100": 35950,
+          "120": 36730,
+          "140": 37470,
+          "160": 38170,
+          "180": 38840,
           "200": 39490
         }
       },
       "sigCurve": null,
       "tags": [],
       "_meta": {
-        "bhrSource": "ESTIMATED — sig 200 anchors from mcoc.gg champions.json on 2026-11-24 (R5 39490, R4 33290); sig curve shape is the median of 2019+ 7★ R5 curves (typically within ~300 BHR, up to ~3% at low sig). Replaced by the MCOCHUB feed curve as soon as it lists the champion.",
+        "bhrSource": "mcochub.insaneskull.com (JSON API, R5 11-anchor curve, refreshed 2026-12-09)",
         "ascendableSource": "Kabam 7-Star Doom Pieces and Ascension (2026-11-02): Victorious 4 Ascension Tokens in the Von Doom Armory (A2); MCOCHUB Ascendable badge 2026-11-24",
-        "lastVerified": "2026-11-24"
+        "lastVerified": "2026-12-09"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/0/08/Human_Torch_%28Victorious%29_portrait.png/revision/latest/scale-to-width-down/200?cb=20261103065227",
       "sevenStarReleased": true,
@@ -4853,25 +4897,25 @@
       "ascendable": true,
       "prestige": {
         "rank5": {
-          "0": 29020,
-          "20": 31990,
-          "40": 33210,
-          "60": 34230,
-          "80": 35130,
-          "100": 35960,
-          "120": 36740,
-          "140": 37470,
-          "160": 38170,
-          "180": 38840,
+          "0": 29210,
+          "20": 31950,
+          "40": 33170,
+          "60": 34190,
+          "80": 35100,
+          "100": 35940,
+          "120": 36720,
+          "140": 37460,
+          "160": 38160,
+          "180": 38830,
           "200": 39480
         }
       },
       "sigCurve": null,
       "tags": [],
       "_meta": {
-        "bhrSource": "ESTIMATED — sig 200 anchors from mcoc.gg champions.json on 2026-11-24 (R5 39480, R4 33280); sig curve shape is the median of 2019+ 7★ R5 curves (typically within ~300 BHR, up to ~3% at low sig). Replaced by the MCOCHUB feed curve as soon as it lists the champion.",
+        "bhrSource": "mcochub.insaneskull.com (JSON API, R5 11-anchor curve, refreshed 2026-12-09)",
         "ascendableSource": "Kabam 7-Star Doom Pieces and Ascension (2026-11-02): Victorious 4 Ascension Tokens in the Von Doom Armory (A2); MCOCHUB Ascendable badge 2026-11-24",
-        "lastVerified": "2026-11-24"
+        "lastVerified": "2026-12-09"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/5/55/Invisible_Woman_%28Victorious%29_portrait.png/revision/latest/scale-to-width-down/200?cb=20261103065239",
       "sevenStarReleased": true,
@@ -6777,25 +6821,25 @@
       "ascendable": true,
       "prestige": {
         "rank5": {
-          "0": 29020,
-          "20": 32000,
-          "40": 33220,
-          "60": 34240,
-          "80": 35140,
-          "100": 35970,
-          "120": 36750,
-          "140": 37480,
-          "160": 38180,
-          "180": 38850,
+          "0": 29220,
+          "20": 31960,
+          "40": 33180,
+          "60": 34200,
+          "80": 35120,
+          "100": 35950,
+          "120": 36730,
+          "140": 37470,
+          "160": 38170,
+          "180": 38840,
           "200": 39490
         }
       },
       "sigCurve": null,
       "tags": [],
       "_meta": {
-        "bhrSource": "ESTIMATED — sig 200 anchors from mcoc.gg champions.json on 2026-11-24 (R5 39490, R4 33290); sig curve shape is the median of 2019+ 7★ R5 curves (typically within ~300 BHR, up to ~3% at low sig). Replaced by the MCOCHUB feed curve as soon as it lists the champion.",
+        "bhrSource": "mcochub.insaneskull.com (JSON API, R5 11-anchor curve, refreshed 2026-12-09)",
         "ascendableSource": "Kabam 7-Star Doom Pieces and Ascension (2026-11-02): Victorious 4 Ascension Tokens in the Von Doom Armory (A2); MCOCHUB Ascendable badge 2026-11-24",
-        "lastVerified": "2026-11-24"
+        "lastVerified": "2026-12-09"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/b/b7/Mister_Fantastic_%28Victorious%29_portrait.png/revision/latest/scale-to-width-down/200?cb=20261103065259",
       "sevenStarReleased": true,
@@ -10877,25 +10921,25 @@
       "ascendable": true,
       "prestige": {
         "rank5": {
-          "0": 29910,
-          "20": 32980,
-          "40": 34240,
-          "60": 35280,
-          "80": 36220,
-          "100": 37070,
-          "120": 37870,
-          "140": 38630,
-          "160": 39350,
-          "180": 40040,
+          "0": 29220,
+          "20": 33160,
+          "40": 34390,
+          "60": 35410,
+          "80": 36320,
+          "100": 37160,
+          "120": 37940,
+          "140": 38680,
+          "160": 39380,
+          "180": 40050,
           "200": 40700
         }
       },
       "sigCurve": null,
       "tags": [],
       "_meta": {
-        "bhrSource": "ESTIMATED — sig 200 anchors from mcoc.gg champions.json on 2026-11-30 (R5 40700, R4 34330); sig curve shape is the median of 2019+ 7★ R5 curves (typically within ~300 BHR, up to ~3% at low sig). Replaced by the MCOCHUB feed curve as soon as it lists the champion.",
+        "bhrSource": "mcochub.insaneskull.com (JSON API, R5 11-anchor curve, refreshed 2026-12-09)",
         "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-11-30)",
-        "lastVerified": "2026-11-30"
+        "lastVerified": "2026-12-09"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/3/3f/Star-Lord_%28Kitty_Pryde%29_portrait.png/revision/latest/scale-to-width-down/200?cb=20261103065213",
       "sevenStarReleased": true,
@@ -11728,25 +11772,25 @@
       "ascendable": true,
       "prestige": {
         "rank5": {
-          "0": 29010,
-          "20": 31990,
-          "40": 33200,
-          "60": 34220,
-          "80": 35120,
-          "100": 35950,
-          "120": 36730,
-          "140": 37460,
-          "160": 38160,
-          "180": 38830,
+          "0": 29230,
+          "20": 31930,
+          "40": 33160,
+          "60": 34180,
+          "80": 35090,
+          "100": 35930,
+          "120": 36710,
+          "140": 37450,
+          "160": 38150,
+          "180": 38820,
           "200": 39470
         }
       },
       "sigCurve": null,
       "tags": [],
       "_meta": {
-        "bhrSource": "ESTIMATED — sig 200 anchors from mcoc.gg champions.json on 2026-11-24 (R5 39470, R4 33270); sig curve shape is the median of 2019+ 7★ R5 curves (typically within ~300 BHR, up to ~3% at low sig). Replaced by the MCOCHUB feed curve as soon as it lists the champion.",
+        "bhrSource": "mcochub.insaneskull.com (JSON API, R5 11-anchor curve, refreshed 2026-12-09)",
         "ascendableSource": "Kabam 7-Star Doom Pieces and Ascension (2026-11-02): Victorious 4 Ascension Tokens in the Von Doom Armory (A2); MCOCHUB Ascendable badge 2026-11-24",
-        "lastVerified": "2026-11-24"
+        "lastVerified": "2026-12-09"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/1/14/Thing_%28Victorious%29_portrait.png/revision/latest/scale-to-width-down/200?cb=20261103065308",
       "sevenStarReleased": true,
