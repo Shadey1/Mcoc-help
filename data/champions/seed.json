@@ -470,7 +470,7 @@
       "id": "apocalypse",
       "name": "Apocalypse",
       "class": "Mutant",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 28870,
@@ -503,7 +503,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/0/01/Apocalypse_portrait.png/revision/latest/scale-to-width-down/200?cb=20200901193052",
@@ -1321,7 +1321,7 @@
       "id": "bullseye",
       "name": "Bullseye",
       "class": "Skill",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 27280,
@@ -1354,7 +1354,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/8/8a/Bullseye_portrait.png/revision/latest/scale-to-width-down/200?cb=20240205233403",
@@ -2392,7 +2392,7 @@
       "id": "dazzler",
       "name": "Dazzler",
       "class": "Mutant",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 28410,
@@ -2425,7 +2425,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/7/72/Dazzler_portrait.png/revision/latest/scale-to-width-down/200?cb=20250120125053",
@@ -3013,7 +3013,7 @@
       "id": "ebony-maw",
       "name": "Ebony Maw",
       "class": "Mystic",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 28770,
@@ -3046,7 +3046,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcochub.insaneskull.com (11-anchor R5 curve, refreshed 2026-08-07)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-08-07"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/9/99/Ebony_Maw_portrait.png/revision/latest/scale-to-width-down/200?cb=20230824212927",
@@ -3349,7 +3349,7 @@
       "id": "galan",
       "name": "Galan",
       "class": "Cosmic",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 29400,
@@ -3382,7 +3382,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/5/5c/Galan_portrait.png/revision/latest/scale-to-width-down/200?cb=20220817213037",
@@ -4806,7 +4806,7 @@
       "id": "imperiosa",
       "name": "Imperiosa",
       "class": "Cosmic",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 28850,
@@ -4839,7 +4839,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/5/52/Imperiosa_portrait.png/revision/latest/scale-to-width-down/200?cb=20251209075344",
@@ -5143,7 +5143,7 @@
       "id": "isophyne",
       "name": "Isophyne",
       "class": "Mystic",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 29160,
@@ -5176,7 +5176,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/5/59/Isophyne_portrait.png/revision/latest/scale-to-width-down/200?cb=20241217032559",
@@ -5319,7 +5319,7 @@
       "id": "jessica-jones",
       "name": "Jessica Jones",
       "class": "Science",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 28230,
@@ -5352,7 +5352,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/b/b0/Jessica_Jones_portrait.png/revision/latest/scale-to-width-down/200?cb=20221209145832",
@@ -6211,7 +6211,7 @@
       "id": "lumatrix",
       "name": "Lumatrix",
       "class": "Skill",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 29140,
@@ -6244,7 +6244,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/9/98/Lumatrix_portrait.png/revision/latest/scale-to-width-down/200?cb=20250408214026",
@@ -6552,7 +6552,7 @@
       "id": "mantis",
       "name": "Mantis",
       "class": "Skill",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 29500,
@@ -6585,7 +6585,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/e/e8/Mantis_portrait.png/revision/latest/scale-to-width-down/200?cb=20221209150046",
@@ -8881,7 +8881,7 @@
       "id": "rintrah",
       "name": "Rintrah",
       "class": "Mystic",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 28880,
@@ -8914,7 +8914,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/4/43/Rintrah_portrait.png/revision/latest/scale-to-width-down/200?cb=20220505220651",
@@ -9437,7 +9437,7 @@
       "id": "sentinel",
       "name": "Sentinel",
       "class": "Tech",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 28830,
@@ -9470,7 +9470,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/4/4d/Sentinel_portrait.png/revision/latest/scale-to-width-down/200?cb=20180401181725",
@@ -9789,7 +9789,7 @@
       "id": "shocker",
       "name": "Shocker",
       "class": "Tech",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 29120,
@@ -9822,7 +9822,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/e/e0/Shocker_portrait.png/revision/latest/scale-to-width-down/200?cb=20230824215709",
@@ -10067,7 +10067,7 @@
       "id": "solvarch",
       "name": "Solvarch",
       "class": "Tech",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 29010,
@@ -10100,7 +10100,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/7/7b/Solvarch_portrait.png/revision/latest/scale-to-width-down/200?cb=20250904111720",
@@ -11169,7 +11169,7 @@
       "id": "super-skrull",
       "name": "Super-Skrull",
       "class": "Cosmic",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 29050,
@@ -11202,7 +11202,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/5/56/Super-Skrull_portrait.png/revision/latest/scale-to-width-down/200?cb=20210201180429",
@@ -11725,7 +11725,7 @@
       "id": "thing",
       "name": "Thing",
       "class": "Science",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 28680,
@@ -11758,7 +11758,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/b/b1/Thing_portrait.png/revision/latest/scale-to-width-down/200?cb=20190111151819",
@@ -12501,7 +12501,7 @@
       "id": "void",
       "name": "Void",
       "class": "Science",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 28300,
@@ -12534,7 +12534,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/4/47/Void_portrait.png/revision/latest/scale-to-width-down/200?cb=20180106181633",
@@ -12909,7 +12909,7 @@
       "id": "wolverine-weapon-x",
       "name": "Wolverine (Weapon X)",
       "class": "Mutant",
-      "ascendable": false,
+      "ascendable": true,
       "prestige": {
         "rank5": {
           "0": 28360,
@@ -12942,7 +12942,7 @@
       "tags": [],
       "_meta": {
         "bhrSource": "mcoc.gg per-rank curves (R4 + R5 11-anchor, refreshed 2026-06-03)",
-        "ascendableSource": "non-ascendable per mcoc.gg",
+        "ascendableSource": "mcochub.insaneskull.com (Ascendable badge, verified 2026-12-14)",
         "lastVerified": "2026-06-03"
       },
       "portraitUrl": "https://static.wikia.nocookie.net/marvel-contestofchampions/images/d/dc/Wolverine_%28Weapon_X%29_portrait.png/revision/latest/scale-to-width-down/200?cb=20170214002124",

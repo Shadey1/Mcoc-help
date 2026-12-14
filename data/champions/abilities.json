@@ -1,7 +1,7 @@
 {
   "version": "1",
   "source": "MCOCHUB (https://mcochub.insaneskull.com)",
-  "lastImported": "2026-11-30",
+  "lastImported": "2026-12-14",
   "champions": {
     "abomination-immortal": {
       "source": {
@@ -1348,7 +1348,8 @@
           "title": "SURVIVAL OF THE FITTEST",
           "trigger": "",
           "lines": [
-            "When Apocalypse doesn’t participate in a fight he enters his Rejuvenation Chamber to slumber. At the start of his next fight, he Regenerates 13882.2 health for each fight his teammates won while he slumbered. This can stack up to 2 times."
+            "When Apocalypse doesn’t participate in a fight he enters his Rejuvenation Chamber to slumber. At the start of his next fight, he Regenerates 13882.2 health for each fight his teammates won while he slumbered. This can stack up to 2 times.",
+            "Apocalypse’s personal bursts of damage gain 100% increased base potency."
           ]
         },
         "cards": [
@@ -1356,9 +1357,9 @@
             "title": "GENETIC ENHANCEMENT",
             "trigger": "MAX STACKS 4",
             "lines": [
-              "Start each quest with 0.01 Persistent Genetic Code. This becomes 2 if Defending, and 3 if Defending a final boss node.",
+              "Start each quest with 0.02 Persistent Genetic Code. This becomes 2 if Defending, and 3 if Defending a final boss node.",
               "Knocking out a non-#Robot Opponent grants 1 Genetic Code.",
-              "Gain 2 Genetic Code at the start of the fight when fighting a Mutant.",
+              "At the start of each fight against Mutant and Skill Champions, gain 2 Genetic Code.",
               "At the start of the fight gain 1 indefinite Passive Prowess for each Genetic Code, each increasing Special Attack Damage by 40%.",
               "At 3+ Genetic Code, become Stun Immune while striking.",
               "At 4+ Genetic Code, striking the Opponent’s block with Light Attack inflicts a Stun Debuff for 0.8 seconds. Cooldown 12 seconds. This has no effect against Well-Timed Blocks."
@@ -2337,7 +2338,7 @@
             "title": "COUNTING CLAWS",
             "trigger": "",
             "lines": [
-              "Beast has a Rupture Counter tracking his Basic hits from 8. When it reaches 0, it resets and inflicts a 1189.5 Rupture Passive for 20 seconds, scaling with Base Attack only. Max stacks: 20.",
+              "Beast has a Rupture Counter tracking his Basic hits from 8. When it reaches 0, it resets and inflicts a 2455.5 Rupture Passive for 20 seconds, scaling with Base Attack only. Max stacks: 20.",
               "If a Medium Attack brings the Rupture Counter to 0, inflict a second Rupture.",
               "As a Defender, the Rupture Counter counts Basic hits into Block. When Beast is knocked down by a Heavy Attack, or when his Special Attacks are Punished, the Rupture Counter is increased by 2.",
               "During Beast’s Special Attacks, the tick rate of personal Ruptures is increased by 50%, plus twice the total potency of Daunteds on the Opponent."
@@ -2349,7 +2350,7 @@
             "lines": [
               "Every 2 Ruptures inflicted by Counting Claws or Beast’s Signature Ability grants an indefinite 6% Uncanny Passive. Max stacks: 5, increased to 7 as a Defender.",
               "At max stacks, Beast’s next Special Attack 1 or 2 becomes Empowered, inflicting an 80% Daunted Passive and a Root Passive for the duration of the Special.",
-              "Each hit of an Empowered Special Attack inflicts an Instant 3172 Rupture. These can be inflicted through Block at half potency.",
+              "Each hit of an Empowered Special Attack inflicts an Instant 6548 Rupture. These can be inflicted through Block at half potency.",
               "After an Empowered Special Attack, all personal Uncannies are removed."
             ]
           },
@@ -2366,7 +2367,7 @@
             "title": "SPECIAL ATTACK 2",
             "trigger": "",
             "lines": [
-              "Each hit inflicts an Instant 634.4 Rupture for each Rupture on the Opponent at the start of this attack.",
+              "Each hit inflicts an Instant 1309.6 Rupture for each Rupture on the Opponent at the start of this attack.",
               "If the Opponent is not struck by this attack, Beast gains 1 personal Uncanny and Evades for 4 seconds."
             ]
           },
@@ -2375,7 +2376,7 @@
             "trigger": "",
             "lines": [
               "Refresh personal Daunteds, and Ruptures from Counting Claws.",
-              "Inflict 6 2379 Rupture Passives for 20 seconds."
+              "Inflict 6 4911 Rupture Passives for 20 seconds."
             ]
           }
         ]
@@ -4816,7 +4817,7 @@
             "title": "GROWING BEYOND",
             "trigger": "",
             "lines": [
-              "Overstacking Carina’s Power Gains grants stackable indefinite Unblockable Buffs. Striking the Opponent consumes one of these Unblockables to inflict a 300 Armor Break Debuff for 2 seconds.",
+              "Overstacking Carina’s Power Gains grants indefinite stackable Unblockable Buffs. Striking the Opponent consumes one of these Unblockables to inflict a 300 Armor Break Debuff for 2 seconds.",
               "At 10+ Unblockable Buffs, activating a Special Attack grants Carina a non-stacking +2171.6 Myriad Buff for 12 seconds."
             ]
           },
@@ -7660,7 +7661,7 @@
           "trigger": "",
           "lines": [
             "When Doom Nullifies or Staggers a Power Gain Buff, he receives one for himself, generating 20% of his Max Power over 3 seconds.",
-            "If the Opponent isn’t already Shocked when Doom Nullifies or Staggers any Buff, he has a 100% chance to inflict them with a 1,524.3 Shock Debuff for 6 seconds."
+            "If the Opponent isn’t already Shocked when Doom Nullifies or Staggers any Buff, he has a 100% chance to inflict them with a 3,307.5 Shock Debuff for 6 seconds."
           ]
         },
         "cards": [
@@ -7682,7 +7683,7 @@
             "title": "BASIC ATTACKS",
             "trigger": "",
             "lines": [
-              "If the Opponent isn’t already Shocked, Medium Attacks inflict a Shock Debuff dealing 508.1 Energy Damage over 2 second(s).",
+              "If the Opponent isn’t already Shocked, Medium Attacks inflict a Shock Debuff dealing 1102.5 Energy Damage over 2 second(s).",
               "While charging a Heavy Attack, if the Opponent is within striking distance and suffering from Shock their Shock effects are removed and replaced with a Passive Stun for 0.6 seconds. This can’t trigger during the Opponent’s Special Attacks.",
               "Landing a Heavy Attack inflicts a Stagger Passive for 10 seconds. When a Staggered Opponent gains a Buff, all Buffs triggered at the same time are removed."
             ]
@@ -7712,7 +7713,7 @@
             "title": "SPECIAL ATTACK 2",
             "trigger": "",
             "lines": [
-              "Each beam hit has a 100% chance to inflict an Incinerate Debuff, each dealing 7113.4 Energy Damage over 5 seconds."
+              "Each beam hit has a 100% chance to inflict an Incinerate Debuff, each dealing 15435 Energy Damage over 5 seconds."
             ]
           },
           {
@@ -7720,7 +7721,275 @@
             "trigger": "",
             "lines": [
               "100% chance to inflict a Passive Stun for 2 seconds.",
-              "The Aura of Haazareth is activated for 12 seconds and Doom gains a Fury Buff granting 6605.3 Attack Rating for the duration of the Aura, max stacks 2. This will always refresh at maximum duration whether or not the Aura was already active."
+              "The Aura of Haazareth is activated for 12 seconds and Doom gains a Fury Buff granting 14332.5 Attack Rating for the duration of the Aura, max stacks 2. This will always refresh at maximum duration whether or not the Aura was already active."
+            ]
+          }
+        ]
+      }
+    },
+    "doctor-doom-doomsday": {
+      "source": {
+        "slug": "doctordoom-doomsday",
+        "url": "https://mcochub.insaneskull.com/champions/doctordoom-doomsday"
+      },
+      "pills": {
+        "abilities": [
+          {
+            "name": "Crush"
+          },
+          {
+            "name": "Poison"
+          },
+          {
+            "name": "Power Dissolve"
+          },
+          {
+            "name": "Power Gain"
+          },
+          {
+            "name": "Stagger"
+          },
+          {
+            "name": "Stun"
+          },
+          {
+            "name": "Wither"
+          }
+        ],
+        "immunities": [
+          {
+            "name": "Poison Immunity"
+          },
+          {
+            "name": "Shock Immunity"
+          }
+        ],
+        "tags": [
+          "Control: Denial",
+          "Defensive: Utility",
+          "Metal",
+          "Size: M",
+          "Villain"
+        ]
+      },
+      "kit": {
+        "signature": {
+          "title": "RULER OF LATVERIA",
+          "trigger": "",
+          "lines": [
+            "Doom starts each fight with the Aura of Latveria active for 5 seconds.",
+            "When a Power Gain Buff is Staggered, its owner gains a Power Gain Passive granting 125.24% of the Buff's Power over 10 seconds."
+          ]
+        },
+        "cards": [
+          {
+            "title": "ALWAYS ACTIVE",
+            "trigger": "",
+            "lines": [
+              "Doom's mastery over both magic and science grants him Immunity to Shock and Poison, as well as +8100 Critical Resistance.",
+              "For each personal Wither on the Opponent, Doom Passively gains 50% of the Power they fail to gain from effects due to reduced Ability Power Rate. Max: 3 Withers.",
+              "Each time a Precision or Empty Buff on either Champion is Nullified or Staggered, Doom inflicts his personal Poison, Wither, Power Dissolve, or Power Gain in that cycling order, with double its base duration."
+            ]
+          },
+          {
+            "title": "BASIC ATTACKS",
+            "trigger": "",
+            "lines": [
+              "Medium Attacks inflict a 893.7 Poison Debuff for 2 seconds, if not already active.",
+              "Charging a Heavy Attack within striking distance of a Poisoned Opponent removes all Poisons and inflicts a Stun Passive for 0.6 seconds.",
+              "Performing a Heavy Attack activates the Aura of Latveria for 3 seconds."
+            ]
+          },
+          {
+            "title": "AURA OF LATVERIA",
+            "trigger": "",
+            "lines": [
+              "The Aura of Latveria is removed if Doom is struck by a Critical Light or Medium Attack.",
+              "While active, the Opponent suffers a Severe Stagger Debuff and a 55% Severe Wither Debuff. If either is removed, it re-inflicts 3 seconds later.",
+              "During Doom's Special Attacks, the Aura is paused and the Opponent suffers a Severe Crush Debuff.",
+              "While active, the Opponent's Willpower Mastery grants 70% less Health.",
+              "Against non-Combo-Opening Basic Attacks, Doom has a fixed 15% chance to become Stun Immune, Auto-Block, and Counter-Attack.",
+              "When a Heavy or Special Attack 1 or 2 would knock him down, Doom has a fixed 100% chance to become Stun Immune, Auto-Block, resist a Block Break, and Counter-Attack."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 1",
+            "trigger": "",
+            "lines": [
+              "On activation, trigger the Aura of Latveria for 10 seconds.",
+              "Each of the 3 hits inflict a 55% Wither Debuff for 30 seconds. Max stacks: 1.",
+              "Each of the 3 hits grant the Opponent a Power Gain Passive generating 25% of their current Power over 3.5 seconds. It ticks 90% slower during Doom's Special Attacks. Max stacks: 2."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 2",
+            "trigger": "",
+            "lines": [
+              "The final 3 hits each inflict a 178.7 Power Dissolve Debuff for 17 seconds."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 3",
+            "trigger": "",
+            "lines": [
+              "Trigger the Aura of Latveria for 24 seconds.",
+              "While this Aura is active, Doom's personal stack limits are increased by +2, he cannot use Special Attack 3, and the Aura can't reactivate.",
+              "After 4 seconds, inflict a Stun Debuff for 2 seconds."
+            ]
+          }
+        ]
+      }
+    },
+    "doctor-doom-stellar-forged": {
+      "source": {
+        "slug": "doctordoom-stellar",
+        "url": "https://mcochub.insaneskull.com/champions/doctordoom-stellar"
+      },
+      "pills": {
+        "abilities": [
+          {
+            "name": "Armor Break"
+          },
+          {
+            "name": "Corrosion"
+          },
+          {
+            "name": "Pentacle"
+          },
+          {
+            "name": "Power Gain"
+          },
+          {
+            "name": "Stun"
+          },
+          {
+            "name": "Unblockable"
+          },
+          {
+            "name": "Undermine"
+          },
+          {
+            "name": "Untouchable"
+          },
+          {
+            "name": "Intensify",
+            "synergy": {
+              "partners": [
+                "kang_boss_tech",
+                "maestro",
+                "redskull",
+                "theoverseer",
+                "kang_boss_tech",
+                "maestro",
+                "redskull",
+                "theoverseer"
+              ],
+              "note": "At the start of each fight, gain a 20% Intensify Buff for 20 seconds."
+            }
+          },
+          {
+            "name": "Pulverize",
+            "synergy": {
+              "partners": [
+                "doctordoom_doomsday",
+                "idoom",
+                "doctordoom_doomsday",
+                "idoom"
+              ],
+              "note": "Inflicting a personal Armor Break has a 33% chance to inflict a 10% Pulverize."
+            }
+          }
+        ],
+        "immunities": [
+          {
+            "name": "Petrify Immunity"
+          },
+          {
+            "name": "Special Lock Immunity"
+          },
+          {
+            "name": "Wither Immunity"
+          }
+        ],
+        "tags": [
+          "Defensive: Guard",
+          "Genesis (2026)",
+          "Metal",
+          "Offensive: Damage Over Time",
+          "Saga Champions",
+          "Stellar-Forged",
+          "Villain"
+        ]
+      },
+      "kit": {
+        "signature": {
+          "title": "INDOMITABLE COSMIC POWER",
+          "trigger": "",
+          "lines": [
+            "Personal Armor Breaks gain 33% increased potency.",
+            "As a Defender, when Doom activates a Special Attack, there is a 10% chance per Buff on Doom to gain a Untouchable Buff that stays paused during his Special Attack. Non-personal Buffs count as 2 Buffs.",
+            "When Doom fails to inflict a Stun effect due reduced Ability Accuracy or Stun Immunity, gain a personal Untouchable Buff."
+          ]
+        },
+        "cards": [
+          {
+            "title": "ALWAYS ACTIVE",
+            "trigger": "",
+            "lines": [
+              "Doom’s Stellar Enhancement grants him a Fractured Power Bar.",
+              "Doom is Immune to Special Lock and Petrify effects, and Immune to Wither Debuffs.",
+              "Incoming Poison effects have their potency reduced by 90%, and Disintegration effects have their potency reduced by 50%.",
+              "As Defender, when the fight starts and every 10 seconds, Doom gains a 40% Fortitude Buff for 10 seconds."
+            ]
+          },
+          {
+            "title": "COSMIC MAGIC",
+            "trigger": "BUFFS",
+            "lines": [
+              "If a Tech Opponent gains an Unblockable effect on Special Attack activation, gain an Untouchable Buff for 1 second. As an Attacker, if it triggers a Miss it goes on cooldown for 5 seconds.",
+              "Doom’s first Medium Attack grants him a non-stacking Pentacle Buff for 2 seconds.",
+              "If Doom’s Special Attack is not Punished, he gains a Pentacle Buff for 6 seconds.",
+              "Doom’s fourth Light Attack consumes 1 Empty Buff to grant him an Undermine Buff for 20 seconds, paused during the Opponent’s Special Attacks.",
+              "While charging a Heavy Attack, if the Opponent is within striking distance and Doom has an Empty Buff and is not Hindered, consume the Buff and inflict a Stun Passive for 0.6 seconds. Cooldown: 2 seconds as an Attacker, 15 seconds as a Defender.",
+              "Landing a Heavy Attack shortly after inflicting this Stun inflicts a 1800 Armor Break Debuff for 20 seconds. Max stacks: 4."
+            ]
+          },
+          {
+            "title": "AURA OF INFINITY",
+            "trigger": "",
+            "lines": [
+              "Doom can activate the Aura of Infinity with Special Attacks. It’s paused during Special Attacks and for 3 seconds when Doom is Stunned, and grants the following effects:",
+              "Gain a Power Gain Buff generating 1.6% of Max Power every second.",
+              "During Doom’s Special Attacks, he gains an Unblockable Buff and Immunity to Disintegration effects.",
+              "When Doom would be struck by the final hit of a Special or Heavy Attack, he gains a personal Untouchable Buff. As a Defender, this also triggers when he would be struck by a Combo-Ending Attack.",
+              "When any personal Buff fails to activate or is removed, Doom gains a Passive version of the Buff.",
+              "Armor Break Debuffs on the Opponent are paused while any Corrosion effect is active.",
+              "As an Attacker, when the Aura expires, it goes on cooldown for 10 seconds. The cooldown is reduced by 2 seconds when gaining a personal effect."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 1",
+            "trigger": "",
+            "lines": [
+              "Trigger the Aura of Infinity for 6 seconds per Bar of Power on activation, but it loses 3 seconds per Hinder effect on Doom. The Aura cannot trigger if it is already active.",
+              "On activation, gain a Power Gain Buff until the end of the attack, generating 4% of Max Power per second.",
+              "Each hit inflicts a 2028.55 Armor Break Debuff for 3 seconds. Max stacks: 4."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 2",
+            "trigger": "",
+            "lines": [
+              "The final 3 hits each inflict a 30512.3 Corrosion Debuff for 8 seconds. If activated at 3 Bars of Power, their base potencies are increased by 33%.",
+              "As Defender, the base potencies are reduced by 68.58%, inflicting a 9588.6 Corrosion instead."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 3",
+            "trigger": "",
+            "lines": [
+              "If the Aura of Infinity is active, it is refreshed and enhanced. If it is not active, activate an enhanced Aura of Infinity for 12 seconds.",
+              "While the Aura is enhanced, personal Armor Break max stacks are increased by +4, and Basic Attacks have a 50% chance to inflict a 5479.2 Corrosion Debuff for 10 seconds."
             ]
           }
         ]
@@ -8610,7 +8879,7 @@
           "title": "DETERIORATING MIND",
           "trigger": "",
           "lines": [
-            "When the Opponent Misses an attack they are inflicted with a Degeneration Passive, dealing 3508.04 damage over 1 seconds.",
+            "When the Opponent Misses an attack they are inflicted with a non-stacking Degeneration Passive, dealing 3508.04 damage over 1 seconds.",
             "While the Opponent is suffering from a Falter Debuff their Auto-Block Ability Accuracy is reduced by 100% and Ebony Maw gains 40% Ability Power Rate."
           ]
         },
@@ -8628,8 +8897,9 @@
             "trigger": "",
             "lines": [
               "Ebony Maw has 3 missions to complete. Each mission can only be completed once per fight and when successful will inflict a Passive Degeneration, dealing 28064 Direct Damage over 4 seconds, this scales with Base Attack only.",
-              "Mission 1: Mastermind: Nullify a Buff from the Opponent. Mission 2: Manipulator: Inflict a Power Steal effect. Mission 3 Unwavering: Cause the Opponent to Miss.",
-              "Completing all 3 missions in a single fight grants 1 Persistent Charge, each increasing the duration of Degeneration effects by 10% and reducing the potency of the Opponent’s Fury effects by 25% for the rest of the quest. Persistent Charges stack up to a max of 4."
+              "Mission 1: Mastermind: Nullify or Stagger a Buff from the Opponent. Mission 2: Manipulator: Inflict a Power Steal effect. Mission 3 Unwavering: Cause the Opponent to Miss.",
+              "Completing all 3 missions in a single fight grants 1 Persistent Charge, each increasing the duration of Degeneration effects by 15% and reducing the potency of the Opponent’s Fury effects by 25% for the rest of the quest. Persistent Charges stack up to a max of 4.",
+              "1 Persistent Charge is also gained each time the Opponent reaches 1% Health."
             ]
           },
           {
@@ -8646,8 +8916,8 @@
               "Become Focused after 7 seconds, this time is doubled while suffering from a non-damaging Debuff. While Ebony Maw is Focusing, the Opponent’s Ability Power Rate is reduced by 60%.",
               "If knocked down by a Heavy Attack or Special Attack 3, Focus is broken and re-focusing begins after 1 second(s).",
               "Once focused, the Opponent gains 1 Persuasion every 0.6 seconds.",
-              "Every 20th Persuasion the Opponent gains inflicts a Falter Debuff, giving them a 100% chance to Miss for 3 seconds. This duration is increased to 0.04 seconds against Cosmic Opponents.",
-              "At 100 Persuasion the Opponent is inflicted with Black Tongue for the rest of the fight, reducing their Power Gained from all sources by 40% and increasing Ebony Maw’s Attack Rating by +3508.",
+              "Every 20th Persuasion the Opponent gains inflicts a Falter Debuff for 3 seconds, increased to 0.04 seconds against Cosmic Opponents. As an Attacker, this Falter is paused during Ebony Maw’s Special Attacks.",
+              "At 100 Persuasion the Opponent is inflicted with Black Tongue for the rest of the fight, reducing their Power Gained from all sources by 40% and increasing Ebony Maw’s Attack Rating by +3508, doubled as an Attacker.",
               "When Black Tongue is active, inflict the above Falter every 15 seconds."
             ]
           },
@@ -9551,7 +9821,7 @@
               "Being too angry to die grants Frank rank 1 of the Willpower Mastery.",
               "When struck by a Basic Attack while Unstoppable, or when Shocked, Frank gains a non-stacking Rage Debuff for 20 seconds. With Rage, Frank’s Basic Attack hits Passively convert a flat 10% more Adrenaline to Health.",
               "When Frank is inflicted with or Immune to a non-Damaging Debuff other than Rage, his Combo Meter gains 2 hits.",
-              "When Frank’s Combo Meter crosses a multiple of 15, he gains a +3011 Berserk Passive for 20 seconds, paused during his Special Attacks. Max stacks: 6."
+              "When Frank’s Combo Meter crosses a multiple of 15, he gains a +2150.8 Berserk Passive for 20 seconds, paused during his Special Attacks. Max stacks: 6."
             ]
           },
           {
@@ -10180,7 +10450,7 @@
             "title": "PHASING",
             "trigger": "",
             "lines": [
-              "While Phasing, incoming attacks have a 100% chance to Miss and each Damage Over Time Debuff on Ghost converts to a Fury Passive increasing Attack Rating by 4427 for 5 seconds.",
+              "While Phasing, incoming attacks have a 100% chance to Miss and each Damage Over Time Debuff on Ghost converts to a Fury Passive increasing Attack Rating by 9605 for 5 seconds.",
               "Psychic attacks will not Miss Ghost, even while she is Phased.",
               "Upon Phasing, gain a Precision Passive for 6 seconds. The next hit landed consumes the Precision Passive to gain 100% Critical Hit chance. Ghost can only land Critical Hits through her abilities.",
               "While this Precision is active, Opponents cannot trigger their Evade abilities.",
@@ -10199,7 +10469,7 @@
             "title": "HEAVY ATTACKS",
             "trigger": "",
             "lines": [
-              "50% chance to gain a Fury Buff for 10 seconds, granting +2213.5 Attack.",
+              "50% chance to gain a Fury Buff for 10 seconds, granting +4802.5 Attack.",
               "The chance to gain a Cruelty Buff on a Heavy Non-Critical Hit increases the longer the Heavy Attack is charged."
             ]
           },
@@ -12066,6 +12336,128 @@
         ]
       }
     },
+    "hercules": {
+      "source": {
+        "slug": "hercules",
+        "url": "https://mcochub.insaneskull.com/champions/hercules"
+      },
+      "pills": {
+        "abilities": [
+          {
+            "name": "Bleed Resistance"
+          },
+          {
+            "name": "Cruelty"
+          },
+          {
+            "name": "Indestructible"
+          },
+          {
+            "name": "Infuriate"
+          },
+          {
+            "name": "Poison Resistance"
+          },
+          {
+            "name": "Precision"
+          },
+          {
+            "name": "True Sense"
+          },
+          {
+            "name": "Unblockable"
+          },
+          {
+            "name": "Armor Break",
+            "synergy": {
+              "partners": [
+                "caiw",
+                "caiw"
+              ],
+              "note": "Completing a feat of Strength inflicts an Armor Break Debuff, removing 1 Armor Up Buff and reducing Armor Rating by [50, 70, 100] for 10 seconds."
+            }
+          }
+        ],
+        "immunities": [
+          {
+            "name": "Stun Immunity"
+          }
+        ],
+        "tags": [
+          "EQ : Romance",
+          "God",
+          "Hero",
+          "Offensive: Raw Damage",
+          "Size: L",
+          "Valentine's"
+        ]
+      },
+      "kit": {
+        "signature": {
+          "title": "SON OF ZEUS",
+          "trigger": "",
+          "lines": [
+            "Once per fight when receiving damage that would result in a knockout, gain an Immortality Buff preventing death and making Hercules Unblockable for 9 seconds. Immortality is paused during personal Special Attacks or while landing Basic Attacks and is removed if the Opponent activates their Special Attack 3.",
+            "For 2 second(s) after completing a feat, gain 35% Combat Power Rate."
+          ]
+        },
+        "cards": [
+          {
+            "title": "ALWAYS ACTIVE",
+            "trigger": "",
+            "lines": [
+              "Blessings bestowed from the Goddess Hera protect against physical injury, reducing the potency of incoming Bleed effects by 50%.",
+              "A strong resilience to conventional drugs and toxins reduces the potency of incoming Poison effects by 15% and makes the recovery reduction from Poison 20% less effective.",
+              "Increase hit damage by 1% for every 1% of Armor Penetration that exceeds the Opponent's combined Armor Rating and Resistances."
+            ]
+          },
+          {
+            "title": "FEATS OF STRENGTH - PASSIVE",
+            "trigger": "MAX STACKS 12",
+            "lines": [
+              "Feats: 1. Strike a non-stunned Opponent with any hit of a Heavy Attack. 2. Intercept a dashing Opponent with an attack. 3. Stand up after being knocked down.",
+              "Completing a feat grants 1 indefinite Strength, each increasing Armor Penetration by 234.78 and causing Attacks to deal a burst of Physical Damage equal to 10% of the damage they dealt.",
+              "The first time each unique feat is completed in a fight, gain +1 Persistent Strength for the rest of the quest, allowing Hercules to start each fight with Strength equal to his Persistent Strength.",
+              "For 2 second(s) after completing a feat, Hercules gains +2876.4 Attack Rating and +50% Buff duration. If a Special Attack is activated during this time, the bonus remains throughout the Special Attack.",
+              "While Hercules has Strength he becomes Stun Immune. Each Stun prevented by this immunity removes 1 Strength."
+            ]
+          },
+          {
+            "title": "DASHING BACK AFTER LANDING THE FIRST LIGHT OR MEDIUM HIT IN A COMBO",
+            "trigger": "",
+            "lines": [
+              "Inflict a non-stacking Infuriate Debuff for 7 seconds, making the Opponent more aggressive and reducing their Offensive Ability Accuracy by 60%. Cooldown 10 seconds.",
+              "While fighting as a Defender the duration of Infuriate is increased to 10 seconds and it is triggered whenever Hercules dashes back."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 1",
+            "trigger": "",
+            "lines": [
+              "On Activation gain a True Sense Buff, bypassing the effects of Miss and Auto Block for 16 seconds.",
+              "The first hit grants a Precision Buff increasing Critical Rating by +2700 for 25 seconds. If this attack was used to intercept a dashing Opponent gain +2 additional Precision Buffs."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 2",
+            "trigger": "",
+            "lines": [
+              "The Potency of Burst Damage dealt via Strength during this attack is increased by 50% for each Armor-Up effect on the Opponent, up to a maximum increase of 200%.",
+              "The first hit grants a Cruelty Buff increasing Critical Damage Rating by +1.85 for 15 seconds. If this attack was used to intercept a dashing Opponent gain +2 additional Cruelty Buffs.",
+              "The final hit has a 100% chance to inflict a 3 second Stun Debuff."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 3",
+            "trigger": "",
+            "lines": [
+              "Gain an Indestructible Buff preventing all damage for 4 seconds.",
+              "After this attack, if the Opponent has 3 Bars of Power Hercules gains a Power Gain Buff, granting 100% of a Bar of Power over 3 seconds."
+            ]
+          }
+        ]
+      }
+    },
     "high-evolutionary": {
       "source": {
         "slug": "highevolutionary",
@@ -13568,12 +13960,12 @@
             "name": "Fate Seal Immunity",
             "synergy": {
               "partners": [
-                "Invisible_Woman_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait",
-                "Invisible_Woman_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait"
+                "Invisible_Woman_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait",
+                "Thing_Victorious_portrait",
+                "Invisible_Woman_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait",
+                "Thing_Victorious_portrait"
               ],
               "note": "If all Synergy Champions are present, gain Immunity to Nullify, Stagger, Fate Seal, and Neutralize. When Immune to one of these effects, inflict a personal Nova Flame Debuff. Cooldown: 0.2 seconds."
             }
@@ -13582,12 +13974,12 @@
             "name": "Neutralize Immunity",
             "synergy": {
               "partners": [
-                "Invisible_Woman_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait",
-                "Invisible_Woman_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait"
+                "Invisible_Woman_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait",
+                "Thing_Victorious_portrait",
+                "Invisible_Woman_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait",
+                "Thing_Victorious_portrait"
               ],
               "note": "If all Synergy Champions are present, gain Immunity to Nullify, Stagger, Fate Seal, and Neutralize. When Immune to one of these effects, inflict a personal Nova Flame Debuff. Cooldown: 0.2 seconds."
             }
@@ -13596,12 +13988,12 @@
             "name": "Nullify Immunity",
             "synergy": {
               "partners": [
-                "Invisible_Woman_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait",
-                "Invisible_Woman_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait"
+                "Invisible_Woman_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait",
+                "Thing_Victorious_portrait",
+                "Invisible_Woman_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait",
+                "Thing_Victorious_portrait"
               ],
               "note": "If all Synergy Champions are present, gain Immunity to Nullify, Stagger, Fate Seal, and Neutralize. When Immune to one of these effects, inflict a personal Nova Flame Debuff. Cooldown: 0.2 seconds."
             }
@@ -13610,12 +14002,12 @@
             "name": "Stagger Immunity",
             "synergy": {
               "partners": [
-                "Invisible_Woman_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait",
-                "Invisible_Woman_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait"
+                "Invisible_Woman_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait",
+                "Thing_Victorious_portrait",
+                "Invisible_Woman_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait",
+                "Thing_Victorious_portrait"
               ],
               "note": "If all Synergy Champions are present, gain Immunity to Nullify, Stagger, Fate Seal, and Neutralize. When Immune to one of these effects, inflict a personal Nova Flame Debuff. Cooldown: 0.2 seconds."
             }
@@ -13631,8 +14023,62 @@
         ]
       },
       "kit": {
-        "signature": null,
-        "cards": []
+        "signature": {
+          "title": "TOGETHER, VICTORIOUS",
+          "trigger": "",
+          "lines": [
+            "At the start of each fight, inflict a 40% Suppression Debuff for each #Victorious Four Champion on the team, each lasting 4 seconds and expiring one at a time. Max stacks: 4.",
+            "For each Debuff on the Opponent up to 10, gain +234.79 Energy and Physical Resistance."
+          ]
+        },
+        "cards": [
+          {
+            "title": "ALWAYS ACTIVE",
+            "trigger": "",
+            "lines": [
+              "Human Torch is Immune to Incinerate, Coldsnap, and Frostbite, and his attacks deal Energy Damage instead of Physical."
+            ]
+          },
+          {
+            "title": "FLAME ALIGHT!",
+            "trigger": "",
+            "lines": [
+              "While below max stacks, Human Torch’s first and fourth Light hits, and all his Medium and Heavy hits grant him indefinite Ignition Buffs. Max stacks: 20. These can trigger through Block.",
+              "The final hit of Human Torch’s Special Attacks consumes all Empty Buffs on him to inflict a 3073.6 Incinerate Debuff per Buff consumed, each lasting 20 seconds.",
+              "If Human Torch had at least 20 Buffs when activating the Special Attack, instead inflict 100% Nova Flame Debuffs dealing 3381 Energy Damage over 5 seconds."
+            ]
+          },
+          {
+            "title": "FURIOUS VICTORY",
+            "trigger": "",
+            "lines": [
+              "Knocking down the Opponent inflicts a Provoke Debuff for 3 seconds.",
+              "Activating a Well-Timed Special Attack grants a +1536.8 Fury Passive per level of the Special, each lasting 30 seconds, paused during Special Attacks.",
+              "Winning a fight grants a Persistent Victory Charge for the rest of the Quest, each increasing the base potency of personal Furies by 20%. Max stacks: 3."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 1",
+            "trigger": "",
+            "lines": [
+              "On activation, gain a Fury Passive from Furious Victory."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 2",
+            "trigger": "",
+            "lines": [
+              "On activation, for each Fury Passive from Furious Victory, gain a +768.4 Fury Passive for 2.5 seconds."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 3",
+            "trigger": "",
+            "lines": [
+              "For each #Victorious Four Champion on the team, inflict an indefinite 10% Debilitate Debuff. Max stacks: 4."
+            ]
+          }
+        ]
       }
     },
     "hyperion": {
@@ -13972,7 +14418,7 @@
               "Imperiosa is a Cosmic Eidol and thus has a Fractured Power Bar and is Immune to Bleed, Disintegrate, and Power Drain effects.",
               "Imperiosa begins each fight with 75% of their Max Power. Their Combat Power Rate cannot be reduced below it's starting value.",
               "While neither Champion has 3 Bars of Power or is using a Special Attack or Striker, Imperiosa is Passively Special Locked and loses 2% of their Max Power per second. This falls and rises by up to 2% the more Imperiosa does or does not hit the Opponent or their Block.",
-              "When either Champion lands or Blocks an Intercept or a Combo-Ending or Heavy Attack, gain Immunity to Special Lock for 4 seconds."
+              "When either Champion lands or Blocks an Intercept or a Combo-Ending Attack, or charges a Heavy Attack, gain Immunity to Special Lock for 4 seconds."
             ]
           },
           {
@@ -13984,14 +14430,15 @@
               "1 Bar of Power: +1800 Pierce Buff.",
               "0 Bars of Power: Power Gain Buff granting 4% of Max Power per second. While active, Power can't increase via non-personal sources.",
               "Synthect Buffs last 16 seconds but are paused while Imperiosa’s Power is below the triggering threshold.",
-              "As a Defender, when a Synthect Buff fails or is removed, it is replaced with an identical Passive with 1% of the Buff's potency."
+              "As a Defender, when a Synthect Buff fails or is removed, it is replaced with an identical Passive that inherits the Buff's current potency."
             ]
           },
           {
             "title": "SPECIAL ATTACK 1",
             "trigger": "",
             "lines": [
-              "On activation, refresh up to 3 Damaging Debuffs on the Opponent."
+              "On activation, refresh up to 3 Damaging Debuffs on the Opponent.",
+              "On activation, Imperiosa gains their Synthect Power Gain Buff if they have 25% or less of a Bar of Power."
             ]
           },
           {
@@ -13999,14 +14446,14 @@
             "trigger": "",
             "lines": [
               "Places a Synthect Trap in front of Imperiosa lasting 6 seconds. While in the Trap, the Opponent is Passively Rooted.",
-              "While Rooted this way, the Opponent suffers 1.5% reduced Stun Ability Accuracy and becomes significantly more likely to Block."
+              "While Rooted this way, the Opponent suffers 2% reduced Stun, Shock, and Incinerate Ability Accuracy and becomes much more likely to Block."
             ]
           },
           {
             "title": "SPECIAL ATTACK 3",
             "trigger": "",
             "lines": [
-              "Inflict a Corrosion Debuff dealing 35915 Physical Damage over 20 seconds, paused during Special Attacks."
+              "Inflict a Corrosion Debuff dealing 41302.3 Physical Damage over 23 seconds, paused during Special Attacks. Max stacks: 6."
             ]
           }
         ]
@@ -14191,12 +14638,12 @@
             "name": "Power Dissolve",
             "synergy": {
               "partners": [
-                "Human_Torch_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait",
-                "Human_Torch_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait"
+                "Human_Torch_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait",
+                "Thing_Victorious_portrait",
+                "Human_Torch_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait",
+                "Thing_Victorious_portrait"
               ],
               "note": "If all Synergy Champions are present, when the Opponent crosses a Bar of Power they are inflicted with a 55% Wither Debuff for 10 seconds. While suffering from 2 or more of these, the Opponent is also inflicted with a 5% Power Dissolve Debuff."
             }
@@ -14205,12 +14652,12 @@
             "name": "Wither",
             "synergy": {
               "partners": [
-                "Human_Torch_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait",
-                "Human_Torch_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait"
+                "Human_Torch_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait",
+                "Thing_Victorious_portrait",
+                "Human_Torch_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait",
+                "Thing_Victorious_portrait"
               ],
               "note": "If all Synergy Champions are present, when the Opponent crosses a Bar of Power they are inflicted with a 55% Wither Debuff for 10 seconds. While suffering from 2 or more of these, the Opponent is also inflicted with a 5% Power Dissolve Debuff."
             }
@@ -14226,8 +14673,56 @@
         ]
       },
       "kit": {
-        "signature": null,
-        "cards": []
+        "signature": {
+          "title": "TOGETHER, VICTORIOUS",
+          "trigger": "",
+          "lines": [
+            "At the start of each fight, inflict a 40% Suppression Debuff for each #Victorious Four Champion on the team, each lasting 4 seconds and expiring one at a time. Max stacks: 4.",
+            "For each Debuff on the Opponent up to 10, gain +234.79 Energy and Physical Resistance."
+          ]
+        },
+        "cards": [
+          {
+            "title": "THE BEST OFFENSE...",
+            "trigger": "",
+            "lines": [
+              "Invisible Woman’s Well-Timed Blocks inflict a 4% Trauma Debuff for 20 seconds, and pause personal Traumas for 4 seconds. Max stacks: 20.",
+              "If Invisible Woman would be struck while charging or performing a Heavy Attack, she gains an Invisibility Passive for 3 seconds. Cooldown: 20 seconds, or until Invisible Woman has Well-Timed Blocked 3 hits.",
+              "Invisible Woman's Heavy Attack can be charged for an extended duration and makes the Opponent more aggressive. Landing the Heavy inflicts up to 10 personal Trauma Debuffs based on how long the attack was charged for.",
+              "Cancelling the Heavy charge into a Special Attack continues the Trauma buildup and inflicts them on the first hit of the Special instead."
+            ]
+          },
+          {
+            "title": "FURIOUS VICTORY",
+            "trigger": "",
+            "lines": [
+              "Knocking down the Opponent inflicts a Provoke Debuff for 3 seconds.",
+              "Activating a Well-Timed Special Attack grants a +1536.8 Fury Passive per level of the Special, each lasting 30 seconds, paused during Special Attacks.",
+              "Winning a fight grants a Persistent Victory Charge for the rest of the Quest, each increasing the base potency of personal Furies by 20%. Max stacks: 3."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 1",
+            "trigger": "",
+            "lines": [
+              "On activation, gain a Fury Passive from Furious Victory."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 2",
+            "trigger": "",
+            "lines": [
+              "On activation, for each Fury Passive from Furious Victory, gain a +768.4 Fury Passive for 2.5 seconds."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 3",
+            "trigger": "",
+            "lines": [
+              "For each #Victorious Four Champion on the team, inflict an indefinite 10% Debilitate Debuff. Max stacks: 4."
+            ]
+          }
+        ]
       }
     },
     "iron-man": {
@@ -14892,7 +15387,7 @@
           "trigger": "",
           "lines": [
             "Isophyne will not let any Cosmic threats escape their fate. When a Cosmic Opponent's Health drops below 10%, inflict an indefinite 1.25% Marked Passive.",
-            "As an Attacker, activating a Special Attack grants Isophyne a non-stacking Regeneration Passive, healing 0.6% of missing Health for each Ego Passive over 4 seconds.",
+            "As an Attacker, activating a Special Attack grants Isophyne a non-stacking Regeneration Passive, healing 0.6% of missing Health for each Ego Passive over 2 seconds.",
             "Isophyne starts each fight with a Power Gain Passive, granting 99% of a Bar of Power over 10 seconds."
           ]
         },
@@ -14911,7 +15406,7 @@
             "title": "EVER EVOLVING EGO",
             "trigger": "",
             "lines": [
-              "Ego Passives last for 3.5 seconds and expire one at a time, paused during Special Attacks. Max stacks: 10.",
+              "Ego Passives last for 5 seconds and expire one at a time, paused during Special Attacks and Strikers. Max stacks: 10. These are unaffected by Ability Accuracy.",
               "Gain 2 Ego Passives whenever Isophyne crosses a Bar of Power.",
               "Gain 1 Ego Passive whenever Isophyne Nullifies a Buff."
             ]
@@ -14929,7 +15424,7 @@
             "title": "SPECIAL ATTACK 1",
             "trigger": "",
             "lines": [
-              "The first hit inflicts a 572.73 Energy Vulnerability Passive for 14 seconds, paused during Special Attacks and Strikers. When activated while above 2 Bars of Power, an additional Energy Vulnerability is inflicted. Max: 8.",
+              "The first hit inflicts a 572.73 Energy Vulnerability Passive for 16 seconds, paused during Special Attacks and Strikers. When activated while above 2 Bars of Power, an additional Energy Vulnerability is inflicted. Max: 8.",
               "The final hit Nullifies 2 Buffs on the Opponent."
             ]
           },
@@ -15842,6 +16337,16 @@
           },
           {
             "name": "Stun"
+          },
+          {
+            "name": "Cowardice",
+            "synergy": {
+              "partners": [
+                "doctordoom_stellar",
+                "doctordoom_stellar"
+              ],
+              "note": "At the start of each fight, inflict a 24% Cowardice Debuff for 20 seconds."
+            }
           },
           {
             "name": "Fury",
@@ -18294,6 +18799,16 @@
             "name": "Pierce"
           },
           {
+            "name": "Intensify",
+            "synergy": {
+              "partners": [
+                "doctordoom_stellar",
+                "doctordoom_stellar"
+              ],
+              "note": "At the start of each fight, gain a 20% Intensify Buff for 20 seconds."
+            }
+          },
+          {
             "name": "Precision",
             "synergy": {
               "partners": [
@@ -19749,6 +20264,16 @@
           },
           {
             "name": "Taunt"
+          },
+          {
+            "name": "Poison",
+            "synergy": {
+              "partners": [
+                "doctordoom_doomsday",
+                "doctordoom_doomsday"
+              ],
+              "note": "Staggering a Buff inflicts a 20% Poison Debuff for 10 seconds."
+            }
           }
         ],
         "immunities": [],
@@ -19917,12 +20442,12 @@
             "name": "Halt",
             "synergy": {
               "partners": [
-                "Human_Torch_(Victorious)_portrait",
-                "Invisible_Woman_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait",
-                "Human_Torch_(Victorious)_portrait",
-                "Invisible_Woman_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait"
+                "Human_Torch_Victorious_portrait",
+                "Invisible_Woman_Victorious_portrait",
+                "Thing_Victorious_portrait",
+                "Human_Torch_Victorious_portrait",
+                "Invisible_Woman_Victorious_portrait",
+                "Thing_Victorious_portrait"
               ],
               "note": "If all Synergy Champions are present, Intercepting the Opponent inflicts Halt, Misstep, and Tracking Debuffs for 10 seconds."
             }
@@ -19931,12 +20456,12 @@
             "name": "Misstep",
             "synergy": {
               "partners": [
-                "Human_Torch_(Victorious)_portrait",
-                "Invisible_Woman_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait",
-                "Human_Torch_(Victorious)_portrait",
-                "Invisible_Woman_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait"
+                "Human_Torch_Victorious_portrait",
+                "Invisible_Woman_Victorious_portrait",
+                "Thing_Victorious_portrait",
+                "Human_Torch_Victorious_portrait",
+                "Invisible_Woman_Victorious_portrait",
+                "Thing_Victorious_portrait"
               ],
               "note": "If all Synergy Champions are present, Intercepting the Opponent inflicts Halt, Misstep, and Tracking Debuffs for 10 seconds."
             }
@@ -19945,12 +20470,12 @@
             "name": "Tracking",
             "synergy": {
               "partners": [
-                "Human_Torch_(Victorious)_portrait",
-                "Invisible_Woman_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait",
-                "Human_Torch_(Victorious)_portrait",
-                "Invisible_Woman_(Victorious)_portrait",
-                "Thing_(Victorious)_portrait"
+                "Human_Torch_Victorious_portrait",
+                "Invisible_Woman_Victorious_portrait",
+                "Thing_Victorious_portrait",
+                "Human_Torch_Victorious_portrait",
+                "Invisible_Woman_Victorious_portrait",
+                "Thing_Victorious_portrait"
               ],
               "note": "If all Synergy Champions are present, Intercepting the Opponent inflicts Halt, Misstep, and Tracking Debuffs for 10 seconds."
             }
@@ -19966,8 +20491,55 @@
         ]
       },
       "kit": {
-        "signature": null,
-        "cards": []
+        "signature": {
+          "title": "TOGETHER, VICTORIOUS",
+          "trigger": "",
+          "lines": [
+            "At the start of each fight, inflict a 40% Suppression Debuff for each #Victorious Four Champion on the team, each lasting 4 seconds and expiring one at a time. Max stacks: 4.",
+            "For each Debuff on the Opponent up to 10, gain +234.79 Energy and Physical Resistance."
+          ]
+        },
+        "cards": [
+          {
+            "title": "PREPARED FOR EVERYTHING",
+            "trigger": "",
+            "lines": [
+              "Mister Fantastic’s Medium Attacks inflict a 3073.6 Shock Debuff for 1 second.",
+              "While charging a Heavy Attack, if the Opponent is within striking distance and suffering from a personal Shock, inflict a Stun Debuff for a fixed 0.5 seconds.",
+              "Mister Fantastic’s second Medium Attack inflicts a 300 Severe Physical Vulnerability Debuff for 20 seconds. His Heavy Attack inflicts a matching Severe Energy Vulnerability Debuff. Inflicting either of these Debuffs refreshes the other. Max stacks: 4 of each."
+            ]
+          },
+          {
+            "title": "FURIOUS VICTORY",
+            "trigger": "",
+            "lines": [
+              "Knocking down the Opponent inflicts a Provoke Debuff for 3 seconds.",
+              "Activating a Well-Timed Special Attack grants a +1536.8 Fury Passive per level of the Special, each lasting 30 seconds, paused during Special Attacks.",
+              "Winning a fight grants a Persistent Victory Charge for the rest of the Quest, each increasing the base potency of personal Furies by 20%. Max stacks: 3."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 1",
+            "trigger": "",
+            "lines": [
+              "On activation, gain a Fury Passive from Furious Victory."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 2",
+            "trigger": "",
+            "lines": [
+              "On activation, for each Fury Passive from Furious Victory, gain a +768.4 Fury Passive for 5 seconds."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 3",
+            "trigger": "",
+            "lines": [
+              "For each #Victorious Four Champion on the team, inflict an indefinite 10% Debilitate Debuff. Max stacks: 4."
+            ]
+          }
+        ]
       }
     },
     "mister-negative": {
@@ -22075,6 +22647,9 @@
           },
           {
             "name": "Invisibility"
+          },
+          {
+            "name": "Pentacle"
           },
           {
             "name": "Poison"
@@ -25720,6 +26295,16 @@
           },
           {
             "name": "Unstoppable"
+          },
+          {
+            "name": "Cowardice",
+            "synergy": {
+              "partners": [
+                "doctordoom_stellar",
+                "doctordoom_stellar"
+              ],
+              "note": "At the start of each fight, inflict a 24% Cowardice Debuff for 20 seconds."
+            }
           }
         ],
         "immunities": [
@@ -25788,7 +26373,7 @@
             "title": "BLOCKING A BASIC ATTACK",
             "trigger": "",
             "lines": [
-              "Consume 1 Personal Armor Up Buff to Power Drain 10% of the Opponent’s Max Power and deal 851.9 Direct Damage for each Armor Up Buff on Red Skull."
+              "Consume 1 personal Armor Up Buff to Power Drain 10% of the Opponent’s Max Power and deal a burst of 851.9 Direct Damage for each Armor Up Buff on Red Skull. This damage cannot have its Ability Accuracy modified, even by non-Mutants."
             ]
           },
           {
@@ -32332,8 +32917,78 @@
         ]
       },
       "kit": {
-        "signature": null,
-        "cards": []
+        "signature": {
+          "title": "PRYDE OF THE GUARDIANS",
+          "trigger": "",
+          "lines": [
+            "Each Element Blast on the Opponent grants Kitty +671.63 Armor Rating.",
+            "Kitty’s Ambush Buff’s base potency is increased by 49.8%.",
+            "The Inequity Mastery of Mutant Opponents is -79.67% less effective."
+          ]
+        },
+        "cards": [
+          {
+            "title": "STAR-LADY",
+            "trigger": "ALWAYS ACTIVE",
+            "lines": [
+              "Kitty’s Light Attacks do not increase her Combo Meter, and she can trigger the Parry Mastery against non-contact attacks.",
+              "As an Attacker with Special 2 or 3 available, Kitty’s fourth Light disables her highest level Special for 0.5 seconds.",
+              "Against Mutants, Kitty’s advanced mastery of her mutation grants her Immunity to Delirium and Reversed Controls, and her Element Blasts, Phase, and Unblockable are unaffected by Ability Accuracy."
+            ]
+          },
+          {
+            "title": "COMIN' ATCHA",
+            "trigger": "PHASE DASH",
+            "lines": [
+              "While holding Block as an Attacker, or any time as a Defender: Dashing while the Opponent has 3 or less unique Buffs grants a Phase Buff for 1.1 seconds.",
+              "While this Phase is active, Kitty can still perform Well-Timed Blocks. Phase pauses during her Dashes, Heavy Charges, Strikers, Specials, and when landing Basic Attacks as an Attacker.",
+              "This Phase grants +1157.14 Energy Resistance, Stun and Neuroshock Immunity, prevents the damage taken from the Recoil Mastery, and increases the Opponent’s aggression.",
+              "While this Phase is active, Kitty’s second Medium, Heavy, and Special 2 are Passively Unblockable, and her Heavy releases instantly when charged."
+            ]
+          },
+          {
+            "title": "GOTTA REFOCUS",
+            "trigger": "PHASE COOLDOWN",
+            "lines": [
+              "If Kitty’s Phase triggers a Miss twice or a Stun Immunity once, when it ends it goes on cooldown for 20 seconds, plus 15 seconds for each time the cooldown has activated. Max: 50 seconds.",
+              "As a Defender, Kitty’s Phase always goes on cooldown when it ends, and it starts the fight on cooldown when fighting Cosmic Champions.",
+              "As an Attacker, releasing Kitty’s Heavy Attack ends Phase without triggering its cooldown, and all of her attacks and Well-Timed Blocks remove 1 second from its duration.",
+              "Kitty’s Phase cooldown expires 3% faster per Neuroshock on her, up to a max of 3."
+            ]
+          },
+          {
+            "title": "ELEMENT GUNS",
+            "trigger": "ELEMENT BLASTS",
+            "lines": [
+              "Element Blast Passives are non-stacking, last 15 seconds, pause during all Specials, and 2 of them refresh on Kitty’s fourth Light.",
+              "Kitty’s second Medium inflicts an Element Blast based on the amount of Lights or Mediums performed in her current combo: •Fire: One Hit - 30% Suppression. •Air: Two Hits - 20% Power Reroute. •Water: Three Hits - 1887.6 Battered. •Earth: Four Hits - 30% Cowardice."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 1",
+            "trigger": "",
+            "lines": [
+              "3+ Element Blasts or as a Defender: On activation, Kitty gains a non-stacking +1573 Ambush Buff for 15 seconds or until the end of her next Special Attack, paused during her Specials and Phase.",
+              "The final hit inflicts the (secret fifth) Element Blast - Heart: Heal Block."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 2",
+            "trigger": "",
+            "lines": [
+              "4+ Element Blasts: On activation, gain Kitty’s Phase.",
+              "Each hit deals a burst of 2359.5 Physical Damage, and an additional burst per Element Blast. The final hit then removes all Element Blasts, and Phase ends after this attack, triggering its cooldown."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 3",
+            "trigger": "",
+            "lines": [
+              "Gain Kitty’s Phase, ignoring its cooldown, and pause it for 4 seconds.",
+              "Inflict an Incinerate Debuff dealing 23595 Energy Damage over 30 seconds that gains 50% base potency per Element Blast and causes Element Blasts to expire 50% slower while it is active."
+            ]
+          }
+        ]
       }
     },
     "star-lord-stellar-forged": {
@@ -34519,6 +35174,16 @@
             "name": "Taunt"
           },
           {
+            "name": "Reckless",
+            "synergy": {
+              "partners": [
+                "doctordoom_stellar",
+                "doctordoom_stellar"
+              ],
+              "note": "At the start of each fight, inflict a 15% Reckless Debuff for 20 seconds."
+            }
+          },
+          {
             "name": "Steadfast",
             "synergy": {
               "partners": [
@@ -34937,21 +35602,18 @@
           "title": "UNBREAKABLE SPIRIT",
           "trigger": "",
           "lines": [
-            "Thing activates Protection for the next 5 second(s), reducing all damage by 80%, plus +1% for each Rock Stack.",
-            "Once this ability finishes, it goes into cooldown and cannot be reactivated for 20 seconds.",
-            "Unbreakable Spirit will also trigger when Thing is Stunned.",
-            "Unbreakable Spirit will also trigger when the Opponent would deal 3% or more of their Attack Rating with a Basic Attack, or 3% or more of their Attack Rating with a Special Attack Hit. This trigger ignores the ability cooldown."
+            "Thing activates Unbreakable Spirit for the next 5 seconds, reducing all damage taken by 80%, increased by +1% per Rock Stack up to +20%."
           ]
         },
         "cards": [
           {
-            "title": "PASSIVE",
+            "title": "ALWAYS ACTIVE",
             "trigger": "",
             "lines": [
               "Immune to Bleed, Shock, Armor Break, Armor Shattered, Nullify, Stagger, and Fate Seal effects.",
               "Generate 1 Rock Stack when Struck.",
               "Generate 1 Rock Stack when Blocking a Hit.",
-              "Generate 4 additional Rock Stacks with a Well-Timed Block.",
+              "Generate 5 additional Rock Stacks with a Well-Timed Block.",
               "Thing removes 3 Rock Stack(s) when he would receive a Bleed. This can't occur more than once every 2 second(s)."
             ]
           },
@@ -34959,7 +35621,7 @@
             "title": "PASSIVE",
             "trigger": "ROCK STACK",
             "lines": [
-              "Rock Stacks last indefinitely, up to 15 Stacks. Any additional Rock Stacks last for 5 seconds. Rock Stacks are capped at 20.",
+              "Rock Stacks last indefinitely, up to 15 Stacks. Any additional Rock Stacks last for 9 seconds. Max Stacks: 30, or 20 as a Defender.",
               "For each Rock Stack, Physical and Energy Resistance is increased by +172.34.",
               "Whenever a Rock Stack is removed or the duration expires, Thing gains a permanent Passive Fury, granting +273.1 Attack. These Fury effects are capped at 60."
             ]
@@ -34968,41 +35630,39 @@
             "title": "WHEN ATTACKED",
             "trigger": "",
             "lines": [
-              "When Thing is Hit and he has 15 or more Rock Stacks, he becomes Unstoppable for 5 second(s) and removes 3 Rock Stack(s) instead of generating any."
+              "When Thing is struck and he has 15 or more Rock Stacks, he gains an Unstoppable Buff for 5 seconds and removes 3 Rock Stacks instead of generating any."
             ]
           },
           {
             "title": "SPECIAL ATTACKS",
             "trigger": "",
             "lines": [
-              "For the next 8 second(s), Thing's attacks Nullify all Unstoppable buffs when striking the Opponent."
+              "On activation, inflict a Halt Passive for 8 seconds per level of the Special.",
+              "Then, if Thing has 15 or more Rock Stacks, he removes up to 20 of them and gains an Unblockable Buff during the attack. Special Attack 3 grants a +3641.6 Fury Passive for 10 seconds instead."
             ]
           },
           {
             "title": "SPECIAL ATTACK 1",
             "trigger": "",
             "lines": [
-              "For each Rock Stack, Damage increased by +455.2.",
-              "If Thing has 15 or more Rock Stacks, he removes all Rock Stacks and this attack is Unblockable.",
-              "If Thing has 20 Rock Stacks, inflict Weakness decreasing the Opponent's Attack by 70% for 6 second(s)."
+              "This attack gains +455.2 Attack Rating per Rock Stack on activation.",
+              "If Thing had 20 Rock Stacks on activation, the final hit inflicts a 70% Weakness Debuff for 12 seconds."
             ]
           },
           {
             "title": "SPECIAL ATTACK 2",
             "trigger": "",
             "lines": [
-              "Stagger the opponent, preventing them from gaining their next Buff for 6 seconds.",
-              "If Thing has 15 or more Rock Stacks, he removes all Rock Stacks and this attack is Unblockable.",
-              "If Thing has 20 Rock Stacks, Stun the Opponent for 4.5 second(s)."
+              "The final hit inflicts 2 Stagger Passives for 12 seconds.",
+              "If Thing had 20 Rock Stacks on activation, the final hit inflicts a Stun Debuff for 4.5 seconds."
             ]
           },
           {
             "title": "SPECIAL ATTACK 3",
             "trigger": "",
             "lines": [
-              "Thing is Unblockable and Unstoppable for 8 second(s).",
-              "If Thing has 15 or more Rock Stacks, he removes all Rock Stacks and he gains a Passive Fury for 8 second(s), increasing his Attack by +3641.6.",
-              "If Thing has 20 Rock Stacks, his Furies from removing Rock Stacks and from this attack are +100% stronger for 8 second(s)."
+              "Thing gains Unblockable and Unstoppable Passives for 8 seconds.",
+              "If Thing has 20 Rock Stacks, his Furies from removing Rock Stacks and from this attack are +100% stronger for 10 second(s)."
             ]
           },
           {
@@ -35052,12 +35712,12 @@
             "name": "Spectre",
             "synergy": {
               "partners": [
-                "Human_Torch_(Victorious)_portrait",
-                "Invisible_Woman_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait",
-                "Human_Torch_(Victorious)_portrait",
-                "Invisible_Woman_(Victorious)_portrait",
-                "Mister_Fantastic_(Victorious)_portrait"
+                "Human_Torch_Victorious_portrait",
+                "Invisible_Woman_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait",
+                "Human_Torch_Victorious_portrait",
+                "Invisible_Woman_Victorious_portrait",
+                "Mister_Fantastic_Victorious_portrait"
               ],
               "note": "If all Synergy Champions are present, when the Opponent or their Block are hit, inflict a 10% Spectre Debuff for 3 seconds, refreshed when inflicting a new one. Max stacks: 15. While at max stacks, hitting the Opponent’s Block grants them a 50% Vitality Passive for 1 second."
             }
@@ -35086,8 +35746,62 @@
         ]
       },
       "kit": {
-        "signature": null,
-        "cards": []
+        "signature": {
+          "title": "TOGETHER, VICTORIOUS",
+          "trigger": "",
+          "lines": [
+            "At the start of each fight, inflict a 40% Suppression Debuff for each #Victorious Four Champion on the team, each lasting 4 seconds and expiring one at a time. Max stacks: 4.",
+            "For each Debuff on the Opponent up to 10, gain +234.79 Energy and Physical Resistance."
+          ]
+        },
+        "cards": [
+          {
+            "title": "ALWAYS ACTIVE",
+            "trigger": "",
+            "lines": [
+              "Thing is Immune to Bleed, Shock, Armor Break, and Armor Shattered."
+            ]
+          },
+          {
+            "title": "STONE STACKS",
+            "trigger": "MAX: 15",
+            "lines": [
+              "When either Champion is struck or Blocks an attack, Thing gains a Stone Stack for 3 seconds, refreshed when gaining a new one.",
+              "Reaching 15 Stone Stacks grants Thing an Unstoppable Passive for 3 seconds, paused while he has Stone Stacks. While active, Stone Stacks cannot be gained and Thing gains +70% Combat Adrenaline.",
+              "Charging a Heavy Attack consumes all Stone Stacks, each inflicting a +0.35 Fragility Debuff for 20 seconds. Max stacks: 15."
+            ]
+          },
+          {
+            "title": "FURIOUS VICTORY",
+            "trigger": "",
+            "lines": [
+              "Knocking down the Opponent inflicts a Provoke Debuff for 3 seconds.",
+              "Activating a Well-Timed Special Attack grants a +1536.8 Fury Passive per level of the Special, each lasting 30 seconds, paused during Special Attacks.",
+              "Winning a fight grants a Persistent Victory Charge for the rest of the Quest, each increasing the base potency of personal Furies by 20%. Max stacks: 3."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 1",
+            "trigger": "",
+            "lines": [
+              "On activation, gain a Fury Passive from Furious Victory."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 2",
+            "trigger": "",
+            "lines": [
+              "On activation, for each Fury Passive from Furious Victory, gain a +768.4 Fury Passive for 2.5 seconds."
+            ]
+          },
+          {
+            "title": "SPECIAL ATTACK 3",
+            "trigger": "",
+            "lines": [
+              "For each #Victorious Four Champion on the team, inflict an indefinite 10% Debilitate Debuff. Max stacks: 4."
+            ]
+          }
+        ]
       }
     },
     "thor-jane-foster": {
