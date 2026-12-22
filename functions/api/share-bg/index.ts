@@ -29,12 +29,12 @@ const RATE_LIMIT_HOUR = 20;
 const RATE_LIMIT_DAY = 200;
 
 const VALID_RANKS = new Set([3, 4, 5, 6]);
-const VALID_ASCENSIONS = new Set(['A0', 'A1', 'A2']);
+const VALID_ASCENSIONS = new Set(['A0', 'A1', 'A2', 'A3', 'A4']);
 const MAX_CHAMPION_ID_LEN = 200;
 const MAX_POOL_SIZE = 500;
 
 type FloorRank = 3 | 4 | 5 | 6;
-type FloorAsc = 'A0' | 'A1' | 'A2';
+type FloorAsc = 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
 type BgRow = { url: string; name: string };
 type TieredPool = { strong: string[]; mid: string[]; base: string[] };
 
@@ -173,7 +173,7 @@ function validatePayload(raw: unknown): BgPayload | { error: string } {
       return { error: 'floor.rank must be 3, 4, 5, or 6' };
     }
     if (typeof f.ascension !== 'string' || !VALID_ASCENSIONS.has(f.ascension)) {
-      return { error: 'floor.ascension must be A0, A1, or A2' };
+      return { error: 'floor.ascension must be A0 to A4' };
     }
     floor = { rank: f.rank as FloorRank, ascension: f.ascension as FloorAsc };
   }

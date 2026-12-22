@@ -198,6 +198,11 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
         championLookup={championLookup}
       />
 
+      <p className="text-xs text-[var(--color-ink-soft)]">
+        A3 and A4 gains are estimates. They assume each level adds the same 8%
+        as A1 and A2, which Kabam hasn&apos;t confirmed.
+      </p>
+
       <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
         <h2 className="editorial-heading text-2xl">
           {mode === 'atomic'
@@ -385,7 +390,7 @@ function AtomicMovesList({
           </h3>
           <p className="text-sm text-[var(--color-ink-soft)]">
             These rank-up moves are available, but you&apos;d capture more
-            prestige by ascending the champion first (A0 → A1 → A2), then ranking
+            prestige by ascending the champion first (A0 up to A4), then ranking
             up. Not wrong to do them now if you&apos;ve given up on the
             ascension pulls — just suboptimal sequencing.
           </p>

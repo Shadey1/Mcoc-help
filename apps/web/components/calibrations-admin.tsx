@@ -9,7 +9,7 @@ type StoredReport = {
   championId: string;
   rank: 3 | 4 | 5;
   sig: number;
-  ascension: 'A0' | 'A1' | 'A2';
+  ascension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
   predictedBhr: number;
   actualBhr: number;
   delta: number;
@@ -505,7 +505,7 @@ function ReportsTable({ reports }: { reports: StoredReport[] }) {
     championId: string;
     rank: 3 | 4 | 5;
     sig: number;
-    ascension: 'A0' | 'A1' | 'A2';
+    ascension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
     reports: StoredReport[];
   };
   const groups = new Map<string, Group>();

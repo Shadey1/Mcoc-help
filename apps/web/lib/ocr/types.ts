@@ -60,7 +60,7 @@ export type BHRAnchor = {
 export type DerivedState = {
   rank: 3 | 4 | 5;
   sig: number;
-  ascension: 'A0' | 'A1' | 'A2';
+  ascension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
   /** BHR read from the card (focused per-card OCR). */
   ocredBHR: number;
   /** Engine-predicted BHR for the derived state. */
@@ -99,7 +99,7 @@ export type ProcessedTile = {
    * detection failures as A0, so a small soft-bonus is the right level of
    * trust (not a hard filter).
    */
-  visualAscension: 'A0' | 'A1' | 'A2';
+  visualAscension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
 };
 
 /** Identification result — best champion match with supporting evidence. */

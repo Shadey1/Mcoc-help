@@ -40,7 +40,7 @@ const RATE_LIMIT_HOUR = 10;
 const RATE_LIMIT_DAY = 100;
 
 const VALID_RANKS = new Set([3, 4, 5, 6]);
-const VALID_ASCENSIONS = new Set(['A0', 'A1', 'A2']);
+const VALID_ASCENSIONS = new Set(['A0', 'A1', 'A2', 'A3', 'A4']);
 const VALID_MODES = new Set(['snapshot', 'live']);
 
 type ShareMode = 'snapshot' | 'live';
@@ -49,7 +49,7 @@ type ChampionState = {
   championId: string;
   rank: 3 | 4 | 5 | 6;
   sig: number;
-  ascension: 'A0' | 'A1' | 'A2';
+  ascension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
 };
 
 type SharePayload = {
@@ -152,7 +152,7 @@ function validatePayload(raw: unknown): SharePayload | { error: string } {
       return { error: `champion at index ${i}: sig must be 0-200` };
     }
     if (typeof champ.ascension !== 'string' || !VALID_ASCENSIONS.has(champ.ascension)) {
-      return { error: `champion at index ${i}: ascension must be A0, A1, or A2` };
+      return { error: `champion at index ${i}: ascension must be A0 to A4` };
     }
   }
 

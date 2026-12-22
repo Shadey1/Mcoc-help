@@ -37,13 +37,13 @@ const RATE_LIMIT_HOUR = 50;
 const RATE_LIMIT_DAY = 200;
 
 const VALID_RANKS = new Set([3, 4, 5]);
-const VALID_ASCENSIONS = new Set(['A0', 'A1', 'A2']);
+const VALID_ASCENSIONS = new Set(['A0', 'A1', 'A2', 'A3', 'A4']);
 
 type CalibrationPayload = {
   championId: string;
   rank: 3 | 4 | 5;
   sig: number;
-  ascension: 'A0' | 'A1' | 'A2';
+  ascension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
   predictedBhr: number;
   actualBhr: number;
   /** Honeypot — silently rejects dumb bots */
@@ -54,7 +54,7 @@ type StoredReport = {
   championId: string;
   rank: 3 | 4 | 5;
   sig: number;
-  ascension: 'A0' | 'A1' | 'A2';
+  ascension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
   predictedBhr: number;
   actualBhr: number;
   delta: number;
@@ -107,7 +107,7 @@ function validatePayload(raw: unknown): CalibrationPayload | { error: string } {
     return { error: 'sig must be an integer 0-200' };
   }
   if (typeof obj.ascension !== 'string' || !VALID_ASCENSIONS.has(obj.ascension)) {
-    return { error: 'ascension must be A0, A1, or A2' };
+    return { error: 'ascension must be A0 to A4' };
   }
   if (
     typeof obj.predictedBhr !== 'number' ||
@@ -130,7 +130,7 @@ function validatePayload(raw: unknown): CalibrationPayload | { error: string } {
     championId: obj.championId,
     rank: obj.rank as 3 | 4 | 5,
     sig: obj.sig,
-    ascension: obj.ascension as 'A0' | 'A1' | 'A2',
+    ascension: obj.ascension as 'A0' | 'A1' | 'A2' | 'A3' | 'A4',
     predictedBhr: Math.round(obj.predictedBhr),
     actualBhr: Math.round(obj.actualBhr),
   };

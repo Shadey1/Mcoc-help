@@ -12,8 +12,24 @@ export const ChampionClass = z.enum([
 ]);
 export type ChampionClass = z.infer<typeof ChampionClass>;
 
-export const Ascension = z.enum(['A0', 'A1', 'A2']);
+export const Ascension = z.enum(['A0', 'A1', 'A2', 'A3', 'A4']);
 export type Ascension = z.infer<typeof Ascension>;
+
+/** Every ascension level, lowest first. A3 and A4 arrived with Banquet 2026. */
+export const ASCENSIONS: readonly Ascension[] = Ascension.options;
+
+/** The highest level an ascendable champion can reach. */
+export const MAX_ASCENSION: Ascension = 'A4';
+
+/** Numeric level of an ascension: A0 → 0 … A4 → 4. */
+export function ascensionLevel(ascension: Ascension): number {
+  return ASCENSIONS.indexOf(ascension);
+}
+
+/** The next level up, or null at the top. */
+export function nextAscension(ascension: Ascension): Ascension | null {
+  return ASCENSIONS[ascensionLevel(ascension) + 1] ?? null;
+}
 
 export const Rank = z.union([
   z.literal(1),
@@ -179,7 +195,7 @@ export type AtomicMove = z.infer<typeof AtomicMove>;
 export const CostGateKind = z.enum([
   'rank-cats', // T6B + T3A (deterministic, farmable)
   'sig-stones', // generic or class-specific (semi-deterministic, often bottlenecked)
-  'ascension', // A1/A2 cluster drops (luck-gated)
+  'ascension', // Dust + ascension tokens (event- and luck-gated)
 ]);
 export type CostGateKind = z.infer<typeof CostGateKind>;
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  calculateBHR,
   computeCeilings,
   type Champion,
   type ChampionState,
@@ -27,7 +28,7 @@ function state(
   id: string,
   rank: 3 | 4 | 5,
   sig: number,
-  ascension: 'A0' | 'A1' | 'A2',
+  ascension: ChampionState['ascension'],
 ): ChampionState {
   return { championId: id, rank, sig, ascension };
 }
@@ -35,7 +36,7 @@ function state(
 describe('computeCeilings — the long-term planning view', () => {
   it('surfaces Blue Marvel as a high-impact non-top-30 play (Phase 0 finding)', () => {
     // Blue Marvel sits outside Dave's top-30 at ~28k BHR but his ceiling
-    // (R5 sig 200 A2) is ~47,190 — should be a top investment target.
+    // (R5 sig 200 A4) is ~55,060 — should be a top investment target.
     const blueMarvel = champ('blue-marvel', 'Blue Marvel', 'Science', 40460, true);
 
     // Top-30 of 30 unascendable champions, all at R4 sig 200
@@ -60,7 +61,11 @@ describe('computeCeilings — the long-term planning view', () => {
     // Blue Marvel's ceiling: 40460 × 1.08 → 43700, × 1.08 → 47196 → 47200.
     // Confirmed in game (R5 sig 200 A2) 2026-10; a single × 1.1664 gives 47190.
     // (post-compounding; pre-change: 46930)
-    expect(bm!.ceilingBHR).toBe(47200);
+    expect(
+      calculateBHR(blueMarvel, state('blue-marvel', 5, 200, 'A2')),
+    ).toBe(47200);
+    // Two further estimated 8% steps: 50980 (A3) → 55060 (A4).
+    expect(bm!.ceilingBHR).toBe(55060);
 
     // Not currently in top-30
     expect(bm!.inTop30).toBe(false);
@@ -123,14 +128,14 @@ describe('computeCeilings — the long-term planning view', () => {
     const lookup = new Map(champions.map((c) => [c.id, c]));
 
     const roster: ChampionState[] = [
-      state('lizard', 5, 200, 'A2'),
+      state('lizard', 5, 200, 'A4'),
       ...Array.from({ length: 29 }, (_, i) => state(`f-${i}`, 4, 200, 'A0')),
     ];
 
     const ceilings = computeCeilings(roster, lookup);
     const lizard = ceilings.find((c) => c.championId === 'lizard');
     expect(lizard!.inTop30).toBe(true);
-    // Lizard already at ceiling (R5 sig 200 A2) — headroom should be near 0
+    // Lizard already at ceiling (R5 sig 200 A4) — headroom should be near 0
     expect(lizard!.headroomBHR).toBeLessThan(20);
   });
 });

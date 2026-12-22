@@ -5,6 +5,7 @@ import type {
   Rank,
   ScoredMove,
 } from './types.js';
+import { nextAscension } from './types.js';
 import { calculateBHR, RANK_MULT, type BHROverrideMap } from './bhr.js';
 import { top30Sum } from './prestige.js';
 import { costGatesFor, statePersistenceNoteFor } from './costs.js';
@@ -19,7 +20,7 @@ import { costGatesFor, statePersistenceNoteFor } from './costs.js';
  * Scope rules:
  * - Rank-up: R4→R5 only in v1 (R3 supported as input but no R3→R4 move yet)
  * - Sig-up: full jump to sig 200 (intermediate sig levels are too granular)
- * - Ascend: A0→A1 or A1→A2, only for `ascendable: true` champions
+ * - Ascend: one level at a time up to A4, only for `ascendable: true` champions
  */
 export function enumerateMoves(
   roster: ChampionState[],
@@ -60,19 +61,13 @@ export function enumerateMoves(
 
     // Ascend: only for ascendable champions
     if (champion.ascendable) {
-      if (state.ascension === 'A0') {
+      const next = nextAscension(state.ascension);
+      if (next) {
         moves.push({
           kind: 'ascend',
           championId: state.championId,
-          fromAscension: 'A0',
-          toAscension: 'A1',
-        });
-      } else if (state.ascension === 'A1') {
-        moves.push({
-          kind: 'ascend',
-          championId: state.championId,
-          fromAscension: 'A1',
-          toAscension: 'A2',
+          fromAscension: state.ascension,
+          toAscension: next,
         });
       }
     }

@@ -197,7 +197,7 @@ describe('calculateBHR — intermediate sig levels use the curve', () => {
 });
 
 describe('calculateCeilingBHR — max obtainable BHR for ceiling view', () => {
-  it('returns R5 sig 200 A2 for ascendable champions', () => {
+  it('returns R5 sig 200 A4 for ascendable champions', () => {
     const heroEvol = makeChampion({
       id: 'high-evolutionary',
       name: 'High Evolutionary',
@@ -205,8 +205,13 @@ describe('calculateCeilingBHR — max obtainable BHR for ceiling view', () => {
       rank5: { sig0: 30000, sig200: 40600 },
       ascendable: true,
     });
-    // 40600 × 1.1664 = 47355.8 → rounds to 47360 (post-compounding; pre: 47100)
-    expect(calculateCeilingBHR(heroEvol)).toBe(47360);
+    // 40600 → 43850 (A1) → 47360 (A2) → 51150 (A3) → 55240 (A4).
+    // A3 and A4 assume the 8% step continues; not confirmed in game.
+    const at = (ascension: ChampionState['ascension']) =>
+      calculateBHR(heroEvol, { championId: heroEvol.id, rank: 5, sig: 200, ascension });
+    expect(at('A2')).toBe(47360);
+    expect(at('A3')).toBe(51150);
+    expect(calculateCeilingBHR(heroEvol)).toBe(55240);
   });
 
   it('returns R5 sig 200 A0 for non-ascendable champions', () => {
@@ -267,7 +272,7 @@ describe('calculateBHR — user overrides', () => {
 
   it('applies overrides at the ceiling state for calculateCeilingBHR', () => {
     const overrides = new Map([
-      [bhrOverrideKey('iron-man', 5, 200, 'A2'), 46000],
+      [bhrOverrideKey('iron-man', 5, 200, 'A4'), 46000],
     ]);
     expect(calculateCeilingBHR(champion, overrides)).toBe(46000);
   });

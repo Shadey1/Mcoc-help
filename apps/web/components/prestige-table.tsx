@@ -15,10 +15,12 @@ export type PrestigeRow = {
   a0: number;
   a1: number | null;
   a2: number | null;
+  a3: number | null;
+  a4: number | null;
   ceiling: number;
 };
 
-type SortColumn = 'name' | 'klass' | 'a0' | 'a1' | 'a2' | 'ceiling';
+type SortColumn = 'name' | 'klass' | 'a0' | 'a1' | 'a2' | 'a3' | 'a4' | 'ceiling';
 type SortDirection = 'asc' | 'desc';
 type AscendableFilter = 'all' | 'ascendable' | 'non-ascendable';
 
@@ -75,6 +77,12 @@ export function PrestigeTable({ rows }: { rows: PrestigeRow[] }) {
           break;
         case 'a2':
           cmp = (a.a2 ?? -Infinity) - (b.a2 ?? -Infinity);
+          break;
+        case 'a3':
+          cmp = (a.a3 ?? -Infinity) - (b.a3 ?? -Infinity);
+          break;
+        case 'a4':
+          cmp = (a.a4 ?? -Infinity) - (b.a4 ?? -Infinity);
           break;
         case 'ceiling':
           cmp = a.ceiling - b.ceiling;
@@ -232,6 +240,22 @@ export function PrestigeTable({ rows }: { rows: PrestigeRow[] }) {
                 onSort={toggleSort}
               />
               <SortableHeader
+                column="a3"
+                label="A3 est."
+                align="right"
+                sortColumn={sortColumn}
+                sortDirection={sortDirection}
+                onSort={toggleSort}
+              />
+              <SortableHeader
+                column="a4"
+                label="A4 est."
+                align="right"
+                sortColumn={sortColumn}
+                sortDirection={sortDirection}
+                onSort={toggleSort}
+              />
+              <SortableHeader
                 column="ceiling"
                 label="Ceiling"
                 align="right"
@@ -274,6 +298,12 @@ export function PrestigeTable({ rows }: { rows: PrestigeRow[] }) {
                 </td>
                 <td className="p-2 text-right numeric text-[var(--color-ink-soft)]">
                   {r.a2 !== null ? r.a2.toLocaleString() : '—'}
+                </td>
+                <td className="p-2 text-right numeric text-[var(--color-ink-soft)]">
+                  {r.a3 !== null ? r.a3.toLocaleString() : '—'}
+                </td>
+                <td className="p-2 text-right numeric text-[var(--color-ink-soft)]">
+                  {r.a4 !== null ? r.a4.toLocaleString() : '—'}
                 </td>
                 <td className="p-2 text-right numeric font-medium text-[var(--color-marvel-editorial)]">
                   {r.ceiling.toLocaleString()}

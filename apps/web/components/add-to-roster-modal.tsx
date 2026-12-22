@@ -20,7 +20,7 @@ type AddToRosterModalProps = {
 export function AddToRosterModal({ champion, onAdd, onClose }: AddToRosterModalProps) {
   const [rank, setRank] = useState<3 | 4 | 5>(4);
   const [sig, setSig] = useState(200);
-  const [ascension, setAscension] = useState<'A0' | 'A1' | 'A2'>('A0');
+  const [ascension, setAscension] = useState<'A0' | 'A1' | 'A2' | 'A3' | 'A4'>('A0');
 
   if (!champion) return null;
 
@@ -128,7 +128,7 @@ export function AddToRosterModal({ champion, onAdd, onClose }: AddToRosterModalP
                 Ascension
               </label>
               <div className="flex gap-2">
-                {(['A0', 'A1', 'A2'] as const).map((a) => (
+                {(['A0', 'A1', 'A2', 'A3', 'A4'] as const).map((a) => (
                   <button
                     key={a}
                     type="button"

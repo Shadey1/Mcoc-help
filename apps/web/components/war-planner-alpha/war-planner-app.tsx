@@ -162,7 +162,7 @@ export function WarPlannerApp({ champions, season }: WarPlannerAppProps) {
     3: null,
   });
   const [floorRank, setFloorRank] = useState<4 | 5 | 6>(4);
-  const [floorAsc, setFloorAsc] = useState<'A0' | 'A1' | 'A2'>('A0');
+  const [floorAsc, setFloorAsc] = useState<'A0' | 'A1' | 'A2' | 'A3' | 'A4'>('A0');
   const [tab, setTab] = useState<Tab>('node');
   const [selectedNode, setSelectedNode] = useState<NodeNumber | null>(null);
   const [planShare, setPlanShare] = useState<{ id: string; version: number; canEdit: boolean } | null>(null);
@@ -2356,15 +2356,18 @@ function FloorSelector({
   onChange,
 }: {
   rank: 4 | 5 | 6;
-  asc: 'A0' | 'A1' | 'A2';
-  onChange: (rank: 4 | 5 | 6, asc: 'A0' | 'A1' | 'A2') => void;
+  asc: 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
+  onChange: (rank: 4 | 5 | 6, asc: 'A0' | 'A1' | 'A2' | 'A3' | 'A4') => void;
 }) {
-  const options: Array<{ label: string; rank: 4 | 5 | 6; asc: 'A0' | 'A1' | 'A2' }> = [
+  const options: Array<{ label: string; rank: 4 | 5 | 6; asc: 'A0' | 'A1' | 'A2' | 'A3' | 'A4' }> = [
     { label: 'R4 min', rank: 4, asc: 'A0' },
     { label: 'R4 A1 / R5 A0', rank: 4, asc: 'A1' },
     { label: 'R4 A2 / R5 A1', rank: 4, asc: 'A2' },
     { label: 'R5 A2 / R6 A0', rank: 5, asc: 'A2' },
-    { label: 'R6 A2', rank: 6, asc: 'A2' },
+    { label: 'R5 A3 / R6 A1', rank: 5, asc: 'A3' },
+    { label: 'R5 A4 / R6 A2', rank: 5, asc: 'A4' },
+    { label: 'R6 A3', rank: 6, asc: 'A3' },
+    { label: 'R6 A4', rank: 6, asc: 'A4' },
   ];
   const value = `${rank}-${asc}`;
   return (

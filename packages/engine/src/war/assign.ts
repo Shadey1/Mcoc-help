@@ -1,4 +1,4 @@
-import type { Ascension, ChampionState } from '../types.js';
+import { ascensionLevel, type Ascension, type ChampionState } from '../types.js';
 import type {
   WarAssignment,
   WarInput,
@@ -19,16 +19,16 @@ import type {
  * carries placeholder values for type completeness.
  */
 const RANK_BASE: Record<number, number> = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 7 };
-const ASC_TIER: Record<Ascension, number> = { A0: 0, A1: 1, A2: 2 };
 
 /**
  * Effective power tier on the in-game ladder:
- *   R4 < R4 A1 ≡ R5 A0 < R4 A2 ≡ R5 A1 < R5 A2 ≡ R6 A0 < R6 A1 < R6 A2.
+ *   R4 < R4 A1 ≡ R5 A0 < R4 A2 ≡ R5 A1 < R5 A2 ≡ R6 A0 < R5 A3 ≡ R6 A1
+ *   < R5 A4 ≡ R6 A2 < R6 A3 < R6 A4.
  * Computed as RANK_BASE[rank] + ascension level. Tied tiers (R4 A1 and
  * R5 A0, etc.) are deliberately interchangeable; sig breaks the tie.
  */
 export function effectiveRank(rank: number, ascension: Ascension): number {
-  return (RANK_BASE[rank] ?? rank) + ASC_TIER[ascension];
+  return (RANK_BASE[rank] ?? rank) + ascensionLevel(ascension);
 }
 
 /**
@@ -77,8 +77,8 @@ export function assignmentStateScore(a: WarAssignment): number {
  *     minor tiebreak, not a lex level of its own.
  *
  * Range analysis (safe int budget 2^53 ≈ 9e15):
- *   Max S count ≤ 30, max eff = 8 → max S state per placement = 8 * 2e7
- *   = 1.6e8; max sum = 30 * (1e10 + 1.6e8) ≈ 3.05e11. Max M sum ≈ 1.08e7,
+ *   Max S count ≤ 30, max eff = 11 (R6 A4) → max S state per placement
+ *   = 11 * 2e7 = 2.2e8; max sum = 30 * (1e10 + 2.2e8) ≈ 3.07e11. Max M sum ≈ 1.08e7,
  *   max B sum ≈ 8e4. Grand total ≤ ~3e11 — well within safe range.
  */
 const TIER_WEIGHT: Record<WarTier, number> = {

@@ -9,7 +9,7 @@ type BulkImportProps = {
 };
 
 type Rank = 3 | 4 | 5;
-type Ascension = 'A0' | 'A1' | 'A2';
+type Ascension = 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
 
 type ParsedRow = {
   lineIndex: number;
@@ -320,8 +320,8 @@ function parseLine(
 
   let ascension: Ascension = 'A0';
   const ascLetterMatch =
-    line.match(/\b[aA]\s*([0-2])\b/) || line.match(/\bascend(?:ed)?\s*([0-2])\b/i);
-  const ascSlashMatch = line.match(/\d{1,3}\s*\/\s*\d{1,3}\s*\/\s*([0-2])\b/);
+    line.match(/\b[aA]\s*([0-4])\b/) || line.match(/\bascend(?:ed)?\s*([0-4])\b/i);
+  const ascSlashMatch = line.match(/\d{1,3}\s*\/\s*\d{1,3}\s*\/\s*([0-4])\b/);
   if (ascLetterMatch) {
     ascension = `A${ascLetterMatch[1]}` as Ascension;
   } else if (ascSlashMatch) {
@@ -334,8 +334,8 @@ function parseLine(
     .replace(/\brank\s*[3-5]\b/gi, '')
     .replace(/\bsig\s*\d{1,3}\b/gi, '')
     .replace(/\bs\s*\d{1,3}\b/gi, '')
-    .replace(/\b[aA]\s*[0-2]\b/g, '')
-    .replace(/\bascend(?:ed)?\s*[0-2]\b/gi, '')
+    .replace(/\b[aA]\s*[0-4]\b/g, '')
+    .replace(/\bascend(?:ed)?\s*[0-4]\b/gi, '')
     .replace(/\d{1,3}\s*\/\s*\d{1,3}\s*\/\s*\d/g, '')
     .replace(/\d{1,3}\b/g, '')
     .replace(/[\/|,]/g, ' ')

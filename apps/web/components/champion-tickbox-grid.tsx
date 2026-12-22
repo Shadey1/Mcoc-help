@@ -24,21 +24,27 @@ type StateMode =
   | 'r3-max'
   | 'r3-max-a1'
   | 'r3-max-a2'
+  | 'r3-max-a3'
+  | 'r3-max-a4'
   | 'r4-sig0'
   | 'r4-max-a0'
   | 'r4-max-a1'
   | 'r4-max-a2'
+  | 'r4-max-a3'
+  | 'r4-max-a4'
   | 'r5-sig0'
   | 'r5-max-a0'
   | 'r5-max-a1'
-  | 'r5-max-a2';
+  | 'r5-max-a2'
+  | 'r5-max-a3'
+  | 'r5-max-a4';
 
 type ModeDef = {
   label: string;
   badge: string; // short tag shown on each ticked row
   rank: 3 | 4 | 5;
   sig: number;
-  ascension: 'A0' | 'A1' | 'A2';
+  ascension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
   /**
    * Whether this state is user-confirmed. The 'floor' mode is the I-don't-
    * know-precise-state default — entries go in at R3 sig 0 A0 but are excluded
@@ -53,14 +59,20 @@ const MODES: Record<StateMode, ModeDef> = {
   'r3-max':    { label: 'R3 sig 200 A0',   badge: 'R3/A0',  rank: 3, sig: 200, ascension: 'A0', confirmed: true  },
   'r3-max-a1': { label: 'R3 sig 200 A1',   badge: 'R3/A1',  rank: 3, sig: 200, ascension: 'A1', confirmed: true  },
   'r3-max-a2': { label: 'R3 sig 200 A2',   badge: 'R3/A2',  rank: 3, sig: 200, ascension: 'A2', confirmed: true  },
+  'r3-max-a3': { label: 'R3 sig 200 A3',   badge: 'R3/A3',  rank: 3, sig: 200, ascension: 'A3', confirmed: true  },
+  'r3-max-a4': { label: 'R3 sig 200 A4',   badge: 'R3/A4',  rank: 3, sig: 200, ascension: 'A4', confirmed: true  },
   'r4-sig0':   { label: 'R4 sig 0',        badge: 'R4/0',   rank: 4, sig: 0,   ascension: 'A0', confirmed: true  },
   'r4-max-a0': { label: 'R4 sig 200 A0',   badge: 'R4/A0',  rank: 4, sig: 200, ascension: 'A0', confirmed: true  },
   'r4-max-a1': { label: 'R4 sig 200 A1',   badge: 'R4/A1',  rank: 4, sig: 200, ascension: 'A1', confirmed: true  },
   'r4-max-a2': { label: 'R4 sig 200 A2',   badge: 'R4/A2',  rank: 4, sig: 200, ascension: 'A2', confirmed: true  },
+  'r4-max-a3': { label: 'R4 sig 200 A3',   badge: 'R4/A3',  rank: 4, sig: 200, ascension: 'A3', confirmed: true  },
+  'r4-max-a4': { label: 'R4 sig 200 A4',   badge: 'R4/A4',  rank: 4, sig: 200, ascension: 'A4', confirmed: true  },
   'r5-sig0':   { label: 'R5 sig 0',        badge: 'R5/0',   rank: 5, sig: 0,   ascension: 'A0', confirmed: true  },
   'r5-max-a0': { label: 'R5 sig 200 A0',   badge: 'R5/A0',  rank: 5, sig: 200, ascension: 'A0', confirmed: true  },
   'r5-max-a1': { label: 'R5 sig 200 A1',   badge: 'R5/A1',  rank: 5, sig: 200, ascension: 'A1', confirmed: true  },
   'r5-max-a2': { label: 'R5 sig 200 A2',   badge: 'R5/A2',  rank: 5, sig: 200, ascension: 'A2', confirmed: true  },
+  'r5-max-a3': { label: 'R5 sig 200 A3',   badge: 'R5/A3',  rank: 5, sig: 200, ascension: 'A3', confirmed: true  },
+  'r5-max-a4': { label: 'R5 sig 200 A4',   badge: 'R5/A4',  rank: 5, sig: 200, ascension: 'A4', confirmed: true  },
 };
 
 const MODE_ORDER: StateMode[] = [
@@ -68,14 +80,20 @@ const MODE_ORDER: StateMode[] = [
   'r3-max',
   'r3-max-a1',
   'r3-max-a2',
+  'r3-max-a3',
+  'r3-max-a4',
   'r4-sig0',
   'r4-max-a0',
   'r4-max-a1',
   'r4-max-a2',
+  'r4-max-a3',
+  'r4-max-a4',
   'r5-sig0',
   'r5-max-a0',
   'r5-max-a1',
   'r5-max-a2',
+  'r5-max-a3',
+  'r5-max-a4',
 ];
 
 type TickboxGridProps = {

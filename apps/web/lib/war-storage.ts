@@ -1,9 +1,14 @@
 'use client';
 
-import type { Ascension, Rank, WarTier } from '@prestige-tools/engine';
+import { ASCENSIONS, type Ascension, type Rank, type WarTier } from '@prestige-tools/engine';
 
 const STORAGE_KEY = 'mcoc-help-war-v2';
 const LEGACY_STORAGE_KEY = 'mcoc-help-war-v1';
+
+/** Stored floors come from localStorage, so anything unrecognised reads as A0. */
+function sanitiseAscension(value: unknown): Ascension {
+  return ASCENSIONS.find((a) => a === value) ?? 'A0';
+}
 
 export type WarPlayerInput = {
   /** Pasted share URL — e.g. https://mcoc.help/r?d=abc123 */
@@ -190,10 +195,7 @@ export function loadWarConfig(): WarConfig {
             ? {
                 rank: legacyParsed.floor.rank,
                 ascension:
-                  legacyParsed.floor.ascension === 'A1' ||
-                  legacyParsed.floor.ascension === 'A2'
-                    ? legacyParsed.floor.ascension
-                    : 'A0',
+                  sanitiseAscension(legacyParsed.floor.ascension),
               }
             : DEFAULT_CONFIG.floor,
         bgs,
@@ -222,10 +224,7 @@ export function loadWarConfig(): WarConfig {
           ? {
               rank: parsed.floor.rank as Rank,
               ascension:
-                parsed.floor.ascension === 'A1' ||
-                parsed.floor.ascension === 'A2'
-                  ? parsed.floor.ascension
-                  : 'A0',
+                sanitiseAscension(parsed.floor.ascension),
             }
           : DEFAULT_CONFIG.floor,
       bgs,

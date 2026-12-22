@@ -31,7 +31,7 @@ function state(
   id: string,
   rank: 3 | 4 | 5,
   sig: number,
-  ascension: 'A0' | 'A1' | 'A2',
+  ascension: ChampionState['ascension'],
 ): ChampionState {
   return { championId: id, rank, sig, ascension };
 }

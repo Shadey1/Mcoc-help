@@ -45,7 +45,7 @@ function demoStateFor(c: Champion): ChampionState {
   const make = (
     rank: 3 | 4 | 5 | 6,
     sig: number,
-    ascension: 'A0' | 'A1' | 'A2',
+    ascension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4',
   ): ChampionState => ({
     championId: c.id,
     rank,

@@ -20,7 +20,7 @@ export function formatDelta(n: number): string {
 /**
  * Format ascension as a compact badge — "A0", "A1", "A2".
  */
-export function formatAscension(asc: 'A0' | 'A1' | 'A2'): string {
+export function formatAscension(asc: 'A0' | 'A1' | 'A2' | 'A3' | 'A4'): string {
   return asc;
 }
 

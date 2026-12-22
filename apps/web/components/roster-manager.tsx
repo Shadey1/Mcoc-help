@@ -62,7 +62,7 @@ export function RosterManager({ champions }: RosterManagerProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [classFilter, setClassFilter] = useState<string | 'all'>('all');
   const [rankFilter, setRankFilter] = useState<3 | 4 | 5 | 'all'>('all');
-  const [ascensionFilter, setAscensionFilter] = useState<'A0' | 'A1' | 'A2' | 'all'>('all');
+  const [ascensionFilter, setAscensionFilter] = useState<'A0' | 'A1' | 'A2' | 'A3' | 'A4' | 'all'>('all');
   const [editingChampionId, setEditingChampionId] = useState<string | null>(null);
   const rosterSectionRef = useRef<HTMLElement | null>(null);
   const { overrides } = useBHROverrides();
@@ -173,7 +173,7 @@ export function RosterManager({ champions }: RosterManagerProps) {
    */
   function handleEditState(
     championId: string,
-    next: { rank: 3 | 4 | 5; sig: number; ascension: 'A0' | 'A1' | 'A2' },
+    next: { rank: 3 | 4 | 5; sig: number; ascension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4' },
   ) {
     setRoster((prev) => ({
       champions: prev.champions.map((s) =>
@@ -455,12 +455,14 @@ export function RosterManager({ champions }: RosterManagerProps) {
             <FilterChipGroup
               label="Ascension"
               value={ascensionFilter}
-              onChange={(v) => setAscensionFilter(v as 'A0' | 'A1' | 'A2' | 'all')}
+              onChange={(v) => setAscensionFilter(v as 'A0' | 'A1' | 'A2' | 'A3' | 'A4' | 'all')}
               options={[
                 { value: 'all', label: 'All' },
                 { value: 'A0', label: 'A0' },
                 { value: 'A1', label: 'A1' },
                 { value: 'A2', label: 'A2' },
+                { value: 'A3', label: 'A3' },
+                { value: 'A4', label: 'A4' },
               ]}
             />
           </section>
@@ -692,7 +694,7 @@ function StateCell({
   isEditing: boolean;
   onStartEdit: () => void;
   onCancel: () => void;
-  onSave: (next: { rank: 3 | 4 | 5; sig: number; ascension: 'A0' | 'A1' | 'A2' }) => void;
+  onSave: (next: { rank: 3 | 4 | 5; sig: number; ascension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4' }) => void;
   /** Fast-path confirm for screenshot-estimated states: keeps values, flips
    *  stateConfirmed:true. Only shown when the state is currently unconfirmed. */
   onConfirm: () => void;
@@ -706,7 +708,7 @@ function StateCell({
   // range) so the editor's setState typing stays clean.
   const [rank, setRank] = useState<3 | 4 | 5>(state.rank as 3 | 4 | 5);
   const [sig, setSig] = useState<number>(state.sig);
-  const [ascension, setAscension] = useState<'A0' | 'A1' | 'A2'>(state.ascension);
+  const [ascension, setAscension] = useState<'A0' | 'A1' | 'A2' | 'A3' | 'A4'>(state.ascension);
 
   // When the edit mode opens, sync from current state. (User may have changed
   // selectors then cancelled previously — start fresh from canonical state.)
@@ -807,7 +809,7 @@ function StateCell({
         />
         <select
           value={effectiveAscension}
-          onChange={(e) => setAscension(e.target.value as 'A0' | 'A1' | 'A2')}
+          onChange={(e) => setAscension(e.target.value as 'A0' | 'A1' | 'A2' | 'A3' | 'A4')}
           disabled={!ascendable}
           className="px-1 py-0.5 border border-[var(--color-rule)] rounded bg-[var(--color-paper)] text-xs disabled:opacity-50"
           aria-label="Ascension"
@@ -818,6 +820,8 @@ function StateCell({
             <>
               <option value="A1">A1</option>
               <option value="A2">A2</option>
+              <option value="A3">A3</option>
+              <option value="A4">A4</option>
             </>
           )}
         </select>

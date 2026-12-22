@@ -32,6 +32,9 @@ export {
   SigBrackets as SigBracketsSchema,
 } from './types.js';
 
+// Ascension levels
+export { ASCENSIONS, MAX_ASCENSION, ascensionLevel, nextAscension } from './types.js';
+
 // BHR + ceiling math
 export {
   calculateBHR,

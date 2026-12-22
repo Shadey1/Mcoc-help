@@ -26,7 +26,7 @@ export function RosterPicker({ champions, ownedIds, onAdd }: RosterPickerProps) 
   const [selected, setSelected] = useState<Champion | null>(null);
   const [rank, setRank] = useState<3 | 4 | 5>(4);
   const [sig, setSig] = useState(200);
-  const [ascension, setAscension] = useState<'A0' | 'A1' | 'A2'>('A0');
+  const [ascension, setAscension] = useState<'A0' | 'A1' | 'A2' | 'A3' | 'A4'>('A0');
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Search index — case-insensitive substring match, excludes owned champions
@@ -160,7 +160,7 @@ export function RosterPicker({ champions, ownedIds, onAdd }: RosterPickerProps) 
               <select
                 value={ascension}
                 onChange={(e) =>
-                  setAscension(e.target.value as 'A0' | 'A1' | 'A2')
+                  setAscension(e.target.value as 'A0' | 'A1' | 'A2' | 'A3' | 'A4')
                 }
                 disabled={!selected.ascendable}
                 className="mt-1 w-full px-2 py-1 border border-[var(--color-rule)] rounded bg-[var(--color-paper)] disabled:opacity-50"
@@ -170,6 +170,8 @@ export function RosterPicker({ champions, ownedIds, onAdd }: RosterPickerProps) 
                   <>
                     <option value="A1">A1</option>
                     <option value="A2">A2</option>
+                    <option value="A3">A3</option>
+                    <option value="A4">A4</option>
                   </>
                 )}
               </select>

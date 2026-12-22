@@ -35,7 +35,7 @@ const PUT_RATE_LIMIT_HOUR = 120;
 const PUT_RATE_LIMIT_DAY = 1440;
 
 const VALID_RANKS = new Set([3, 4, 5, 6]);
-const VALID_ASCENSIONS = new Set(['A0', 'A1', 'A2']);
+const VALID_ASCENSIONS = new Set(['A0', 'A1', 'A2', 'A3', 'A4']);
 const VALID_MODES = new Set(['snapshot', 'live']);
 
 type ShareMode = 'snapshot' | 'live';
@@ -44,7 +44,7 @@ type ChampionState = {
   championId: string;
   rank: 3 | 4 | 5 | 6;
   sig: number;
-  ascension: 'A0' | 'A1' | 'A2';
+  ascension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
 };
 
 type StoredShare = {
@@ -139,7 +139,7 @@ function validateChampions(value: unknown): { ok: true; champions: ChampionState
       return { ok: false, error: `champion at index ${i}: sig must be 0-200` };
     }
     if (typeof champ.ascension !== 'string' || !VALID_ASCENSIONS.has(champ.ascension)) {
-      return { ok: false, error: `champion at index ${i}: ascension must be A0, A1, or A2` };
+      return { ok: false, error: `champion at index ${i}: ascension must be A0 to A4` };
     }
   }
   return { ok: true, champions: value as ChampionState[] };

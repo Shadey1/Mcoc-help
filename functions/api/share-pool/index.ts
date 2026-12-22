@@ -30,14 +30,14 @@ const RATE_LIMIT_HOUR = 10;
 const RATE_LIMIT_DAY = 100;
 
 const VALID_RANKS = new Set([3, 4, 5, 6]);
-const VALID_ASCENSIONS = new Set(['A0', 'A1', 'A2']);
+const VALID_ASCENSIONS = new Set(['A0', 'A1', 'A2', 'A3', 'A4']);
 
 const MAX_BG_ROW_LEN = 500; // share URL + name fits comfortably
 const PLAYERS_PER_BG = 10;
 const BG_COUNT = 3;
 
 type FloorRank = 3 | 4 | 5 | 6;
-type FloorAsc = 'A0' | 'A1' | 'A2';
+type FloorAsc = 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
 type BgRow = { url: string; name: string };
 type TieredPool = { strong: string[]; mid: string[]; base: string[] };
 
@@ -140,7 +140,7 @@ function validatePayload(raw: unknown): PoolPayload | { error: string } {
     return { error: 'floor.rank must be 3, 4, 5, or 6' };
   }
   if (typeof floor.ascension !== 'string' || !VALID_ASCENSIONS.has(floor.ascension)) {
-    return { error: 'floor.ascension must be A0, A1, or A2' };
+    return { error: 'floor.ascension must be A0 to A4' };
   }
 
   // Optional bgs: 3 arrays, each ≤10 rows of { url, name } strings. Reject

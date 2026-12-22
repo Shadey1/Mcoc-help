@@ -5,6 +5,7 @@ import type {
   Rank,
   SigBrackets,
 } from './types.js';
+import { ascensionLevel, MAX_ASCENSION } from './types.js';
 import multipliers from './multipliers.json' with { type: 'json' };
 
 // ─── Constants loaded from data/formulas/multipliers.json ───────────────
@@ -20,6 +21,8 @@ export const ASCENSION_MULT: Record<Ascension, number> = {
   A0: multipliers.ascension.A0,
   A1: multipliers.ascension.A1,
   A2: multipliers.ascension.A2,
+  A3: multipliers.ascension.A3,
+  A4: multipliers.ascension.A4,
 };
 
 /**
@@ -59,10 +62,13 @@ function roundToTen(n: number): number {
  * 47,200 in game; the single multiply gives 47,190. The unascended base
  * itself is NOT rounded first: IIM R4 sig 200 A1 is 36,780 in game, which
  * only 34,052.8 × 1.08 reaches (34,050 × 1.08 rounds to 36,770).
+ *
+ * A3 and A4 are assumed to add the same 8% per step. Kabam has published
+ * their costs but not their stat gain; see _ascension_provenance.
  */
 function ascend(baseBHR: number, ascension: Ascension): number {
   let bhr = baseBHR;
-  const steps = ascension === 'A2' ? 2 : ascension === 'A1' ? 1 : 0;
+  const steps = ascensionLevel(ascension);
   for (let i = 0; i < steps; i++) bhr = roundToTen(bhr * ASCENSION_MULT.A1);
   return roundToTen(bhr);
 }
@@ -354,7 +360,7 @@ export function calculateCeilingBHR(
       `Champion ${champion.id} has no prestige data — partner-only stubs must never reach the engine.`,
     );
   }
-  const ceilingAsc: Ascension = champion.ascendable ? 'A2' : 'A0';
+  const ceilingAsc: Ascension = champion.ascendable ? MAX_ASCENSION : 'A0';
   if (overrides && overrides.size > 0) {
     const pinned = overrides.get(
       bhrOverrideKey(champion.id, 5, 200, ceilingAsc),

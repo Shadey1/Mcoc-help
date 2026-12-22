@@ -215,7 +215,9 @@ Key v5 changes:
   "ascension": {
     "A0": 1.00,
     "A1": 1.08,
-    "A2": 1.1664
+    "A2": 1.1664,
+    "A3": 1.2597,
+    "A4": 1.3605
   },
   "sigCurves": {
     "rank5_default": [0.0000, 0.2400, 0.3100, 0.4700, 0.5600, 0.6500, 0.7300, 0.8000, 0.8700, 0.9400, 1.0000],
@@ -323,7 +325,7 @@ For each owned champion (every R3+), compute:
 
 ```
 ceilingBHR = champion.prestige.rank5["200"] × ascensionMultMax
-           where ascensionMultMax = 1.1664 if ascendable else 1.00
+           where ascensionMultMax = 1.3605 (A4, estimated) if ascendable else 1.00
 
 prestigeDeltaIfMaxed = inTop30
                         ? (ceilingBHR - currentBHR) / 30
@@ -543,6 +545,7 @@ Captured 2026-05-06 from in-game prestige page.
 | A0 mult | 1.00 | Definition |
 | A1 mult | 1.08 | IIM, Pavitr, all A1 champions |
 | A2 mult | 1.1664 | 1.08 × 1.08 (compounding). Per Kabam's 2026-08 ascension update: A2 now stacks on top of A1 rather than additively on base. Pre-change value was 1.16 (Lizard 46120/39760, Patriot, Maestro). Kabam quoted +0.5% prestige for A2 champs; actual ratio 1.1664/1.16 = 1.00552 (matches). |
+| A3, A4 mult | 1.2597, 1.3605 | ESTIMATE: the 1.08 step continued. Levels arrived with Banquet 2026-12; stat gain not published. |
 
 ### Sig curve normalised fractions
 

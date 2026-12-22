@@ -1,4 +1,17 @@
-import type { AtomicMove, Champion, ChampionState, CostGate } from './types.js';
+import type {
+  Ascension,
+  AtomicMove,
+  Champion,
+  ChampionState,
+  CostGate,
+} from './types.js';
+import { MAX_ASCENSION } from './types.js';
+
+/** Materials per ascension level, as shown in the December 2026 livestream. */
+const ASCENSION_COST: Partial<Record<Ascension, string>> = {
+  A3: '500 T2 Dust, 200 T3 Dust, 20 class tokens, 2 champion tokens',
+  A4: '500 T2 Dust, 500 T3 Dust, 30 class tokens, 2 champion tokens',
+};
 
 /**
  * Derive the cost gates for an atomic move. Each move can have multiple
@@ -34,7 +47,10 @@ export function costGatesFor(move: AtomicMove, champion: Champion): CostGate[] {
       return [
         {
           kind: 'ascension',
-          label: `Ascend ${move.fromAscension}→${move.toAscension}: ${move.toAscension} cluster — pulls req'd`,
+          label: `Ascend ${move.fromAscension}→${move.toAscension}: ${
+            ASCENSION_COST[move.toAscension] ??
+            `${move.toAscension} cluster — pulls req'd`
+          }`,
         },
       ];
   }
@@ -59,7 +75,7 @@ export function statePersistenceNoteFor(
 ): string | null {
   // Only ascendable champions below max ascension
   if (!champion.ascendable) return null;
-  if (state.ascension === 'A2') return null;
+  if (state.ascension === MAX_ASCENSION) return null;
 
   // Only rank-up or sig-up moves (ascend is its own thing)
   if (move.kind === 'ascend') return null;

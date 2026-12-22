@@ -2,10 +2,11 @@
 
 import { useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
-import type {
-  Champion,
-  WarAssignment,
-  WarResult,
+import {
+  ascensionLevel,
+  type Champion,
+  type WarAssignment,
+  type WarResult,
 } from '@prestige-tools/engine';
 
 /**
@@ -164,8 +165,8 @@ function formatAsMarkdown(
   const playerIds = [...byPlayer.keys()].sort((a, b) => {
     const at = byPlayer.get(a)?.[0];
     const bt = byPlayer.get(b)?.[0];
-    const as = at ? at.rank * 10 + (at.ascension === 'A2' ? 2 : at.ascension === 'A1' ? 1 : 0) : -1;
-    const bs = bt ? bt.rank * 10 + (bt.ascension === 'A2' ? 2 : bt.ascension === 'A1' ? 1 : 0) : -1;
+    const as = at ? at.rank * 10 + ascensionLevel(at.ascension) : -1;
+    const bs = bt ? bt.rank * 10 + ascensionLevel(bt.ascension) : -1;
     if (as !== bs) return bs - as;
     return (nameByPlayer.get(a) ?? a).localeCompare(nameByPlayer.get(b) ?? b);
   });

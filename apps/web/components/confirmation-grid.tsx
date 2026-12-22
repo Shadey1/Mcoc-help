@@ -24,7 +24,7 @@ type Props = {
 type EditableState = {
   rank: 3 | 4 | 5;
   sig: number;
-  ascension: 'A0' | 'A1' | 'A2';
+  ascension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4';
 };
 
 /**
@@ -79,7 +79,7 @@ export function ConfirmationGrid({ cards, champions, onConfirm, onCancel }: Prop
   function setSig(index: number, sig: number) {
     setStateEdits((prev) => ({ ...prev, [index]: { ...prev[index]!, sig } }));
   }
-  function setAscension(index: number, ascension: 'A0' | 'A1' | 'A2') {
+  function setAscension(index: number, ascension: 'A0' | 'A1' | 'A2' | 'A3' | 'A4') {
     // We know the BHR, so re-derive (rank, sig) for the new ascension rather
     // than leaving stale values. Ascension shifts predicted BHR a lot, so the
     // matching rank/sig changes with it. Falls back to just setting ascension
@@ -350,13 +350,15 @@ export function ConfirmationGrid({ cards, champions, onConfirm, onCancel }: Prop
                   <select
                     value={edit.ascension}
                     onChange={(e) =>
-                      setAscension(index, e.target.value as 'A0' | 'A1' | 'A2')
+                      setAscension(index, e.target.value as 'A0' | 'A1' | 'A2' | 'A3' | 'A4')
                     }
                     className="px-1 py-0.5 border border-[var(--color-rule)] rounded bg-[var(--color-paper)]"
                   >
                     <option value="A0">A0</option>
                     <option value="A1">A1</option>
                     <option value="A2">A2</option>
+                    <option value="A3">A3</option>
+                    <option value="A4">A4</option>
                   </select>
                 )}
               </div>

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import {
   calculateBHR,
+  MAX_ASCENSION,
   type Ascension,
   type Champion,
   type Rank,
@@ -20,7 +21,7 @@ const RANKS: Rank[] = [3, 4, 5];
  * states to show.
  */
 export function BhrReferenceTable({ champion }: { champion: Champion }) {
-  const [asc, setAsc] = useState<Ascension>(champion.ascendable ? 'A2' : 'A0');
+  const [asc, setAsc] = useState<Ascension>(champion.ascendable ? MAX_ASCENSION : 'A0');
 
   return (
     <div className="space-y-3">
@@ -28,7 +29,7 @@ export function BhrReferenceTable({ champion }: { champion: Champion }) {
         <h2 className="editorial-heading text-xl">BHR reference</h2>
         {champion.ascendable && (
           <div className="inline-flex border border-[var(--color-rule)] rounded overflow-hidden text-xs">
-            {(['A0', 'A1', 'A2'] as Ascension[]).map((option) => (
+            {(['A0', 'A1', 'A2', 'A3', 'A4'] as Ascension[]).map((option) => (
               <button
                 key={option}
                 type="button"
@@ -49,6 +50,8 @@ export function BhrReferenceTable({ champion }: { champion: Champion }) {
         Every sig anchor × rank at {asc}. Sig levels in between interpolate
         smoothly (PCHIP) and round to the nearest 10 BHR — matching the in-game
         display.
+        {(asc === 'A3' || asc === 'A4') &&
+          ` ${asc} is an estimate: it assumes the same 8% per level as A1 and A2, which Kabam hasn't confirmed.`}
       </p>
       <div className="overflow-x-auto border border-[var(--color-rule)] rounded">
         <table className="w-full text-sm">

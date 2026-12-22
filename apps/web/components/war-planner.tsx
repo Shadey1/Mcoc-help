@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
+  ascensionLevel,
   assignWar,
   type Ascension,
   type Champion,
@@ -60,10 +61,12 @@ import { SharePoolModal } from './share-pool-modal';
  *   tier 5 — R4 A1 / R5 A0
  *   tier 6 — R4 A2 / R5 A1
  *   tier 7 — R5 A2 / R6 A0
- *   tier 8 — R6 A1
- *   tier 9 — R6 A2
+ *   tier 8 — R5 A3 / R6 A1
+ *   tier 9 — R5 A4 / R6 A2
+ *   tier 10 — R6 A3
+ *   tier 11 — R6 A4
  *
- * R6 tiers are included for forward-compat (no roster UI for R6 yet);
+ * R6-only tiers are included for forward-compat (no roster UI for R6 yet);
  * picking them today produces 0 placements.
  */
 type FloorOption = {
@@ -78,15 +81,16 @@ const FLOOR_OPTIONS: ReadonlyArray<FloorOption> = [
   { value: 't5', rank: 4, ascension: 'A1', label: 'R4 A1 / R5 A0 minimum' },
   { value: 't6', rank: 4, ascension: 'A2', label: 'R4 A2 / R5 A1 minimum' },
   { value: 't7', rank: 5, ascension: 'A2', label: 'R5 A2 / R6 A0 minimum' },
-  { value: 't8', rank: 6, ascension: 'A1', label: 'R6 A1 minimum' },
-  { value: 't9', rank: 6, ascension: 'A2', label: 'R6 A2 minimum (top of the ladder)' },
+  { value: 't8', rank: 5, ascension: 'A3', label: 'R5 A3 / R6 A1 minimum' },
+  { value: 't9', rank: 5, ascension: 'A4', label: 'R5 A4 / R6 A2 minimum' },
+  { value: 't10', rank: 6, ascension: 'A3', label: 'R6 A3 minimum' },
+  { value: 't11', rank: 6, ascension: 'A4', label: 'R6 A4 minimum (top of the ladder)' },
 ];
 
 /** Resolve the current floor back to its dropdown value via effective rank. */
 const RANK_BASE: Record<number, number> = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 7 };
-const ASC_LEVEL: Record<Ascension, number> = { A0: 0, A1: 1, A2: 2 };
 function effectiveTier(rank: Rank, ascension: Ascension): number {
-  return (RANK_BASE[rank] ?? rank) + ASC_LEVEL[ascension];
+  return (RANK_BASE[rank] ?? rank) + ascensionLevel(ascension);
 }
 function floorOptionValue(floor: { rank: Rank; ascension: Ascension }): string {
   const tier = effectiveTier(floor.rank, floor.ascension);
@@ -627,7 +631,7 @@ export function WarPlanner({ champions }: { champions: Champion[] }) {
           <p className="text-sm text-[var(--color-ink-soft)] max-w-2xl">
             Champions below this effective tier won&apos;t count as
             placeable. The ladder ties each ascension to a rank step:
-            R4 A1 ≡ R5 A0, R4 A2 ≡ R5 A1, R5 A2 ≡ R6 A0. R4 minimum
+            R4 A1 ≡ R5 A0, R4 A2 ≡ R5 A1, R5 A2 ≡ R6 A0, R5 A3 ≡ R6 A1, R5 A4 ≡ R6 A2. R4 minimum
             is the default for most rosters.
           </p>
         </div>

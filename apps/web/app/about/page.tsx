@@ -61,7 +61,8 @@ export default function AboutPage() {
           <li>
             <strong>Ascension multipliers:</strong> A0 = 1.00, A1 = 1.08,
             A2 = 1.1664 (compounding: 1.08 × 1.08 — per Kabam&apos;s 2026-08
-            update, previously additive 1.16)
+            update, previously additive 1.16). A3 and A4 are estimated at a
+            further 1.08 each until in-game numbers confirm them
           </li>
           <li>
             <strong>Sig curves:</strong> rank-dependent, concave. Sig 0 → 100
