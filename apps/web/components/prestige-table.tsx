@@ -249,7 +249,7 @@ export function PrestigeTable({ rows }: { rows: PrestigeRow[] }) {
               />
               <SortableHeader
                 column="a4"
-                label="A4 est."
+                label="A4"
                 align="right"
                 sortColumn={sortColumn}
                 sortDirection={sortDirection}

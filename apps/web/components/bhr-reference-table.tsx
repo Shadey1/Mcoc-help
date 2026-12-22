@@ -50,8 +50,6 @@ export function BhrReferenceTable({ champion }: { champion: Champion }) {
         Every sig anchor × rank at {asc}. Sig levels in between interpolate
         smoothly (PCHIP) and round to the nearest 10 BHR — matching the in-game
         display.
-        {asc === 'A4' &&
-          ' A4 is an estimate: it assumes the same 8% per level as A1 to A3, not yet checked in game.'}
       </p>
       <div className="overflow-x-auto border border-[var(--color-rule)] rounded">
         <table className="w-full text-sm">
