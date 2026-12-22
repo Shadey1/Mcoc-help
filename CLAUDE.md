@@ -92,7 +92,7 @@ Summoner mu3rto, captured 2026-05-06. Top-30 prestige: 38,410 (champion 36,120 +
 Key locked constants:
 - R5 = 1.0000, R4 = 0.8431, R3 = 0.6906
 - A0 = 1.00, A1 = 1.08, A2 = 1.08 × 1.08 applied step-wise with rounding to 10 after each step (Blue Marvel R5 sig 200 A2 = 47,200 in game; a single × 1.1664 gives 47,190). The unascended base is not rounded first (IIM R4 A1 = 36,780 needs 34,052.8 × 1.08). Compounding per Kabam's 2026-08 ascension update; was additive 1.16 pre-change.
-- A3 and A4 (Banquet 2026) are ESTIMATES at a further × 1.08 each, same step-wise rounding. Kabam published costs but no stat gain. Once an in-game A3 value is known, update `multipliers.json` and `ascend()` and remove the "estimate" notes in the UI (about, prestige, BHR reference, recommendations, scaling chart).
+- A3 (Banquet 2026) = a further × 1.08, same step-wise rounding. High Evolutionary R5 sig 200 A3 = 51,140 in game (Dave, 2026-12-22); the step rule on the published 40,600 gives 51,150, one display step high because that base is itself rounded. A4 is an ESTIMATE at one more × 1.08. Once an in-game A4 value is known, remove the A4 "estimate" notes in the UI (about, prestige, BHR reference, recommendations, scaling chart).
 
 ## Constraints
 

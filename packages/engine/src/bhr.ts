@@ -63,8 +63,8 @@ function roundToTen(n: number): number {
  * itself is NOT rounded first: IIM R4 sig 200 A1 is 36,780 in game, which
  * only 34,052.8 × 1.08 reaches (34,050 × 1.08 rounds to 36,770).
  *
- * A3 and A4 are assumed to add the same 8% per step. Kabam has published
- * their costs but not their stat gain; see _ascension_provenance.
+ * A3 adds the same 8% (checked in game); A4 is assumed to. See
+ * _ascension_provenance.
  */
 function ascend(baseBHR: number, ascension: Ascension): number {
   let bhr = baseBHR;

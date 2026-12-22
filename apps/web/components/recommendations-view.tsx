@@ -199,8 +199,8 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
       />
 
       <p className="text-xs text-[var(--color-ink-soft)]">
-        A3 and A4 gains are estimates. They assume each level adds the same 8%
-        as A1 and A2, which Kabam hasn&apos;t confirmed.
+        A4 gains are estimates. They assume the same 8% per level as A1 to A3,
+        not yet checked in game.
       </p>
 
       <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  calculateBHR,
   computeCeilings,
   effectiveRank,
   enumerateMoves,
@@ -54,5 +55,31 @@ describe('ascension levels A3 and A4', () => {
   it('extends the war ladder: R5 A4 ties R6 A2', () => {
     expect(effectiveRank(5, 'A4')).toBe(effectiveRank(6, 'A2'));
     expect(effectiveRank(6, 'A4')).toBeGreaterThan(effectiveRank(6, 'A3'));
+  });
+});
+
+describe('in-game ratings captured 2026-12-22', () => {
+  const real = (id: string, rank5: { '0': number; '200': number }): Champion => ({
+    ...champion,
+    id,
+    prestige: { rank5 },
+  });
+
+  it('High Evolutionary R5 sig 200 A3 = 51,140, within one display step', () => {
+    const predicted = calculateBHR(real('high-evolutionary', { '0': 30000, '200': 40600 }), {
+      ...at('A3'),
+      championId: 'high-evolutionary',
+    });
+    expect(Math.abs(predicted - 51140)).toBeLessThanOrEqual(10);
+  });
+
+  it('Doctor Doom (Doomsday) R4 sig 0 A1 = 26,970', () => {
+    const predicted = calculateBHR(real('doctor-doom-doomsday', { '0': 29620, '200': 40180 }), {
+      ...at('A1'),
+      championId: 'doctor-doom-doomsday',
+      rank: 4,
+      sig: 0,
+    });
+    expect(predicted).toBe(26970);
   });
 });

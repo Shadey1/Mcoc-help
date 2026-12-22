@@ -206,7 +206,8 @@ describe('calculateCeilingBHR — max obtainable BHR for ceiling view', () => {
       ascendable: true,
     });
     // 40600 → 43850 (A1) → 47360 (A2) → 51150 (A3) → 55240 (A4).
-    // A3 and A4 assume the 8% step continues; not confirmed in game.
+    // A3 is 51140 in game (2026-12-22): 10 below ours, as the published base
+    // is rounded. A4 assumes the 8% step continues.
     const at = (ascension: ChampionState['ascension']) =>
       calculateBHR(heroEvol, { championId: heroEvol.id, rank: 5, sig: 200, ascension });
     expect(at('A2')).toBe(47360);

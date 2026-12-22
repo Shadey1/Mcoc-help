@@ -545,7 +545,8 @@ Captured 2026-05-06 from in-game prestige page.
 | A0 mult | 1.00 | Definition |
 | A1 mult | 1.08 | IIM, Pavitr, all A1 champions |
 | A2 mult | 1.1664 | 1.08 × 1.08 (compounding). Per Kabam's 2026-08 ascension update: A2 now stacks on top of A1 rather than additively on base. Pre-change value was 1.16 (Lizard 46120/39760, Patriot, Maestro). Kabam quoted +0.5% prestige for A2 champs; actual ratio 1.1664/1.16 = 1.00552 (matches). |
-| A3, A4 mult | 1.2597, 1.3605 | ESTIMATE: the 1.08 step continued. Levels arrived with Banquet 2026-12; stat gain not published. |
+| A3 mult | 1.2597 | The 1.08 step continued. High Evolutionary R5 sig 200 A3 = 51,140 in game (2026-12-22), 51,150 predicted. |
+| A4 mult | 1.3605 | ESTIMATE: the 1.08 step continued again; not checked in game. |
 
 ### Sig curve normalised fractions
 
