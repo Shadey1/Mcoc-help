@@ -304,7 +304,7 @@ Algorithm:
 5. Attach cost gates per §20
 6. Sort by `top30Delta` descending, return the biggest
 
-Sig-ups and ascensions are scored as whole jumps (to sig 200, to A4), so they compare fairly with R4→R5. One ascension level is +8% and always lost to a rank-up (+19%); A0→A4 is +36%.
+Only A0→A1 counts as an ascension move here. A2 and above are far harder to get than rank-up or sig materials, so they appear only in the ceiling view.
 
 ### 8.2 Ceiling view ("what's worth investing in?")
 

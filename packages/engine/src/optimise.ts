@@ -5,7 +5,6 @@ import type {
   Rank,
   ScoredMove,
 } from './types.js';
-import { MAX_ASCENSION } from './types.js';
 import { calculateBHR, RANK_MULT, type BHROverrideMap } from './bhr.js';
 import { top30Sum } from './prestige.js';
 import { costGatesFor, statePersistenceNoteFor } from './costs.js';
@@ -20,9 +19,9 @@ import { costGatesFor, statePersistenceNoteFor } from './costs.js';
  * Scope rules:
  * - Rank-up: R4→R5 only in v1 (R3 supported as input but no R3→R4 move yet)
  * - Sig-up: full jump to sig 200 (intermediate sig levels are too granular)
- * - Ascend: full jump to the top level, only for `ascendable: true` champions.
- *   Scored one level at a time (+8%) it could never outrank R4→R5 (+19%),
- *   though A0→A4 is worth +36% and A2→A4 about the same as the rank-up.
+ * - Ascend: A0→A1 only, for `ascendable: true` champions. A2 and above are far
+ *   harder to get than rank-up or sig materials, so they belong to the
+ *   ceiling (Long-term) view, not a list of what to do next.
  */
 export function enumerateMoves(
   roster: ChampionState[],
@@ -63,12 +62,12 @@ export function enumerateMoves(
 
     // Ascend: only for ascendable champions
     if (champion.ascendable) {
-      if (state.ascension !== MAX_ASCENSION) {
+      if (state.ascension === 'A0') {
         moves.push({
           kind: 'ascend',
           championId: state.championId,
-          fromAscension: state.ascension,
-          toAscension: MAX_ASCENSION,
+          fromAscension: 'A0',
+          toAscension: 'A1',
         });
       }
     }

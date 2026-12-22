@@ -5,7 +5,6 @@ import {
   effectiveRank,
   enumerateMoves,
   nextAscension,
-  optimise,
   type Champion,
   type ChampionState,
 } from '../src/index.js';
@@ -32,17 +31,19 @@ const at = (ascension: ChampionState['ascension']): ChampionState => ({
 });
 
 describe('ascension levels A3 and A4', () => {
-  it('offers the whole jump to A4, and nothing once there', () => {
+  it('offers only A0→A1 as a next move; higher levels are long-term', () => {
     expect(nextAscension('A2')).toBe('A3');
     expect(nextAscension('A4')).toBeNull();
-    expect(enumerateMoves([at('A2')], lookup)).toEqual([
-      { kind: 'ascend', championId: 'test', fromAscension: 'A2', toAscension: 'A4' },
+    expect(enumerateMoves([at('A0')], lookup)).toEqual([
+      { kind: 'ascend', championId: 'test', fromAscension: 'A0', toAscension: 'A1' },
     ]);
-    expect(enumerateMoves([at('A4')], lookup)).toEqual([]);
+    for (const level of ['A1', 'A2', 'A3', 'A4'] as const) {
+      expect(enumerateMoves([at(level)], lookup)).toEqual([]);
+    }
   });
 
-  it('labels the total material cost of the jump', () => {
-    const label = (s: ChampionState) => optimise([s], lookup)[0]!.costGates[0]!.label;
+  it('labels the total ascension cost to the ceiling', () => {
+    const label = (s: ChampionState) => computeCeilings([s], lookup)[0]!.totalCostGates[0]!.label;
     expect(label(at('A2'))).toBe(
       'Ascend A2→A4: 1000 T2 Dust, 700 T3 Dust, 50 class tokens, 4 champion tokens',
     );

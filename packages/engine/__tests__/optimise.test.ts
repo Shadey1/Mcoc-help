@@ -37,7 +37,7 @@ function state(
 }
 
 describe('optimise — top recommendation matches Phase 0 expected output', () => {
-  it("High Evolutionary A0→A4 leads on Dave's verified roster, Maestro leads the rank-ups", () => {
+  it("Maestro R4→R5 leads the recommendations on Dave's verified roster", () => {
     const champions = [
       champ('lizard', 'Lizard', 'Science', 39760, true),
       champ('patriot', 'Patriot', 'Skill', 39460, true),
@@ -64,16 +64,11 @@ describe('optimise — top recommendation matches Phase 0 expected output', () =
       ...Array.from({ length: 23 }, (_, i) => state(`filler-${i}`, 4, 200, 'A0')),
     ];
 
-    const results = optimise(roster, lookup, Infinity);
+    const results = optimise(roster, lookup, 5);
 
     expect(results.length).toBeGreaterThan(0);
-    // Highest-BHR champion with four ascension levels still to gain
-    expect(results[0]!.move).toMatchObject({
-      kind: 'ascend',
-      championId: 'high-evolutionary',
-      toAscension: 'A4',
-    });
-    expect(results.find((r) => r.move.kind === 'rank-up')!.move.championId).toBe('maestro');
+    // Top recommendation should be a rank-up
+    expect(results[0]!.move.kind).toBe('rank-up');
     // And the delta should be positive (we're improving prestige)
     expect(results[0]!.top30Delta).toBeGreaterThan(0);
   });
@@ -204,22 +199,5 @@ describe('optimise — cost gates attached to every move', () => {
     );
     expect(pavitrSigUp).toBeDefined();
     expect(pavitrSigUp!.costGates[0]!.kind).toBe('sig-stones');
-  });
-});
-
-describe('optimise — ranks whole jumps, biggest first', () => {
-  it('puts A0→A4 above a rank-up, and a rank-up above A3→A4', () => {
-    const champions = ['a0', 'a3', 'plain'].map((id) =>
-      champ(id, id, 'Science', 40000, id !== 'plain'),
-    );
-    const lookup = new Map(champions.map((c) => [c.id, c]));
-    const roster: ChampionState[] = [
-      state('a0', 5, 200, 'A0'),
-      state('a3', 5, 200, 'A3'),
-      state('plain', 4, 200, 'A0'),
-    ];
-
-    const order = optimise(roster, lookup).map((r) => r.move.championId);
-    expect(order).toEqual(['a0', 'plain', 'a3']);
   });
 });

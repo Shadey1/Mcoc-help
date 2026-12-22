@@ -83,9 +83,10 @@ export default function AboutPage() {
         <p>Two views, same engine, different decisions.</p>
         <p>
           <strong>Short-term plan</strong> answers &ldquo;what should I do
-          next?&rdquo; — the biggest prestige jumps available, each taken as far as
-          it goes (rank up to R5, sig 200, or the top ascension level) and
-          ranked by the prestige delta to your top-30. Cost gates labelled so
+          next?&rdquo; — the biggest prestige jumps within reach (rank up, sig up to
+          200, ascend to A1), ranked by the prestige delta to your top-30. A2
+          and above are much harder to get, so they count in the Long-term plan
+          instead. Cost gates labelled so
           you can match against what you actually have. Click <strong>I&apos;ve done
           this</strong> on any move to mark it complete and watch the list refresh.
         </p>

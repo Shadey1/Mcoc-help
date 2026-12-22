@@ -389,8 +389,7 @@ function AtomicMovesList({
           </h3>
           <p className="text-sm text-[var(--color-ink-soft)]">
             These rank-up moves are available, but you&apos;d capture more
-            prestige by ascending the champion first (A0 up to A4), then ranking
-            up. Not wrong to do them now if you&apos;ve given up on the
+            prestige by ascending the champion to A1 first, then ranking up. Not wrong to do them now if you&apos;ve given up on the
             ascension pulls — just suboptimal sequencing.
           </p>
           <ol className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 list-none p-0">
