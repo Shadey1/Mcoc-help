@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   optimise,
+  optimiseByKind,
   type Champion,
   type ChampionState,
 } from '../src/index.js';
@@ -199,5 +200,56 @@ describe('optimise — cost gates attached to every move', () => {
     );
     expect(pavitrSigUp).toBeDefined();
     expect(pavitrSigUp!.costGates[0]!.kind).toBe('sig-stones');
+  });
+});
+
+describe('optimiseByKind — each resource gets its own ranking', () => {
+  // 20 R4 champions at sig 100 A1: rank-ups alone would fill a top-12 list.
+  const r4 = Array.from({ length: 20 }, (_, i) =>
+    champ(`r4-${i}`, `R4 ${i}`, 'Science', 41000 - i * 50, true),
+  );
+  const a0 = Array.from({ length: 10 }, (_, i) =>
+    champ(`a0-${i}`, `A0 ${i}`, 'Tech', 40000 - i * 50, true),
+  );
+  const lookup = new Map([...r4, ...a0].map((c) => [c.id, c]));
+  const roster: ChampionState[] = [
+    ...r4.map((c) => state(c.id, 4, 100, 'A1')),
+    ...a0.map((c) => state(c.id, 4, 200, 'A0')),
+  ];
+
+  it('surfaces ascensions that a single ranked list crowds out', () => {
+    const single = optimise(roster, lookup, 12);
+    expect(single.some((m) => m.move.kind === 'ascend')).toBe(false);
+
+    const groups = optimiseByKind(roster, lookup, 6);
+    expect(groups.ascensions).toHaveLength(6);
+    expect(groups.sigUps).toHaveLength(6);
+    expect(groups.rankUps).toHaveLength(6);
+  });
+
+  it('keeps deferred rank-ups apart and ranks every group by gain', () => {
+    const groups = optimiseByKind(roster, lookup, 6);
+    expect(groups.rankUps.every((m) => !m.deferRecommendation)).toBe(true);
+    expect(
+      groups.deferredRankUps.every((m) => m.deferRecommendation === 'ascend-first'),
+    ).toBe(true);
+    expect(groups.deferredRankUps).toHaveLength(6);
+    for (const list of Object.values(groups)) {
+      const deltas = list.map((m) => m.top30Delta);
+      expect(deltas).toEqual([...deltas].sort((a, b) => b - a));
+    }
+  });
+
+  it('leaves out moves that add no prestige', () => {
+    const low = champ('low', 'Low', 'Skill', 20000, true);
+    const withLow = new Map([...lookup, [low.id, low] as const]);
+    const groups = optimiseByKind(
+      [...roster, state('low', 3, 0, 'A0')],
+      withLow,
+      100,
+    );
+    expect(
+      Object.values(groups).flat().some((m) => m.move.championId === 'low'),
+    ).toBe(false);
   });
 });

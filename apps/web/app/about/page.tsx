@@ -83,8 +83,10 @@ export default function AboutPage() {
         <p>Two views, same engine, different decisions.</p>
         <p>
           <strong>Short-term plan</strong> answers &ldquo;what should I do
-          next?&rdquo; — every available atomic move (rank up, sig up, ascend),
-          ranked by the prestige delta to your top-30. Cost gates labelled so
+          next?&rdquo; — the best single moves, grouped by what they cost you
+          (rank up, ascend, sig stones, relics) because those materials
+          can&apos;t be swapped for one another. Each group is ranked by the
+          prestige delta to your top-30. Cost gates labelled so
           you can match against what you actually have. Click <strong>I&apos;ve done
           this</strong> on any move to mark it complete and watch the list refresh.
         </p>

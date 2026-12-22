@@ -1,15 +1,16 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import {
   applyMove,
   computeCeilings,
   enumerateRelicMoves,
-  optimise,
+  optimiseByKind,
   planSteps,
   type Champion,
   type ChampionState,
+  type MoveGroups,
   type Roster,
   type ScoredMove,
   type ScoredRelicMove,
@@ -37,14 +38,6 @@ type Toast = {
   message: string;
   prevRoster: Roster;
 };
-
-// Discriminated union representing a single ranked atomic move — either a
-// champion move (rank-up / sig-up / ascend) or a relic move (level-up /
-// rank-up of relics). Carries a unified `top30Delta` field that lets the
-// renderer sort heterogeneous moves on one axis: change in total prestige.
-type InterleavedAtomicMove =
-  | { kind: 'champion'; data: ScoredMove; top30Delta: number }
-  | { kind: 'relic'; data: ScoredRelicMove; top30Delta: number };
 
 export function RecommendationsView({ champions }: RecommendationsViewProps) {
   const [roster, setRoster] = useState<Roster>({ champions: [] });
@@ -94,8 +87,7 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
 
   // Compute relic moves unconditionally (hook must run on every render,
   // regardless of whether bundle has loaded or roster is empty). Falls back
-  // to empty array while bundle is null. Returns ScoredRelicMove[] which the
-  // AtomicMovesList then converts to InterleavedAtomicMove.
+  // to empty array while bundle is null.
   const relicMoves = useMemo(() => {
     if (!relicBundle) return [];
     return enumerateRelicMoves(
@@ -132,7 +124,7 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
   const championLookup = new Map(champions.map((c) => [c.id, c]));
   // Defensive: drop states referencing champions not in the current seed
   const validStates = roster.champions.filter((s) => championLookup.has(s.championId));
-  const moves = optimise(validStates, championLookup, 12, overrides);
+  const moveGroups = optimiseByKind(validStates, championLookup, 6, overrides);
   // Multi-step plan: 10 greedy moves with cumulative delta. Computed
   // lazily — only when the user switches to the Plan tab.
   const plan: PlanStep[] =
@@ -250,7 +242,7 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
 
       {mode === 'atomic' && (
         <AtomicMovesList
-          moves={moves}
+          groups={moveGroups}
           relicMoves={relicMoves}
           relicCutoff={relicCutoff}
           championLookup={championLookup}
@@ -316,74 +308,125 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
   );
 }
 
+type MoveSection = {
+  key: string;
+  title: string;
+  blurb: string;
+  topDelta: number;
+  cards: (isFirstSection: boolean) => ReactNode;
+};
+
+const MOVE_GRID =
+  'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 list-none p-0';
+
+/**
+ * One section per resource the player spends. The section holding the biggest
+ * gain comes first, so its first card is still the best single move overall.
+ */
 function AtomicMovesList({
-  moves,
+  groups,
   relicMoves,
   relicCutoff,
   championLookup,
   onMoveDone,
 }: {
-  moves: ScoredMove[];
+  groups: MoveGroups;
   relicMoves: ScoredRelicMove[];
   relicCutoff: number;
   championLookup: Map<string, Champion>;
   onMoveDone: (move: ScoredMove) => void;
 }) {
-  if (moves.length === 0 && relicMoves.length === 0) {
+  const championSection = (
+    key: string,
+    title: string,
+    blurb: string,
+    moves: ScoredMove[],
+  ): MoveSection => ({
+    key,
+    title,
+    blurb,
+    topDelta: moves[0]?.top30Delta ?? 0,
+    cards: (isFirstSection) =>
+      moves.map((move, idx) => (
+        <li key={`${move.move.championId}-${move.move.kind}`}>
+          <MoveCard
+            move={move}
+            rank={idx + 1}
+            champion={championLookup.get(move.move.championId)}
+            onDone={() => onMoveDone(move)}
+            highlight={isFirstSection && idx === 0}
+          />
+        </li>
+      )),
+  });
+
+  const rankedRelics = relicMoves
+    .map((data) => ({
+      data,
+      top30Delta: relicTop30Delta(data.beforeBHR, data.afterBHR, relicCutoff),
+    }))
+    .sort((a, b) => b.top30Delta - a.top30Delta);
+
+  const sections: MoveSection[] = [
+    championSection(
+      'rank-up',
+      'Rank up',
+      'Best use of your T6B and T3A catalysts.',
+      groups.rankUps,
+    ),
+    championSection(
+      'ascend',
+      'Ascend',
+      'Best use of your ascension materials, one level at a time.',
+      groups.ascensions,
+    ),
+    championSection(
+      'sig-up',
+      'Awaken and add sig stones',
+      'Best use of your sig stones. Gains are for going all the way to sig 200.',
+      groups.sigUps,
+    ),
+    {
+      key: 'relic',
+      title: 'Relics',
+      blurb: 'Relic moves that raise your relic prestige.',
+      topDelta: rankedRelics[0]?.top30Delta ?? 0,
+      cards: (isFirstSection: boolean) =>
+        rankedRelics.map((m, idx) => (
+          <li key={relicMoveKey(m.data)}>
+            <RelicMoveCard
+              move={m.data}
+              rank={idx + 1}
+              top30Delta={m.top30Delta}
+              highlight={isFirstSection && idx === 0}
+            />
+          </li>
+        )),
+    },
+  ]
+    .filter((s) => s.topDelta > 0)
+    .sort((a, b) => b.topDelta - a.topDelta);
+
+  if (sections.length === 0 && groups.deferredRankUps.length === 0) {
     return (
       <p className="text-[var(--color-ink-soft)] italic">
-        No moves available. Your roster might be fully developed, or you may need
-        to add more champions to enable rank-up enumeration.
+        No moves would raise your prestige right now. Your roster might be fully
+        developed, or you may need to add more champions.
       </p>
     );
   }
 
-  // Build interleaved list of non-deferred champion moves + relic moves.
-  // Both sides expose a top30Delta on the same scale (change to total
-  // prestige), so a single sort produces the correct ranked recommendation.
-  const interleaved: InterleavedAtomicMove[] = [
-    ...moves
-      .filter((m) => !m.deferRecommendation)
-      .map((m): InterleavedAtomicMove => ({
-        kind: 'champion',
-        data: m,
-        top30Delta: m.top30Delta,
-      })),
-    ...relicMoves.map((m): InterleavedAtomicMove => ({
-      kind: 'relic',
-      data: m,
-      top30Delta: relicTop30Delta(m.beforeBHR, m.afterBHR, relicCutoff),
-    })),
-  ].sort((a, b) => b.top30Delta - a.top30Delta);
-
-  // Deferred section stays champion-only — relic moves don't have the
-  // ascend-first sequencing rule.
-  const deferredMoves = moves.filter((m) => m.deferRecommendation === 'ascend-first');
-
   return (
     <div className="space-y-8">
-      <ol className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 list-none p-0">
-        {interleaved.map((m, idx) => (
-          <li key={moveKey(m)}>
-            {m.kind === 'champion' ? (
-              <MoveCard
-                move={m.data}
-                rank={idx + 1}
-                champion={championLookup.get(m.data.move.championId)}
-                onDone={() => onMoveDone(m.data)}
-              />
-            ) : (
-              <RelicMoveCard
-                move={m.data}
-                rank={idx + 1}
-                top30Delta={m.top30Delta}
-              />
-            )}
-          </li>
-        ))}
-      </ol>
+      {sections.map((section, idx) => (
+        <section key={section.key} className="space-y-3">
+          <h3 className="editorial-heading text-xl">{section.title}</h3>
+          <p className="text-sm text-[var(--color-ink-soft)]">{section.blurb}</p>
+          <ol className={MOVE_GRID}>{section.cards(idx === 0)}</ol>
+        </section>
+      ))}
 
-      {deferredMoves.length > 0 && (
+      {groups.deferredRankUps.length > 0 && (
         <section className="space-y-3 pt-4 border-t border-[var(--color-rule)]">
           <h3 className="editorial-heading text-lg text-[var(--color-ink-soft)]">
             Deferred — ascend first
@@ -394,8 +437,8 @@ function AtomicMovesList({
             up. Not wrong to do them now if you&apos;ve given up on the
             ascension pulls — just suboptimal sequencing.
           </p>
-          <ol className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 list-none p-0">
-            {deferredMoves.map((move) => (
+          <ol className={MOVE_GRID}>
+            {groups.deferredRankUps.map((move) => (
               <li key={`${move.move.championId}-${move.move.kind}`}>
                 <MoveCard
                   move={move}
@@ -419,6 +462,7 @@ function MoveCard({
   champion,
   onDone,
   dimmed,
+  highlight,
   cumulativeDelta,
   doneLabel,
 }: {
@@ -427,13 +471,15 @@ function MoveCard({
   champion: Champion | undefined;
   onDone?: () => void;
   dimmed?: boolean;
+  /** Marks the single best move on the page. */
+  highlight?: boolean;
   /** Multi-step plan only — cumulative delta after this step. */
   cumulativeDelta?: number;
   /** Override the done-button label (defaults to "✓ I've done this"). */
   doneLabel?: string;
 }) {
   const moveDescription = describeMove(move);
-  const isTop = rank === 1;
+  const isTop = Boolean(highlight);
 
   return (
     <div
@@ -531,14 +577,16 @@ function RelicMoveCard({
   move,
   rank,
   top30Delta,
+  highlight,
 }: {
   move: ScoredRelicMove;
   rank: number;
   top30Delta: number;
+  highlight: boolean;
 }) {
   const subject = relicMoveSubject(move);
   const description = describeRelicMove(move);
-  const isTop = rank === 1;
+  const isTop = highlight;
 
   return (
     <div
@@ -632,6 +680,7 @@ function PlanList({
               move={step.move}
               rank={step.index}
               champion={championLookup.get(step.move.move.championId)}
+              highlight={step.index === 1}
               cumulativeDelta={step.cumulativeDelta}
               onDone={() => onStepDone(step.move)}
               doneLabel={`✓ I've done step ${step.index}`}
@@ -899,8 +948,7 @@ const BATTLECAST6_NAMES: Record<string, string> = {
 
 /**
  * Convert a relic move's raw BHR delta into a top-30-prestige-average delta
- * comparable to a champion ScoredMove.top30Delta. This is what lets us sort
- * heterogeneous moves on one axis.
+ * comparable to a champion ScoredMove.top30Delta.
  *
  * - If the move's afterBHR is at or below the cutoff, the move doesn't enter
  *   top-30 and the prestige delta is zero. (The engine pre-filters these,
@@ -921,11 +969,8 @@ function relicTop30Delta(beforeBHR: number, afterBHR: number, cutoff: number): n
   return (afterBHR - cutoff) / 30;
 }
 
-function moveKey(m: InterleavedAtomicMove): string {
-  if (m.kind === 'champion') {
-    return `c-${m.data.move.championId}-${m.data.move.kind}`;
-  }
-  const rm = m.data.move;
+function relicMoveKey(move: ScoredRelicMove): string {
+  const rm = move.move;
   switch (rm.kind) {
     case 'level-up':
       return `r-${rm.starTier}-lvl-r${rm.from.rank}-l${rm.from.level}-to${rm.toLevel}`;

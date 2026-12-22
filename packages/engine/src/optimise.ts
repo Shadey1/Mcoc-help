@@ -190,3 +190,40 @@ export function optimise(
     })
     .slice(0, topN);
 }
+
+export type MoveGroups = {
+  rankUps: ScoredMove[];
+  ascensions: ScoredMove[];
+  sigUps: ScoredMove[];
+  /** Rank-ups flagged ascend-first, kept apart from the ones to do now. */
+  deferredRankUps: ScoredMove[];
+};
+
+/**
+ * The best moves for each kind of resource, each list ranked by prestige gain.
+ *
+ * Catalysts, ascension materials and sig stones can't be swapped for one
+ * another, so a rank-up never competes with an ascension for the same spend.
+ * On one shared list it always wins anyway: R4→R5 adds about 19% to a
+ * champion and one ascension step 8%, so a roster with a dozen R4 champions
+ * would never be shown an ascension. Moves that add no prestige are left out.
+ */
+export function optimiseByKind(
+  roster: ChampionState[],
+  championLookup: Map<string, Champion>,
+  perGroup = 6,
+  overrides?: BHROverrideMap,
+): MoveGroups {
+  const gains = optimise(roster, championLookup, Infinity, overrides).filter(
+    (m) => m.top30Delta > 0,
+  );
+  const best = (keep: (m: ScoredMove) => boolean) =>
+    gains.filter(keep).slice(0, perGroup);
+
+  return {
+    rankUps: best((m) => m.move.kind === 'rank-up' && !m.deferRecommendation),
+    ascensions: best((m) => m.move.kind === 'ascend'),
+    sigUps: best((m) => m.move.kind === 'sig-up'),
+    deferredRankUps: best((m) => m.deferRecommendation === 'ascend-first'),
+  };
+}

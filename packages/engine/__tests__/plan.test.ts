@@ -108,6 +108,19 @@ describe('planSteps — greedy multi-step planner', () => {
     }
   });
 
+  it('still finds a plan when deferred rank-ups outnumber everything else', () => {
+    // 30 A0-ascendable R4 champions: 30 deferred rank-ups outscore every ascend.
+    const champions = Array.from({ length: 30 }, (_, i) =>
+      makeChampion(`c${i}`, `Champ${i}`, 'Tech', 30000, 40000, true),
+    );
+    const states = champions.map((c) => makeState(c.id, 4, 200, 'A0'));
+    const lookup = new Map(champions.map((c) => [c.id, c]));
+
+    const plan = planSteps(states, lookup, 10);
+    expect(plan).toHaveLength(10);
+    expect(plan[0]!.move.move.kind).toBe('ascend');
+  });
+
   it('stops early when no positive-delta non-deferred move exists', () => {
     // Roster with all champions already fully developed — no moves available.
     const champions: Champion[] = [];

@@ -101,8 +101,8 @@ the rest of the app works fine — only share creation and the `/r/` page fail.
 - **Roster table:** every owned champion with current BHR, ceiling,
   headroom Δ, prestige-impact-if-maxed, in-top-30 indicator, plus a summary
   bar (champion count, top-30 prestige, cutoff BHR, highest BHR).
-- **Recommendations view (atomic):** top-10 ranked moves with cost-gate
-  badges (rank-cats / sig-stones / ascension), partitioned into "proceed" and
+- **Recommendations view (atomic):** top 6 moves per resource (rank up / ascend /
+  sig stones, plus relics) with cost-gate badges, and a separate group for
   "deferred — ascend first" per the v5 deferral rule.
 - **Recommendations view (ceiling):** top-10 long-term plays sorted by
   prestige delta if fully developed. The Phase 0 "Blue Marvel +449" insight
