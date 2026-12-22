@@ -32,18 +32,21 @@ const at = (ascension: ChampionState['ascension']): ChampionState => ({
 });
 
 describe('ascension levels A3 and A4', () => {
-  it('steps one level at a time and stops at A4', () => {
+  it('offers the whole jump to A4, and nothing once there', () => {
     expect(nextAscension('A2')).toBe('A3');
     expect(nextAscension('A4')).toBeNull();
     expect(enumerateMoves([at('A2')], lookup)).toEqual([
-      { kind: 'ascend', championId: 'test', fromAscension: 'A2', toAscension: 'A3' },
+      { kind: 'ascend', championId: 'test', fromAscension: 'A2', toAscension: 'A4' },
     ]);
     expect(enumerateMoves([at('A4')], lookup)).toEqual([]);
   });
 
-  it('labels the A3 and A4 material costs', () => {
+  it('labels the total material cost of the jump', () => {
     const label = (s: ChampionState) => optimise([s], lookup)[0]!.costGates[0]!.label;
-    expect(label(at('A2'))).toContain('200 T3 Dust, 20 class tokens');
+    expect(label(at('A2'))).toBe(
+      'Ascend A2→A4: 1000 T2 Dust, 700 T3 Dust, 50 class tokens, 4 champion tokens',
+    );
+    expect(label(at('A0'))).toContain("A1 + A2 clusters (pulls req'd), 1000 T2 Dust");
     expect(label(at('A3'))).toContain('500 T3 Dust, 30 class tokens');
   });
 

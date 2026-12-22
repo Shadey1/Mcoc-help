@@ -54,8 +54,7 @@ export {
 } from './prestige.js';
 
 // Atomic moves view
-export { enumerateMoves, applyMove, optimise, optimiseByKind } from './optimise.js';
-export type { MoveGroups } from './optimise.js';
+export { enumerateMoves, applyMove, optimise } from './optimise.js';
 
 // Multi-step plan (atomic moves sequenced)
 export { planSteps } from './plan.js';

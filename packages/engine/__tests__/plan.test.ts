@@ -109,7 +109,7 @@ describe('planSteps — greedy multi-step planner', () => {
   });
 
   it('still finds a plan when deferred rank-ups outnumber everything else', () => {
-    // 30 A0-ascendable R4 champions: 30 deferred rank-ups outscore every ascend.
+    // 30 A0-ascendable R4 champions, each with a deferred rank-up.
     const champions = Array.from({ length: 30 }, (_, i) =>
       makeChampion(`c${i}`, `Champ${i}`, 'Tech', 30000, 40000, true),
     );
@@ -119,36 +119,6 @@ describe('planSteps — greedy multi-step planner', () => {
     const plan = planSteps(states, lookup, 10);
     expect(plan).toHaveLength(10);
     expect(plan[0]!.move.move.kind).toBe('ascend');
-  });
-
-  it('takes turns between move types, biggest gain first', () => {
-    // 30 A1 champions at R4 sig 100: rank-ups alone would fill all 9 steps.
-    const champions = Array.from({ length: 30 }, (_, i) =>
-      makeChampion(`c${i}`, `Champ${i}`, 'Tech', 30000, 40000, true),
-    );
-    const states = champions.map((c) => makeState(c.id, 4, 100, 'A1'));
-    const lookup = new Map(champions.map((c) => [c.id, c]));
-
-    const plan = planSteps(states, lookup, 9);
-    expect(plan[0]!.move.move.kind).toBe('rank-up');
-    for (let i = 0; i < 9; i += 3) {
-      const round = plan.slice(i, i + 3).map((s) => s.move);
-      expect(new Set(round.map((m) => m.move.kind)).size).toBe(3);
-      const gains = round.map((m) => m.top30Delta);
-      expect(gains).toEqual([...gains].sort((a, b) => b - a));
-    }
-  });
-
-  it('passes over a move type with nothing to gain', () => {
-    // Sig 200 and not ascendable: only rank-ups are left.
-    const champions = Array.from({ length: 30 }, (_, i) =>
-      makeChampion(`c${i}`, `Champ${i}`, 'Tech', 30000, 40000, false),
-    );
-    const states = champions.map((c) => makeState(c.id, 4, 200, 'A0'));
-    const lookup = new Map(champions.map((c) => [c.id, c]));
-
-    const plan = planSteps(states, lookup, 5);
-    expect(plan.map((s) => s.move.move.kind)).toEqual(Array(5).fill('rank-up'));
   });
 
   it('stops early when no positive-delta non-deferred move exists', () => {

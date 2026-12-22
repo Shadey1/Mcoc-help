@@ -1,5 +1,4 @@
 import type {
-  AtomicMove,
   Champion,
   ChampionState,
   ScoredMove,
@@ -21,16 +20,10 @@ export type PlanStep = {
 };
 
 /**
- * Multi-step planner. At each step, runs optimise() against the working
- * roster, picks the top non-deferred move with positive delta, applies it,
- * and continues. Move types take turns: a rank-up, an ascension and a sig-up
- * are each used once, biggest gain first, before any type comes round again.
- * A type with nothing to gain is passed over. Returns up to `targetSteps` steps; stops
+ * Greedy multi-step planner. At each step, runs optimise() against the
+ * working roster, picks the top non-deferred move with positive delta,
+ * applies it, and continues. Returns up to `targetSteps` steps; stops
  * earlier if no positive-delta non-deferred move is available.
- *
- * Why take turns: the three types spend different materials, so they don't
- * compete. Going purely by gain, R4→R5 fills the plan and ascensions never
- * show (see optimiseByKind()).
  *
  * Why filter deferred moves: the deferral flag (architecture-v5 §8.3)
  * marks rank-ups on A0-ascendable champions — taking the rank-up before
@@ -44,7 +37,7 @@ export type PlanStep = {
  * T3A, A1 cluster, etc.) are enough signal for the user to recognise
  * which moves they can actually act on.
  *
- * Why one step at a time is fine: most champion developments are independent (rank-up
+ * Why greedy is fine: most champion developments are independent (rank-up
  * X doesn't affect Y's BHR). The cases where they interact — top-30
  * displacement — are picked up correctly by re-running optimise() against
  * the updated roster after each step.
@@ -58,7 +51,6 @@ export function planSteps(
   const steps: PlanStep[] = [];
   let currentRoster = roster;
   let cumulative = 0;
-  const usedThisRound = new Set<AtomicMove['kind']>();
 
   for (let i = 0; i < targetSteps; i++) {
     // optimise() returns scored moves sorted by top30Delta desc, with
@@ -74,12 +66,7 @@ export function planSteps(
 
     if (candidates.length === 0) break;
 
-    let chosen = candidates.find((m) => !usedThisRound.has(m.move.kind));
-    if (!chosen) {
-      usedThisRound.clear();
-      chosen = candidates[0]!;
-    }
-    usedThisRound.add(chosen.move.kind);
+    const chosen = candidates[0]!;
     currentRoster = applyMove(currentRoster, chosen.move);
     cumulative += chosen.top30Delta;
 

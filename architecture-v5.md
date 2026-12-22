@@ -302,8 +302,9 @@ Algorithm:
 3. Re-sort the roster, recompute top-30 average, derive `top30Delta`
 4. Apply deferral check: if move is R4→R5 on a champion with `ascendable: true` and current ascension == A0, flag `deferRecommendation: 'ascend-first'`
 5. Attach cost gates per §20
-6. Sort by `top30Delta` descending
-7. For the Short-term view, group by resource (rank-up, ascend, sig-up) and return the top 6 of each (`optimiseByKind`). On one shared list R4→R5 (+19%) always beats a single ascension step (+8%), which hid ascensions from any roster with a dozen R4 champions
+6. Sort by `top30Delta` descending, return the biggest
+
+Sig-ups and ascensions are scored as whole jumps (to sig 200, to A4), so they compare fairly with R4→R5. One ascension level is +8% and always lost to a rank-up (+19%); A0→A4 is +36%.
 
 ### 8.2 Ceiling view ("what's worth investing in?")
 

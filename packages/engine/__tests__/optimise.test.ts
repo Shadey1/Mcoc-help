@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   optimise,
-  optimiseByKind,
   type Champion,
   type ChampionState,
 } from '../src/index.js';
@@ -38,7 +37,7 @@ function state(
 }
 
 describe('optimise — top recommendation matches Phase 0 expected output', () => {
-  it("Maestro R4→R5 leads the recommendations on Dave's verified roster", () => {
+  it("High Evolutionary A0→A4 leads on Dave's verified roster, Maestro leads the rank-ups", () => {
     const champions = [
       champ('lizard', 'Lizard', 'Science', 39760, true),
       champ('patriot', 'Patriot', 'Skill', 39460, true),
@@ -65,11 +64,16 @@ describe('optimise — top recommendation matches Phase 0 expected output', () =
       ...Array.from({ length: 23 }, (_, i) => state(`filler-${i}`, 4, 200, 'A0')),
     ];
 
-    const results = optimise(roster, lookup, 5);
+    const results = optimise(roster, lookup, Infinity);
 
     expect(results.length).toBeGreaterThan(0);
-    // Top recommendation should be a rank-up
-    expect(results[0]!.move.kind).toBe('rank-up');
+    // Highest-BHR champion with four ascension levels still to gain
+    expect(results[0]!.move).toMatchObject({
+      kind: 'ascend',
+      championId: 'high-evolutionary',
+      toAscension: 'A4',
+    });
+    expect(results.find((r) => r.move.kind === 'rank-up')!.move.championId).toBe('maestro');
     // And the delta should be positive (we're improving prestige)
     expect(results[0]!.top30Delta).toBeGreaterThan(0);
   });
@@ -203,53 +207,19 @@ describe('optimise — cost gates attached to every move', () => {
   });
 });
 
-describe('optimiseByKind — each resource gets its own ranking', () => {
-  // 20 R4 champions at sig 100 A1: rank-ups alone would fill a top-12 list.
-  const r4 = Array.from({ length: 20 }, (_, i) =>
-    champ(`r4-${i}`, `R4 ${i}`, 'Science', 41000 - i * 50, true),
-  );
-  const a0 = Array.from({ length: 10 }, (_, i) =>
-    champ(`a0-${i}`, `A0 ${i}`, 'Tech', 40000 - i * 50, true),
-  );
-  const lookup = new Map([...r4, ...a0].map((c) => [c.id, c]));
-  const roster: ChampionState[] = [
-    ...r4.map((c) => state(c.id, 4, 100, 'A1')),
-    ...a0.map((c) => state(c.id, 4, 200, 'A0')),
-  ];
-
-  it('surfaces ascensions that a single ranked list crowds out', () => {
-    const single = optimise(roster, lookup, 12);
-    expect(single.some((m) => m.move.kind === 'ascend')).toBe(false);
-
-    const groups = optimiseByKind(roster, lookup, 6);
-    expect(groups.ascensions).toHaveLength(6);
-    expect(groups.sigUps).toHaveLength(6);
-    expect(groups.rankUps).toHaveLength(6);
-  });
-
-  it('keeps deferred rank-ups apart and ranks every group by gain', () => {
-    const groups = optimiseByKind(roster, lookup, 6);
-    expect(groups.rankUps.every((m) => !m.deferRecommendation)).toBe(true);
-    expect(
-      groups.deferredRankUps.every((m) => m.deferRecommendation === 'ascend-first'),
-    ).toBe(true);
-    expect(groups.deferredRankUps).toHaveLength(6);
-    for (const list of Object.values(groups)) {
-      const deltas = list.map((m) => m.top30Delta);
-      expect(deltas).toEqual([...deltas].sort((a, b) => b - a));
-    }
-  });
-
-  it('leaves out moves that add no prestige', () => {
-    const low = champ('low', 'Low', 'Skill', 20000, true);
-    const withLow = new Map([...lookup, [low.id, low] as const]);
-    const groups = optimiseByKind(
-      [...roster, state('low', 3, 0, 'A0')],
-      withLow,
-      100,
+describe('optimise — ranks whole jumps, biggest first', () => {
+  it('puts A0→A4 above a rank-up, and a rank-up above A3→A4', () => {
+    const champions = ['a0', 'a3', 'plain'].map((id) =>
+      champ(id, id, 'Science', 40000, id !== 'plain'),
     );
-    expect(
-      Object.values(groups).flat().some((m) => m.move.championId === 'low'),
-    ).toBe(false);
+    const lookup = new Map(champions.map((c) => [c.id, c]));
+    const roster: ChampionState[] = [
+      state('a0', 5, 200, 'A0'),
+      state('a3', 5, 200, 'A3'),
+      state('plain', 4, 200, 'A0'),
+    ];
+
+    const order = optimise(roster, lookup).map((r) => r.move.championId);
+    expect(order).toEqual(['a0', 'plain', 'a3']);
   });
 });

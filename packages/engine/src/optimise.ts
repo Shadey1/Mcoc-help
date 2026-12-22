@@ -5,7 +5,7 @@ import type {
   Rank,
   ScoredMove,
 } from './types.js';
-import { nextAscension } from './types.js';
+import { MAX_ASCENSION } from './types.js';
 import { calculateBHR, RANK_MULT, type BHROverrideMap } from './bhr.js';
 import { top30Sum } from './prestige.js';
 import { costGatesFor, statePersistenceNoteFor } from './costs.js';
@@ -13,14 +13,16 @@ import { costGatesFor, statePersistenceNoteFor } from './costs.js';
 /**
  * Enumerate every atomic move available from a roster.
  *
- * "Atomic" = a single rank-up, sig-up, or ascension step. The optimiser
- * never composes multi-step moves; the ceiling view answers compound-path
- * questions separately.
+ * "Atomic" = one kind of upgrade on one champion, taken as far as it goes.
+ * The optimiser never combines kinds; the ceiling view answers "what if I
+ * did everything to this champion" separately.
  *
  * Scope rules:
  * - Rank-up: R4→R5 only in v1 (R3 supported as input but no R3→R4 move yet)
  * - Sig-up: full jump to sig 200 (intermediate sig levels are too granular)
- * - Ascend: one level at a time up to A4, only for `ascendable: true` champions
+ * - Ascend: full jump to the top level, only for `ascendable: true` champions.
+ *   Scored one level at a time (+8%) it could never outrank R4→R5 (+19%),
+ *   though A0→A4 is worth +36% and A2→A4 about the same as the rank-up.
  */
 export function enumerateMoves(
   roster: ChampionState[],
@@ -61,13 +63,12 @@ export function enumerateMoves(
 
     // Ascend: only for ascendable champions
     if (champion.ascendable) {
-      const next = nextAscension(state.ascension);
-      if (next) {
+      if (state.ascension !== MAX_ASCENSION) {
         moves.push({
           kind: 'ascend',
           championId: state.championId,
           fromAscension: state.ascension,
-          toAscension: next,
+          toAscension: MAX_ASCENSION,
         });
       }
     }
@@ -189,41 +190,4 @@ export function optimise(
       return a.championName.localeCompare(b.championName);
     })
     .slice(0, topN);
-}
-
-export type MoveGroups = {
-  rankUps: ScoredMove[];
-  ascensions: ScoredMove[];
-  sigUps: ScoredMove[];
-  /** Rank-ups flagged ascend-first, kept apart from the ones to do now. */
-  deferredRankUps: ScoredMove[];
-};
-
-/**
- * The best moves for each kind of resource, each list ranked by prestige gain.
- *
- * Catalysts, ascension materials and sig stones can't be swapped for one
- * another, so a rank-up never competes with an ascension for the same spend.
- * On one shared list it always wins anyway: R4→R5 adds about 19% to a
- * champion and one ascension step 8%, so a roster with a dozen R4 champions
- * would never be shown an ascension. Moves that add no prestige are left out.
- */
-export function optimiseByKind(
-  roster: ChampionState[],
-  championLookup: Map<string, Champion>,
-  perGroup = 6,
-  overrides?: BHROverrideMap,
-): MoveGroups {
-  const gains = optimise(roster, championLookup, Infinity, overrides).filter(
-    (m) => m.top30Delta > 0,
-  );
-  const best = (keep: (m: ScoredMove) => boolean) =>
-    gains.filter(keep).slice(0, perGroup);
-
-  return {
-    rankUps: best((m) => m.move.kind === 'rank-up' && !m.deferRecommendation),
-    ascensions: best((m) => m.move.kind === 'ascend'),
-    sigUps: best((m) => m.move.kind === 'sig-up'),
-    deferredRankUps: best((m) => m.deferRecommendation === 'ascend-first'),
-  };
 }
