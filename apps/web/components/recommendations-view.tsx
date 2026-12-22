@@ -660,8 +660,10 @@ function PlanList({
   return (
     <div className="space-y-4">
       <p className="text-sm text-[var(--color-ink-soft)] max-w-2xl">
-        The next moves in order. Each step assumes the previous ones are
-        done — that&apos;s why the deltas can change vs. the Short-term list.
+        The next moves in order, taking turns between ranking up, ascending
+        and adding sig stones because each uses different materials. Each step
+        assumes the previous ones are done, so the gains can differ from the
+        Short-term list.
         Total expected prestige gain across these 10 steps:{' '}
         <span className="numeric font-medium text-[var(--color-marvel-editorial)]">
           {formatDelta(finalCumulative)}
