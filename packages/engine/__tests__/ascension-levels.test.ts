@@ -65,12 +65,15 @@ describe('in-game ratings captured 2026-12-22', () => {
     prestige: { rank5 },
   });
 
-  it('High Evolutionary R5 sig 200 A3 = 51,140, within one display step', () => {
+  it.each([
+    ['A3', 51140],
+    ['A4', 55230],
+  ] as const)('High Evolutionary R5 sig 200 %s = %i, within one display step', (asc, inGame) => {
     const predicted = calculateBHR(real('high-evolutionary', { '0': 30000, '200': 40600 }), {
-      ...at('A3'),
+      ...at(asc),
       championId: 'high-evolutionary',
     });
-    expect(Math.abs(predicted - 51140)).toBeLessThanOrEqual(10);
+    expect(Math.abs(predicted - inGame)).toBeLessThanOrEqual(10);
   });
 
   it('Doctor Doom (Doomsday) R4 sig 0 A1 = 26,970', () => {

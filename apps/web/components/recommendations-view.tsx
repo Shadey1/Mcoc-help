@@ -198,11 +198,6 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
         championLookup={championLookup}
       />
 
-      <p className="text-xs text-[var(--color-ink-soft)]">
-        A4 gains are estimates. They assume the same 8% per level as A1 to A3,
-        not yet checked in game.
-      </p>
-
       <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
         <h2 className="editorial-heading text-2xl">
           {mode === 'atomic'

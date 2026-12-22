@@ -171,7 +171,7 @@ export function ScalingChart({ rank5Sig0, rank5Sig200, ascendable }: ScalingChar
 
       <p className="text-xs text-[var(--color-ink-soft)] mt-2">
         BHR at each signature level by rank
-        {ascendable ? ', at maximum ascension (A4, estimated)' : ' (non-ascendable — A0 only)'}.
+        {ascendable ? ', at maximum ascension (A4)' : ' (non-ascendable — A0 only)'}.
         The curve is concave — sig 0&nbsp;→&nbsp;100 captures roughly two-thirds of the
         gain from sig 0&nbsp;→&nbsp;200.
       </p>

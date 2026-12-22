@@ -64,7 +64,7 @@ describe('computeCeilings — the long-term planning view', () => {
     expect(
       calculateBHR(blueMarvel, state('blue-marvel', 5, 200, 'A2')),
     ).toBe(47200);
-    // Two further 8% steps: 50980 (A3) → 55060 (A4, estimated).
+    // Two further 8% steps: 50980 (A3) → 55060 (A4).
     expect(bm!.ceilingBHR).toBe(55060);
 
     // Not currently in top-30

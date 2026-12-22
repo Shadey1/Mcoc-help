@@ -39,9 +39,8 @@ export default function PrestigePage() {
         <h1 className="editorial-heading text-3xl mb-2">Prestige table</h1>
         <p className="text-[var(--color-ink-soft)]">
           BHR at R5 sig 200 for every 7-star. Ascendable champs get A0 to
-          A4 columns (A4 is the ceiling); the rest just show A0. A4 is an
-          estimate: it assumes the same 8% per level as A1 to A3, not yet
-          checked in game. Sort, filter, search.
+          A4 columns (A4 is the ceiling); the rest just show A0. Sort, filter,
+          search.
         </p>
       </section>
 

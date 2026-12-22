@@ -325,7 +325,7 @@ For each owned champion (every R3+), compute:
 
 ```
 ceilingBHR = champion.prestige.rank5["200"] × ascensionMultMax
-           where ascensionMultMax = 1.3605 (A4, estimated) if ascendable else 1.00
+           where ascensionMultMax = 1.3605 (A4) if ascendable else 1.00
 
 prestigeDeltaIfMaxed = inTop30
                         ? (ceilingBHR - currentBHR) / 30
@@ -546,7 +546,7 @@ Captured 2026-05-06 from in-game prestige page.
 | A1 mult | 1.08 | IIM, Pavitr, all A1 champions |
 | A2 mult | 1.1664 | 1.08 × 1.08 (compounding). Per Kabam's 2026-08 ascension update: A2 now stacks on top of A1 rather than additively on base. Pre-change value was 1.16 (Lizard 46120/39760, Patriot, Maestro). Kabam quoted +0.5% prestige for A2 champs; actual ratio 1.1664/1.16 = 1.00552 (matches). |
 | A3 mult | 1.2597 | The 1.08 step continued. High Evolutionary R5 sig 200 A3 = 51,140 in game (2026-12-22), 51,150 predicted. |
-| A4 mult | 1.3605 | ESTIMATE: the 1.08 step continued again; not checked in game. |
+| A4 mult | 1.3605 | The 1.08 step continued. High Evolutionary R5 sig 200 A4 = 55,230 in game (2026-12-22), 55,240 predicted. |
 
 ### Sig curve normalised fractions
 
