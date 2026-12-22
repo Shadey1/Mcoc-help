@@ -302,7 +302,9 @@ Algorithm:
 3. Re-sort the roster, recompute top-30 average, derive `top30Delta`
 4. Apply deferral check: if move is R4→R5 on a champion with `ascendable: true` and current ascension == A0, flag `deferRecommendation: 'ascend-first'`
 5. Attach cost gates per §20
-6. Sort by `top30Delta` descending, return top 5-10
+6. Sort by `top30Delta` descending, return the biggest
+
+Only A0→A1 counts as an ascension move here. A2 and above are far harder to get than rank-up or sig materials, so they appear only in the ceiling view.
 
 ### 8.2 Ceiling view ("what's worth investing in?")
 

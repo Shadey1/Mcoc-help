@@ -5,7 +5,7 @@ import type {
   ChampionState,
   CostGate,
 } from './types.js';
-import { nextAscension } from './types.js';
+import { MAX_ASCENSION } from './types.js';
 import { calculateBHR, calculateCeilingBHR, type BHROverrideMap } from './bhr.js';
 import { getTop30Ids, top30Cutoff } from './prestige.js';
 import { costGatesFor } from './costs.js';
@@ -98,17 +98,13 @@ export function computeCeilings(
 function pathToMax(state: ChampionState, champion: Champion): AtomicMove[] {
   const moves: AtomicMove[] = [];
 
-  if (champion.ascendable) {
-    let from = state.ascension;
-    for (let to = nextAscension(from); to; to = nextAscension(from)) {
-      moves.push({
-        kind: 'ascend',
-        championId: state.championId,
-        fromAscension: from,
-        toAscension: to,
-      });
-      from = to;
-    }
+  if (champion.ascendable && state.ascension !== MAX_ASCENSION) {
+    moves.push({
+      kind: 'ascend',
+      championId: state.championId,
+      fromAscension: state.ascension,
+      toAscension: MAX_ASCENSION,
+    });
   }
 
   if (state.rank === 4) {

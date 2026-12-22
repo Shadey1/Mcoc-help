@@ -55,11 +55,12 @@ export function planSteps(
   for (let i = 0; i < targetSteps; i++) {
     // optimise() returns scored moves sorted by top30Delta desc, with
     // deferred and non-deferred mixed. We want the best non-deferred move
-    // with positive delta.
+    // with positive delta. Ask for all of them: with a cap, a roster with
+    // enough deferred rank-ups fills it and the plan ends early.
     const candidates = optimise(
       currentRoster,
       championLookup,
-      24,
+      Infinity,
       overrides,
     ).filter((m) => !m.deferRecommendation && m.top30Delta > 0);
 
