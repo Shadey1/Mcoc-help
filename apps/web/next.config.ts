@@ -24,6 +24,14 @@ const config: NextConfig = {
     // Don't follow symlinks so workspace packages resolve via their
     // package.json entry rather than walking into source files.
     config.resolve.symlinks = false;
+    // With symlinks off, the engine's path sits under node_modules, which
+    // webpack's build cache assumes never changes. Builds restored from cache
+    // (Cloudflare does this) then reuse old engine code: they fail on new
+    // exports, or ship stale numbers. Leave the engine out of that assumption.
+    config.snapshot = {
+      ...config.snapshot,
+      managedPaths: [/^(.+?[\\/]node_modules[\\/])(?!@prestige-tools)/],
+    };
     return config;
   },
 };
