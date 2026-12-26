@@ -63,6 +63,10 @@ export type { PlanStep } from './plan.js';
 // Ceiling view
 export { computeCeilings } from './ceiling.js';
 
+// Top-30 breakpoints
+export { computeBreakpoints } from './breakpoint.js';
+export type { Breakpoint, BreakpointTarget } from './breakpoint.js';
+
 // Cost gating
 export { costGatesFor, statePersistenceNoteFor } from './costs.js';
 
