@@ -132,7 +132,13 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
   const championLookup = new Map(champions.map((c) => [c.id, c]));
   // Defensive: drop states referencing champions not in the current seed
   const validStates = roster.champions.filter((s) => championLookup.has(s.championId));
-  const moves = optimise(validStates, championLookup, 12, overrides);
+  // Every move that raises prestige, biggest jump first. Capped per section
+  // below, so deferred rank-ups can't take slots from the main list.
+  const gains = optimise(validStates, championLookup, Infinity, overrides).filter(
+    (m) => m.top30Delta > 0,
+  );
+  const moves = gains.filter((m) => !m.deferRecommendation).slice(0, 12);
+  const deferredMoves = gains.filter((m) => m.deferRecommendation).slice(0, 6);
   // Multi-step plan: 10 greedy moves with cumulative delta. Computed
   // lazily — only when the user switches to the Plan tab.
   const plan: PlanStep[] =
@@ -246,6 +252,7 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
       {mode === 'atomic' && (
         <AtomicMovesList
           moves={moves}
+          deferredMoves={deferredMoves}
           relicMoves={relicMoves}
           relicCutoff={relicCutoff}
           championLookup={championLookup}
@@ -313,18 +320,20 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
 
 function AtomicMovesList({
   moves,
+  deferredMoves,
   relicMoves,
   relicCutoff,
   championLookup,
   onMoveDone,
 }: {
   moves: ScoredMove[];
+  deferredMoves: ScoredMove[];
   relicMoves: ScoredRelicMove[];
   relicCutoff: number;
   championLookup: Map<string, Champion>;
   onMoveDone: (move: ScoredMove) => void;
 }) {
-  if (moves.length === 0 && relicMoves.length === 0) {
+  if (moves.length === 0 && deferredMoves.length === 0 && relicMoves.length === 0) {
     return (
       <p className="text-[var(--color-ink-soft)] italic">
         No moves available. Your roster might be fully developed, or you may need
@@ -337,23 +346,17 @@ function AtomicMovesList({
   // Both sides expose a top30Delta on the same scale (change to total
   // prestige), so a single sort produces the correct ranked recommendation.
   const interleaved: InterleavedAtomicMove[] = [
-    ...moves
-      .filter((m) => !m.deferRecommendation)
-      .map((m): InterleavedAtomicMove => ({
-        kind: 'champion',
-        data: m,
-        top30Delta: m.top30Delta,
-      })),
+    ...moves.map((m): InterleavedAtomicMove => ({
+      kind: 'champion',
+      data: m,
+      top30Delta: m.top30Delta,
+    })),
     ...relicMoves.map((m): InterleavedAtomicMove => ({
       kind: 'relic',
       data: m,
       top30Delta: relicTop30Delta(m.beforeBHR, m.afterBHR, relicCutoff),
     })),
   ].sort((a, b) => b.top30Delta - a.top30Delta);
-
-  // Deferred section stays champion-only — relic moves don't have the
-  // ascend-first sequencing rule.
-  const deferredMoves = moves.filter((m) => m.deferRecommendation === 'ascend-first');
 
   return (
     <div className="space-y-8">
@@ -378,6 +381,7 @@ function AtomicMovesList({
         ))}
       </ol>
 
+      {/* Champion-only: relic moves don't have the ascend-first rule. */}
       {deferredMoves.length > 0 && (
         <section className="space-y-3 pt-4 border-t border-[var(--color-rule)]">
           <h3 className="editorial-heading text-lg text-[var(--color-ink-soft)]">
@@ -385,8 +389,7 @@ function AtomicMovesList({
           </h3>
           <p className="text-sm text-[var(--color-ink-soft)]">
             These rank-up moves are available, but you&apos;d capture more
-            prestige by ascending the champion first (A0 up to A4), then ranking
-            up. Not wrong to do them now if you&apos;ve given up on the
+            prestige by ascending the champion to A1 first, then ranking up. Not wrong to do them now if you&apos;ve given up on the
             ascension pulls — just suboptimal sequencing.
           </p>
           <ol className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 list-none p-0">

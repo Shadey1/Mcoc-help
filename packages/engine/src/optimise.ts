@@ -5,7 +5,6 @@ import type {
   Rank,
   ScoredMove,
 } from './types.js';
-import { nextAscension } from './types.js';
 import { calculateBHR, RANK_MULT, type BHROverrideMap } from './bhr.js';
 import { top30Sum } from './prestige.js';
 import { costGatesFor, statePersistenceNoteFor } from './costs.js';
@@ -13,14 +12,16 @@ import { costGatesFor, statePersistenceNoteFor } from './costs.js';
 /**
  * Enumerate every atomic move available from a roster.
  *
- * "Atomic" = a single rank-up, sig-up, or ascension step. The optimiser
- * never composes multi-step moves; the ceiling view answers compound-path
- * questions separately.
+ * "Atomic" = one kind of upgrade on one champion, taken as far as it goes.
+ * The optimiser never combines kinds; the ceiling view answers "what if I
+ * did everything to this champion" separately.
  *
  * Scope rules:
  * - Rank-up: R4→R5 only in v1 (R3 supported as input but no R3→R4 move yet)
  * - Sig-up: full jump to sig 200 (intermediate sig levels are too granular)
- * - Ascend: one level at a time up to A4, only for `ascendable: true` champions
+ * - Ascend: A0→A1 only, for `ascendable: true` champions. A2 and above are far
+ *   harder to get than rank-up or sig materials, so they belong to the
+ *   ceiling (Long-term) view, not a list of what to do next.
  */
 export function enumerateMoves(
   roster: ChampionState[],
@@ -61,13 +62,12 @@ export function enumerateMoves(
 
     // Ascend: only for ascendable champions
     if (champion.ascendable) {
-      const next = nextAscension(state.ascension);
-      if (next) {
+      if (state.ascension === 'A0') {
         moves.push({
           kind: 'ascend',
           championId: state.championId,
-          fromAscension: state.ascension,
-          toAscension: next,
+          fromAscension: 'A0',
+          toAscension: 'A1',
         });
       }
     }

@@ -5,13 +5,50 @@ import type {
   ChampionState,
   CostGate,
 } from './types.js';
-import { MAX_ASCENSION } from './types.js';
+import { ASCENSIONS, ascensionLevel, MAX_ASCENSION } from './types.js';
 
 /** Materials per ascension level, as shown in the December 2026 livestream. */
-const ASCENSION_COST: Partial<Record<Ascension, string>> = {
-  A3: '500 T2 Dust, 200 T3 Dust, 20 class tokens, 2 champion tokens',
-  A4: '500 T2 Dust, 500 T3 Dust, 30 class tokens, 2 champion tokens',
+const ASCENSION_COST: Partial<
+  Record<Ascension, { t2Dust: number; t3Dust: number; classTokens: number; championTokens: number }>
+> = {
+  A3: { t2Dust: 500, t3Dust: 200, classTokens: 20, championTokens: 2 },
+  A4: { t2Dust: 500, t3Dust: 500, classTokens: 30, championTokens: 2 },
 };
+
+/**
+ * Total materials between two ascension levels. A1 and A2 come from cluster
+ * pulls, so they are named rather than counted.
+ */
+function ascensionCost(from: Ascension, to: Ascension): string {
+  const clusters: Ascension[] = [];
+  const total = { t2Dust: 0, t3Dust: 0, classTokens: 0, championTokens: 0 };
+  for (const level of ASCENSIONS.slice(ascensionLevel(from) + 1, ascensionLevel(to) + 1)) {
+    const cost = ASCENSION_COST[level];
+    if (!cost) {
+      clusters.push(level);
+      continue;
+    }
+    total.t2Dust += cost.t2Dust;
+    total.t3Dust += cost.t3Dust;
+    total.classTokens += cost.classTokens;
+    total.championTokens += cost.championTokens;
+  }
+
+  const parts: string[] = [];
+  if (clusters.length > 0) {
+    const noun = clusters.length > 1 ? 'clusters' : 'cluster';
+    parts.push(`${clusters.join(' + ')} ${noun} (pulls req'd)`);
+  }
+  if (total.t2Dust > 0) {
+    parts.push(
+      `${total.t2Dust} T2 Dust`,
+      `${total.t3Dust} T3 Dust`,
+      `${total.classTokens} class tokens`,
+      `${total.championTokens} champion tokens`,
+    );
+  }
+  return parts.join(', ');
+}
 
 /**
  * Derive the cost gates for an atomic move. Each move can have multiple
@@ -47,10 +84,10 @@ export function costGatesFor(move: AtomicMove, champion: Champion): CostGate[] {
       return [
         {
           kind: 'ascension',
-          label: `Ascend ${move.fromAscension}→${move.toAscension}: ${
-            ASCENSION_COST[move.toAscension] ??
-            `${move.toAscension} cluster — pulls req'd`
-          }`,
+          label: `Ascend ${move.fromAscension}→${move.toAscension}: ${ascensionCost(
+            move.fromAscension,
+            move.toAscension,
+          )}`,
         },
       ];
   }
