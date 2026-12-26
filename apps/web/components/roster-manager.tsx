@@ -1,9 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
+  computeBreakpoints,
   computeCeilings,
+  type Breakpoint,
+  type BreakpointTarget,
   type Champion,
   type ChampionState,
   type Roster,
@@ -39,7 +42,7 @@ type SortColumn =
   | 'ceilingBHR'
   | 'headroomBHR'
   | 'prestigeDeltaIfMaxed'
-  | 'inTop30';
+  | 'breakpoint';
 type SortDirection = 'asc' | 'desc';
 
 /**
@@ -197,6 +200,17 @@ export function RosterManager({ champions }: RosterManagerProps) {
       ? computeCeilings(validRoster.champions, championLookup, undefined, overrides)
       : [];
 
+  // Memoised because a needs-sig row scans sig levels, and this component
+  // re-renders on every search keystroke.
+  const breakpoints = useMemo(() => {
+    const lookup = new Map(champions.map((c) => [c.id, c]));
+    return computeBreakpoints(
+      roster.champions.filter((s) => lookup.has(s.championId)),
+      lookup,
+      overrides,
+    );
+  }, [champions, roster, overrides]);
+
   function handleSort(column: SortColumn) {
     if (sortColumn === column) {
       setSortDirection((d) => (d === 'asc' ? 'desc' : 'asc'));
@@ -207,7 +221,6 @@ export function RosterManager({ champions }: RosterManagerProps) {
         'ceilingBHR',
         'headroomBHR',
         'prestigeDeltaIfMaxed',
-        'inTop30',
       ];
       setSortDirection(numericCols.includes(column) ? 'desc' : 'asc');
     }
@@ -228,8 +241,13 @@ export function RosterManager({ champions }: RosterManagerProps) {
         return (a.headroomBHR - b.headroomBHR) * dir;
       case 'prestigeDeltaIfMaxed':
         return (a.prestigeDeltaIfMaxed - b.prestigeDeltaIfMaxed) * dir;
-      case 'inTop30':
-        return (Number(a.inTop30) - Number(b.inTop30)) * dir;
+      case 'breakpoint':
+        return (
+          compareBreakpoints(
+            breakpoints.get(a.championId),
+            breakpoints.get(b.championId),
+          ) * dir
+        );
     }
   });
 
@@ -497,6 +515,15 @@ export function RosterManager({ champions }: RosterManagerProps) {
                     onSort={handleSort}
                   />
                   <SortableHeader
+                    column="breakpoint"
+                    label="Breaks top 30 at"
+                    align="center"
+                    title="Cheapest rank and ascension that beats your current #30, at current sig. Each row assumes no other changes."
+                    sortColumn={sortColumn}
+                    sortDirection={sortDirection}
+                    onSort={handleSort}
+                  />
+                  <SortableHeader
                     column="ceilingBHR"
                     label="Ceiling"
                     align="right"
@@ -516,14 +543,6 @@ export function RosterManager({ champions }: RosterManagerProps) {
                     column="prestigeDeltaIfMaxed"
                     label="Δ Prestige if maxed"
                     align="right"
-                    sortColumn={sortColumn}
-                    sortDirection={sortDirection}
-                    onSort={handleSort}
-                  />
-                  <SortableHeader
-                    column="inTop30"
-                    label="In top 30"
-                    align="center"
                     sortColumn={sortColumn}
                     sortDirection={sortDirection}
                     onSort={handleSort}
@@ -605,6 +624,15 @@ export function RosterManager({ champions }: RosterManagerProps) {
                           displayedBhr={entry.currentBHR}
                         />
                       </td>
+                      <td
+                        className={`p-3 text-center numeric whitespace-nowrap ${
+                          isUnconfirmed ? 'italic' : ''
+                        }`}
+                      >
+                        <BreakpointCell
+                          breakpoint={breakpoints.get(entry.championId)}
+                        />
+                      </td>
                       <td className="p-3 text-right numeric">
                         <span className="burst-on-hover">
                           {formatBHR(entry.ceilingBHR)}
@@ -625,9 +653,6 @@ export function RosterManager({ champions }: RosterManagerProps) {
                         {entry.prestigeDeltaIfMaxed > 0
                           ? formatDelta(entry.prestigeDeltaIfMaxed)
                           : '—'}
-                      </td>
-                      <td className="p-3 text-center">
-                        {entry.inTop30 ? '✓' : ''}
                       </td>
                       <td className="p-3">
                         <button
@@ -668,6 +693,72 @@ export function RosterManager({ champions }: RosterManagerProps) {
   );
 }
 
+/**
+ * Ascending order for the breakpoint column: routes (fewest steps, then
+ * biggest gain), needs-sig (least sig, then biggest gain), never, in top 30.
+ */
+function compareBreakpoints(
+  a: Breakpoint | undefined,
+  b: Breakpoint | undefined,
+): number {
+  const order = { routes: 0, 'needs-sig': 1, never: 2, 'in-top-30': 3 };
+  if (!a || !b) return Number(!a) - Number(!b);
+  if (a.kind === 'routes' && b.kind === 'routes') {
+    const [x, y] = [a.routes[0]!, b.routes[0]!];
+    return x.steps - y.steps || y.gain - x.gain;
+  }
+  if (a.kind === 'needs-sig' && b.kind === 'needs-sig') {
+    return a.target.sig - b.target.sig || b.target.gain - a.target.gain;
+  }
+  return order[a.kind] - order[b.kind];
+}
+
+function BreakpointCell({ breakpoint }: { breakpoint: Breakpoint | undefined }) {
+  if (!breakpoint || breakpoint.kind === 'never') {
+    return <span className="text-[var(--color-ink-soft)]">—</span>;
+  }
+  if (breakpoint.kind === 'in-top-30') {
+    return <span className="text-[var(--color-ink-soft)]">✓ In</span>;
+  }
+  if (breakpoint.kind === 'needs-sig') {
+    const { target } = breakpoint;
+    return (
+      <>
+        <strong>
+          R{target.rank} {target.ascension} sig ~{target.sig}
+        </strong>{' '}
+        <BreakpointGain target={target} />
+      </>
+    );
+  }
+  const [first, second] = breakpoint.routes;
+  return (
+    <>
+      <strong>
+        R{first!.rank} {first!.ascension}
+      </strong>{' '}
+      <BreakpointGain target={first!} />
+      {second && (
+        <div className="text-xs text-[var(--color-ink-soft)]">
+          or R{second.rank} {second.ascension} {formatGain(second.gain)}
+        </div>
+      )}
+    </>
+  );
+}
+
+function BreakpointGain({ target }: { target: BreakpointTarget }) {
+  return (
+    <span className="text-[var(--color-marvel-editorial)]">
+      {formatGain(target.gain)}
+    </span>
+  );
+}
+
+/** A breakpoint always gains something, so never show it as ±0. */
+function formatGain(gain: number): string {
+  return Math.round(gain) === 0 ? '<+1' : formatDelta(gain);
+}
 
 /**
  * Display + inline editor for a champion's rank/sig/ascension.
@@ -890,6 +981,7 @@ function SortableHeader({
   column,
   label,
   align,
+  title,
   sortColumn,
   sortDirection,
   onSort,
@@ -897,6 +989,7 @@ function SortableHeader({
   column: SortColumn;
   label: string;
   align: 'left' | 'right' | 'center';
+  title?: string;
   sortColumn: SortColumn;
   sortDirection: SortDirection;
   onSort: (column: SortColumn) => void;
@@ -914,6 +1007,7 @@ function SortableHeader({
       <button
         type="button"
         onClick={() => onSort(column)}
+        title={title}
         className={`hover:text-[var(--color-marvel-impact)] transition-colors ${
           active ? 'text-[var(--color-marvel-editorial)]' : ''
         }`}
