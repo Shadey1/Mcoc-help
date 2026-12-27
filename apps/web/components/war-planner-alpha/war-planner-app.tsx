@@ -41,6 +41,7 @@ import {
   setStrict,
   toggleKeyNode,
 } from './plan-model';
+import { trackEvent } from '../../lib/analytics';
 import { fetchShare } from '../../lib/share-client';
 import { fetchSharedBg } from '../../lib/share-bg-client';
 import { extractShareId } from '../war-share-input';
@@ -736,6 +737,7 @@ export function WarPlannerApp({ champions, season }: WarPlannerAppProps) {
       const filename = `bg${activeBg}-defence-${kind === 'map' ? 'map' : 'players'}.png`;
       const title = `BG${activeBg} defence — ${kind === 'map' ? 'map' : 'by player'}`;
       const delivery = await deliverPng(cv, filename, title);
+      trackEvent('war_plan_made', { tool: 'planner', method: 'image' });
       if (delivery.kind === 'modal') {
         setExportModal({ dataUrl: delivery.dataUrl, alt: title });
       }
@@ -1718,6 +1720,7 @@ function PlacementPanel({
     const txt = `BG${plan.bg} defence\n${lines.join('\n')}`;
     try {
       await navigator.clipboard.writeText(txt);
+      trackEvent('war_plan_made', { tool: 'planner', method: 'text' });
       setCopyStatus('copied');
     } catch {
       setCopyStatus('error');
@@ -1913,6 +1916,7 @@ function BattlegroupPanel({
     if (!planUrl) return;
     try {
       await navigator.clipboard.writeText(planUrl);
+      trackEvent('war_plan_made', { tool: 'planner', method: 'link' });
       setCopyStatus('copied');
     } catch {
       setCopyStatus('error');

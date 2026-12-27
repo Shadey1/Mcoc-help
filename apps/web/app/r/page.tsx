@@ -6,12 +6,13 @@ import { Suspense } from 'react';
 import type { Champion, ChampionState } from '@prestige-tools/engine';
 import {
   fetchShare,
+  loadLocalShares,
   recordLocalShare,
   type SharedRosterPayload,
 } from '../../lib/share-client';
 import { loadActiveChampions } from '../../lib/data-loader';
 import { saveRoster } from '../../lib/roster-storage';
-import { trackEvent } from '../../lib/analytics';
+import { trackEvent, trackSharedRosterOpened } from '../../lib/analytics';
 import { SharedRosterView } from '../../components/shared-roster-view';
 
 /**
@@ -127,9 +128,16 @@ function SharedRosterPageInner() {
       return;
     }
     fetchShare(id)
-      .then((payload) => setState({ phase: 'loaded', payload }))
+      .then((payload) => {
+        setState({ phase: 'loaded', payload });
+        // Only count other people's rosters: skip sync links and shares
+        // this device created.
+        if (!token && !loadLocalShares().some((s) => s.id === id)) {
+          trackSharedRosterOpened(id, payload.mode);
+        }
+      })
       .catch((err) => setState({ phase: 'error', message: (err as Error).message }));
-  }, [id, isDemo, champions]);
+  }, [id, token, isDemo, champions]);
 
   // Live shares — silently re-fetch when the recipient brings the tab back
   // into focus so the "synced X ago" stays honest. Snapshots never change,

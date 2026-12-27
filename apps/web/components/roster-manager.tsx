@@ -14,7 +14,7 @@ import {
 import { loadRoster, saveRoster } from '../lib/roster-storage';
 import { formatBHR, formatDelta } from '../lib/format';
 import { useBHROverrides } from '../lib/bhr-overrides-context';
-import { trackEvent } from '../lib/analytics';
+import { trackEvent, trackRosterUpdated } from '../lib/analytics';
 import { useLiveShareSync } from '../lib/use-live-share-sync';
 import { useInboundShareSync } from '../lib/use-inbound-share-sync';
 import { RosterPicker } from './roster-picker';
@@ -132,6 +132,7 @@ export function RosterManager({ champions }: RosterManagerProps) {
       champions: [...prev.champions.filter((s) => s.championId !== state.championId), state],
     }));
     if (wasEmpty) trackEvent('roster_built', { method: 'manual' });
+    else trackRosterUpdated('add');
   }
 
   function handleBulkImport(
@@ -145,7 +146,10 @@ export function RosterManager({ champions }: RosterManagerProps) {
       const kept = prev.champions.filter((s) => !incomingIds.has(s.championId));
       return { champions: [...kept, ...states] };
     });
-    if (wasEmpty && states.length > 0) trackEvent('roster_built', { method });
+    if (states.length > 0) {
+      if (wasEmpty) trackEvent('roster_built', { method });
+      else trackRosterUpdated('bulk');
+    }
     scrollToRoster();
   }
 
@@ -153,6 +157,7 @@ export function RosterManager({ champions }: RosterManagerProps) {
     setRoster((prev) => ({
       champions: prev.champions.filter((s) => s.championId !== championId),
     }));
+    trackRosterUpdated('remove');
   }
 
   /**
@@ -166,6 +171,7 @@ export function RosterManager({ champions }: RosterManagerProps) {
         s.championId === championId ? { ...s, stateConfirmed: true } : s,
       ),
     }));
+    trackRosterUpdated('edit');
     markRecentlyEdited(championId);
   }
 
@@ -187,6 +193,7 @@ export function RosterManager({ champions }: RosterManagerProps) {
     }));
     setEditingChampionId(null);
     markRecentlyEdited(championId);
+    trackRosterUpdated('edit');
   }
 
   function handleClear() {

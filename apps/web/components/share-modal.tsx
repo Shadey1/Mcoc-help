@@ -89,7 +89,7 @@ export function ShareModal({ open, onClose, roster }: ShareModalProps) {
     try {
       await navigator.clipboard.writeText(url);
       setCopied(which);
-      trackEvent('share_clicked');
+      trackEvent('share_clicked', { link: which });
       setTimeout(() => setCopied(null), 2000);
     } catch {
       // Clipboard API can fail in some browsers / contexts — fall back to selecting
@@ -99,7 +99,7 @@ export function ShareModal({ open, onClose, roster }: ShareModalProps) {
         input.select();
         document.execCommand('copy');
         setCopied(which);
-        trackEvent('share_clicked');
+        trackEvent('share_clicked', { link: which });
         setTimeout(() => setCopied(null), 2000);
       }
     }

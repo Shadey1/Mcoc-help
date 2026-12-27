@@ -214,11 +214,13 @@ export default function RootLayout({
         </BHROverridesProvider>
         <BackToTop />
         {/* Umami: cookieless analytics. No PII; no consent banner needed.
-            Self-traffic excluded via localStorage["umami.disabled"]="1". */}
+            Self-traffic excluded via localStorage["umami.disabled"]="1".
+            Query strings are not recorded: sync links carry a write token. */}
         <Script
           defer
           src="https://cloud.umami.is/script.js"
           data-website-id="a0f89c67-f296-4fb2-9920-7b8187d8a15f"
+          data-exclude-search="true"
           strategy="afterInteractive"
         />
       </body>

@@ -8,6 +8,7 @@ import {
   type WarAssignment,
   type WarResult,
 } from '@prestige-tools/engine';
+import { trackEvent } from '../lib/analytics';
 
 /**
  * Two-button export row: copies the placements to the clipboard either as a
@@ -60,6 +61,7 @@ export function WarPlacementExport({
       );
       await navigator.clipboard.writeText(markdown);
       flashToast('Copied as text · paste into Discord');
+      trackEvent('war_plan_made', { tool: 'diversity', method: 'text' });
     } catch {
       flashToast('Copy blocked by browser — try the image button instead');
     } finally {
@@ -94,6 +96,7 @@ export function WarPlacementExport({
         downloadBlob(blob, `${bgLabel.toLowerCase()}-placements.png`);
         flashToast('Image saved as download — clipboard image not supported');
       }
+      trackEvent('war_plan_made', { tool: 'diversity', method: 'image' });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Render failed';
       flashToast(`Couldn't build image: ${msg}`);

@@ -22,7 +22,7 @@ import { loadRelics, type RelicStateBundle } from '../lib/relics-storage';
 import { formatBHR, formatDelta } from '../lib/format';
 import { useBHROverrides } from '../lib/bhr-overrides-context';
 import { useRelicOverrides } from '../lib/relic-overrides-context';
-import { trackEvent } from '../lib/analytics';
+import { trackRecommendationViewed, trackRosterUpdated } from '../lib/analytics';
 import { ChampionPortrait } from './champion-portrait';
 import { AddToRosterModal } from './add-to-roster-modal';
 import { RosterSummary } from './roster-summary';
@@ -88,7 +88,7 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
       !recordedViewRef.current
     ) {
       recordedViewRef.current = true;
-      trackEvent('recommendation_viewed');
+      trackRecommendationViewed(roster.champions.length);
     }
   }, [hydrated, roster.champions.length]);
 
@@ -158,6 +158,8 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
     setRoster(newRoster);
     saveRoster(newRoster);
 
+    trackRosterUpdated('move_done');
+
     const description = describeMove(move);
     setToast({
       message: `${move.championName}: ${description} — done.`,
@@ -188,6 +190,7 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
     setRoster(newRoster);
     saveRoster(newRoster);
     setAddingChampion(null);
+    trackRosterUpdated('add');
     // Toast with undo — same pattern as marking moves done
     setToast({
       message: `Added ${championName} (R${state.rank} sig ${state.sig} ${state.ascension}). Undo?`,
