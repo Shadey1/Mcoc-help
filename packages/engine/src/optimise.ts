@@ -5,6 +5,7 @@ import type {
   Rank,
   ScoredMove,
 } from './types.js';
+import { nextAscension } from './types.js';
 import { calculateBHR, RANK_MULT, type BHROverrideMap } from './bhr.js';
 import { top30Sum } from './prestige.js';
 import { costGatesFor, statePersistenceNoteFor } from './costs.js';
@@ -19,9 +20,11 @@ import { costGatesFor, statePersistenceNoteFor } from './costs.js';
  * Scope rules:
  * - Rank-up: R4→R5 only in v1 (R3 supported as input but no R3→R4 move yet)
  * - Sig-up: full jump to sig 200 (intermediate sig levels are too granular)
- * - Ascend: A0→A1 only, for `ascendable: true` champions. A2 and above are far
- *   harder to get than rank-up or sig materials, so they belong to the
- *   ceiling (Long-term) view, not a list of what to do next.
+ * - Ascend: the next level only, for `ascendable: true` champions. A jump of
+ *   several levels is a long-term goal, because A2 and above are far harder to
+ *   get than rank-up or sig materials. The next level has to be offered at
+ *   every stage, though: once a top 30 is mostly R5 and ascended, it is nearly
+ *   the only move left that adds prestige.
  */
 export function enumerateMoves(
   roster: ChampionState[],
@@ -62,12 +65,13 @@ export function enumerateMoves(
 
     // Ascend: only for ascendable champions
     if (champion.ascendable) {
-      if (state.ascension === 'A0') {
+      const next = nextAscension(state.ascension);
+      if (next) {
         moves.push({
           kind: 'ascend',
           championId: state.championId,
-          fromAscension: 'A0',
-          toAscension: 'A1',
+          fromAscension: state.ascension,
+          toAscension: next,
         });
       }
     }
@@ -189,4 +193,9 @@ export function optimise(
       return a.championName.localeCompare(b.championName);
     })
     .slice(0, topN);
+}
+
+/** Whether a move adds at least 1 prestige once rounded, as the UI shows it. */
+export function addsPrestige(move: ScoredMove): boolean {
+  return Math.round(move.top30Delta) >= 1;
 }

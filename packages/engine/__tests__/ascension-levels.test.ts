@@ -31,15 +31,15 @@ const at = (ascension: ChampionState['ascension']): ChampionState => ({
 });
 
 describe('ascension levels A3 and A4', () => {
-  it('offers only A0→A1 as a next move; higher levels are long-term', () => {
+  it('offers the next level at every stage, and nothing at A4', () => {
     expect(nextAscension('A2')).toBe('A3');
     expect(nextAscension('A4')).toBeNull();
-    expect(enumerateMoves([at('A0')], lookup)).toEqual([
-      { kind: 'ascend', championId: 'test', fromAscension: 'A0', toAscension: 'A1' },
-    ]);
-    for (const level of ['A1', 'A2', 'A3', 'A4'] as const) {
-      expect(enumerateMoves([at(level)], lookup)).toEqual([]);
+    for (const [from, to] of [['A0', 'A1'], ['A1', 'A2'], ['A2', 'A3'], ['A3', 'A4']] as const) {
+      expect(enumerateMoves([at(from)], lookup)).toEqual([
+        { kind: 'ascend', championId: 'test', fromAscension: from, toAscension: to },
+      ]);
     }
+    expect(enumerateMoves([at('A4')], lookup)).toEqual([]);
   });
 
   it('labels the total ascension cost to the ceiling', () => {

@@ -54,7 +54,7 @@ export {
 } from './prestige.js';
 
 // Atomic moves view
-export { enumerateMoves, applyMove, optimise } from './optimise.js';
+export { addsPrestige, enumerateMoves, applyMove, optimise } from './optimise.js';
 
 // Multi-step plan (atomic moves sequenced)
 export { planSteps } from './plan.js';

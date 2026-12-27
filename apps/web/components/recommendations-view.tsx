@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
+  addsPrestige,
   applyMove,
   computeCeilings,
   enumerateRelicMoves,
@@ -135,7 +136,7 @@ export function RecommendationsView({ champions }: RecommendationsViewProps) {
   // Every move that raises prestige, biggest jump first. Capped per section
   // below, so deferred rank-ups can't take slots from the main list.
   const gains = optimise(validStates, championLookup, Infinity, overrides).filter(
-    (m) => m.top30Delta > 0,
+    addsPrestige,
   );
   const moves = gains.filter((m) => !m.deferRecommendation).slice(0, 12);
   const deferredMoves = gains.filter((m) => m.deferRecommendation).slice(0, 6);
