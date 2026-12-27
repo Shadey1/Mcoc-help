@@ -32,7 +32,7 @@ function makeState(
   championId: string,
   rank: 3 | 4 | 5,
   sig: number,
-  ascension: 'A0' | 'A1' | 'A2',
+  ascension: ChampionState['ascension'],
 ): ChampionState {
   return {
     championId,
@@ -119,6 +119,32 @@ describe('planSteps — greedy multi-step planner', () => {
     const plan = planSteps(states, lookup, 10);
     expect(plan).toHaveLength(10);
     expect(plan[0]!.move.move.kind).toBe('ascend');
+  });
+
+  it('fills the plan for a developed roster: top 30 all R5 and A2, bench at R4', () => {
+    // Dave's roster, 2026-12-27: rank-ups barely reach the cutoff, so with
+    // ascensions above A1 hidden the plan came back nearly empty.
+    const champions = Array.from({ length: 60 }, (_, i) =>
+      makeChampion(`c${i}`, `Champ${i}`, 'Tech', 30000, 40000, true),
+    );
+    const states = champions.map((c, i) => makeState(c.id, i < 30 ? 5 : 4, 200, 'A2'));
+    const lookup = new Map(champions.map((c) => [c.id, c]));
+
+    const plan = planSteps(states, lookup, 10);
+    expect(plan).toHaveLength(10);
+    expect(plan[0]!.move.move).toMatchObject({ kind: 'ascend', fromAscension: 'A2', toAscension: 'A3' });
+    expect(plan.every((s) => s.move.top30Delta > 100)).toBe(true);
+  });
+
+  it('leaves out moves that round to no prestige', () => {
+    // R4→R5 lands 10 BHR over the cutoff: +0.33, shown as ±0.
+    const champions = Array.from({ length: 30 }, (_, i) =>
+      makeChampion(`c${i}`, `Champ${i}`, 'Tech', 30000, 40000, false),
+    );
+    champions.push(makeChampion('edge', 'Edge', 'Tech', 30010, 40010, false));
+    const states = champions.map((c) => makeState(c.id, c.id === 'edge' ? 4 : 5, 200, 'A0'));
+    const lookup = new Map(champions.map((c) => [c.id, c]));
+    expect(planSteps(states, lookup, 5)).toEqual([]);
   });
 
   it('stops early when no positive-delta non-deferred move exists', () => {

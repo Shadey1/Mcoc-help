@@ -84,9 +84,9 @@ export default function AboutPage() {
         <p>
           <strong>Short-term plan</strong> answers &ldquo;what should I do
           next?&rdquo; — the biggest prestige jumps within reach (rank up, sig up to
-          200, ascend to A1), ranked by the prestige delta to your top-30. A2
-          and above are much harder to get, so they count in the Long-term plan
-          instead. Cost gates labelled so
+          200, ascend one level), ranked by the prestige delta to your
+          top-30. Going several ascension levels at once is a Long-term plan
+          goal. Cost gates labelled so
           you can match against what you actually have. Click <strong>I&apos;ve done
           this</strong> on any move to mark it complete and watch the list refresh.
         </p>

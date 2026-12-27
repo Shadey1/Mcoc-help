@@ -3,7 +3,7 @@ import type {
   ChampionState,
   ScoredMove,
 } from './types.js';
-import { applyMove, optimise } from './optimise.js';
+import { addsPrestige, applyMove, optimise } from './optimise.js';
 import type { BHROverrideMap } from './bhr.js';
 
 /**
@@ -62,7 +62,7 @@ export function planSteps(
       championLookup,
       Infinity,
       overrides,
-    ).filter((m) => !m.deferRecommendation && m.top30Delta > 0);
+    ).filter((m) => !m.deferRecommendation && addsPrestige(m));
 
     if (candidates.length === 0) break;
 

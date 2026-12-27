@@ -304,7 +304,7 @@ Algorithm:
 5. Attach cost gates per §20
 6. Sort by `top30Delta` descending, return the biggest
 
-Only A0→A1 counts as an ascension move here. A2 and above are far harder to get than rank-up or sig materials, so they appear only in the ceiling view.
+An ascension move is always the next single level. Multi-level jumps appear only in the ceiling view, because A2 and above are far harder to get than rank-up or sig materials. Don't cap the next level: once a top 30 is mostly R5 and ascended, it is nearly the only move that adds prestige.
 
 ### 8.2 Ceiling view ("what's worth investing in?")
 
