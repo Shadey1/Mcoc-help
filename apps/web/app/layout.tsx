@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import Script from 'next/script';
-import { Fraunces, Libre_Franklin, JetBrains_Mono, Bungee } from 'next/font/google';
+import './fonts.css';
 import './globals.css';
 import { BHROverridesProvider } from '../lib/bhr-overrides-context';
 import { RelicOverridesProvider } from '../lib/relic-overrides-context';
@@ -17,30 +17,14 @@ const themeInit = `(function(){try{var t=localStorage.getItem('mcoc-theme');if(t
 // Editorial almanack typography per architecture-v5 §10.
 // Fraunces for display, Libre Franklin for body, JetBrains Mono for numerics,
 // Bungee strictly for the burst moment on top recommendations.
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-fraunces',
-  weight: ['400', '500', '600', '700'],
-});
-const libreFranklin = Libre_Franklin({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-libre-franklin',
-  weight: ['400', '500', '600'],
-});
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-jetbrains-mono',
-  weight: ['400', '500'],
-});
-const bungee = Bungee({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-bungee',
-  weight: ['400'],
-});
+// Declared in fonts.css from files in public/fonts. Only the latin subsets are
+// preloaded; the browser fetches the others if a page needs them.
+const preloadedFonts = [
+  '/fonts/fraunces-latin.woff2',
+  '/fonts/libre-franklin-latin.woff2',
+  '/fonts/jetbrains-mono-latin.woff2',
+  '/fonts/bungee-latin.woff2',
+];
 
 export const metadata: Metadata = {
   title: 'MCOC Prestige Tools',
@@ -72,12 +56,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${libreFranklin.variable} ${jetbrainsMono.variable} ${bungee.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {preloadedFonts.map((href) => (
+          <link
+            key={href}
+            rel="preload"
+            href={href}
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        ))}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
