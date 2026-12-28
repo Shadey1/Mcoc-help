@@ -93,6 +93,11 @@ export async function updateShare(
     champions?: ChampionState[];
     label?: string;
     mode?: ShareMode;
+    /**
+     * The version this device last synced. Lets the server spot that it is
+     * reading an old copy, so it doesn't skip a real change as "unchanged".
+     */
+    lastSyncedAt?: string;
   },
 ): Promise<UpdateShareResponse> {
   const res = await fetch(`/api/share/${encodeURIComponent(id)}`, {

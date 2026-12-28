@@ -2,7 +2,7 @@
  * Roster share API — retrieve, update, delete.
  *
  * GET    /api/share/<id>                            → returns stored share (sans deleteToken)
- * PUT    /api/share/<id>                            → live-share update; body { token, champions?, label?, mode? }
+ * PUT    /api/share/<id>                            → live-share update; body { token, champions?, label?, mode?, lastSyncedAt? }
  * DELETE /api/share/<id>?token=<deleteToken>        → removes the share
  *
  * The deleteToken acts as both delete-auth and write-auth: the owner gets
@@ -211,13 +211,21 @@ export const onRequestPut: PagesFunction<Env> = async ({ params, env, request })
     nextMode = body.mode as ShareMode;
   }
 
+  // KV can serve an old copy for a minute or so after a write. Comparing with
+  // one could skip a real change (edit, then undo), so only trust the copy when
+  // it is at least as new as the version the client last synced. A client that
+  // doesn't say gets a write.
+  const clientSyncedAt =
+    typeof body.lastSyncedAt === 'string' ? Date.parse(body.lastSyncedAt) : NaN;
+
   const now = new Date();
   const unchanged =
     nextLabel === existing.label &&
     nextMode === (existing.mode ?? 'snapshot') &&
     JSON.stringify(nextChampions) === JSON.stringify(existing.champions);
   const lastSyncedAt = existing.lastSyncedAt ?? existing.createdAt;
-  if (unchanged && now.getTime() - Date.parse(lastSyncedAt) < UNCHANGED_REFRESH_MS) {
+  const copyIsCurrent = Date.parse(lastSyncedAt) >= clientSyncedAt;
+  if (unchanged && copyIsCurrent && now.getTime() - Date.parse(lastSyncedAt) < UNCHANGED_REFRESH_MS) {
     return jsonResponse({
       id,
       mode: nextMode,

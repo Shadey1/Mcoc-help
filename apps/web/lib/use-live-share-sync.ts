@@ -126,6 +126,7 @@ async function syncAllLiveShares(
       try {
         const result = await updateShare(entry.id, entry.deleteToken, {
           champions,
+          lastSyncedAt: entry.lastSyncedAt ?? entry.createdAt,
         });
         touchLocalShareSync(entry.id, result.lastSyncedAt);
         lastPushedJSONRef.current = json;

@@ -191,12 +191,10 @@ export function WarPlanner({ champions }: { champions: Champion[] }) {
     const config = loadWarConfig();
     const localShares = loadLocalShares();
     if (localShares.length === 0) return;
-    const ownTokens = new Map(
-      localShares
-        .filter((e) => e.mode === 'live')
-        .map((e) => [e.id, e.deleteToken] as const),
+    const ownShares = new Map(
+      localShares.filter((e) => e.mode === 'live').map((e) => [e.id, e] as const),
     );
-    if (ownTokens.size === 0) return;
+    if (ownShares.size === 0) return;
     const roster = loadRoster();
     if (roster.champions.length === 0) return;
 
@@ -204,14 +202,17 @@ export function WarPlanner({ champions }: { champions: Champion[] }) {
     for (const bgRows of config.bgs) {
       for (const row of bgRows) {
         const id = extractShareId(row.url);
-        if (id && ownTokens.has(id)) ownedIdsInBgs.add(id);
+        if (id && ownShares.has(id)) ownedIdsInBgs.add(id);
       }
     }
     if (ownedIdsInBgs.size === 0) return;
 
     for (const id of ownedIdsInBgs) {
-      const token = ownTokens.get(id)!;
-      updateShare(id, token, { champions: roster.champions })
+      const entry = ownShares.get(id)!;
+      updateShare(id, entry.deleteToken, {
+        champions: roster.champions,
+        lastSyncedAt: entry.lastSyncedAt ?? entry.createdAt,
+      })
         .then((res) => touchLocalShareSync(id, res.lastSyncedAt))
         .catch(() => {
           // Best-effort — the next /roster edit will retry.
