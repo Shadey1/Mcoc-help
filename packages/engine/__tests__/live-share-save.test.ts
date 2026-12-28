@@ -23,8 +23,9 @@ const context = (body?: unknown): never =>
     }),
   }) as never;
 
+const CREATED = '2026-12-28T11:00:00.000Z';
 const save = (changes: Record<string, unknown>, token = TOKEN) =>
-  onRequestPut(context({ token, ...changes }));
+  onRequestPut(context({ token, lastSyncedAt: CREATED, ...changes }));
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
@@ -75,6 +76,22 @@ describe('live-share saves', () => {
     vi.setSystemTime('2026-12-29T11:00:00Z');
     await save({ champions: [champ(20)] });
     await save({ champions: [champ(20)] });
+    expect(put).toHaveBeenCalledTimes(1);
+  });
+
+  it('saves an undone change when KV still serves the old copy', async () => {
+    const oldCopy = store.get(`share:${ID}`)!;
+    const first = (await (await save({ champions: [champ(40)] })).json()) as {
+      lastSyncedAt: string;
+    };
+    store.set(`share:${ID}`, oldCopy);
+    vi.setSystemTime('2026-12-28T12:00:15Z');
+    await save({ champions: [champ(20)], lastSyncedAt: first.lastSyncedAt });
+    expect(put).toHaveBeenCalledTimes(2);
+  });
+
+  it('writes when the client does not say what it last synced', async () => {
+    await save({ champions: [champ(20)], lastSyncedAt: undefined });
     expect(put).toHaveBeenCalledTimes(1);
   });
 
