@@ -29,10 +29,16 @@ const MAX_CHAMPIONS = 500;
 const MIN_CHAMPIONS = 1;
 const MAX_CHAMPION_ID_LEN = 200;
 
-// PUT rate limit — separate from POST. Live shares debounce client-side
-// (~10s window), so a heavy editor at one save/min stays well under this.
-const PUT_RATE_LIMIT_HOUR = 120;
-const PUT_RATE_LIMIT_DAY = 1440;
+// Live-save limit, per share. The count lives inside the share record so it
+// costs no KV writes of its own: the free plan allows only 1,000 a day for the
+// whole account, and separate counter keys made every save cost three.
+// Clients debounce saves to one per 10s, so normal editing stays under this.
+const SAVE_LIMIT_HOUR = 120;
+const HOUR_MS = 60 * 60 * 1000;
+
+// An unchanged save is skipped, except once a day so that the expiry and the
+// "synced" time still move forward for a share that is in use.
+const UNCHANGED_REFRESH_MS = 24 * HOUR_MS;
 
 const VALID_RANKS = new Set([3, 4, 5, 6]);
 const VALID_ASCENSIONS = new Set(['A0', 'A1', 'A2', 'A3', 'A4']);
@@ -55,6 +61,8 @@ type StoredShare = {
   expiresAt: string;
   lastSyncedAt?: string;
   deleteToken: string;
+  /** Saves made in the current clock hour. Never returned to clients. */
+  saves?: { hour: number; count: number };
 };
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -73,41 +81,6 @@ function jsonResponse(body: unknown, status = 200): Response {
 
 function errorResponse(message: string, status = 400): Response {
   return jsonResponse({ error: message }, status);
-}
-
-async function checkPutRateLimit(
-  env: Env,
-  ip: string,
-): Promise<{ ok: true } | { ok: false; reason: string }> {
-  const hourKey = `rl:put:hr:${ip}:${Math.floor(Date.now() / (60 * 60 * 1000))}`;
-  const dayKey = `rl:put:dy:${ip}:${Math.floor(Date.now() / (24 * 60 * 60 * 1000))}`;
-  try {
-    const [hourCount, dayCount] = await Promise.all([
-      env.ROSTERS.get(hourKey),
-      env.ROSTERS.get(dayKey),
-    ]);
-    const hourN = hourCount ? parseInt(hourCount, 10) : 0;
-    const dayN = dayCount ? parseInt(dayCount, 10) : 0;
-    if (hourN >= PUT_RATE_LIMIT_HOUR) {
-      return {
-        ok: false,
-        reason: `rate limit: ${PUT_RATE_LIMIT_HOUR} live-share updates per hour exceeded`,
-      };
-    }
-    if (dayN >= PUT_RATE_LIMIT_DAY) {
-      return {
-        ok: false,
-        reason: `rate limit: ${PUT_RATE_LIMIT_DAY} live-share updates per day exceeded`,
-      };
-    }
-    await Promise.all([
-      env.ROSTERS.put(hourKey, String(hourN + 1), { expirationTtl: 60 * 60 + 60 }),
-      env.ROSTERS.put(dayKey, String(dayN + 1), { expirationTtl: 24 * 60 * 60 + 60 }),
-    ]);
-    return { ok: true };
-  } catch {
-    return { ok: true };
-  }
 }
 
 function validateChampions(value: unknown): { ok: true; champions: ChampionState[] } | { ok: false; error: string } {
@@ -163,8 +136,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env }) => {
     return errorResponse('stored share is corrupt', 500);
   }
 
-  // Don't return the delete token to recipients
-  const { deleteToken: _, ...publicShare } = parsed;
+  // Don't return the delete token or the save counter to recipients
+  const { deleteToken: _, saves: _saves, ...publicShare } = parsed;
 
   // Legacy entries pre-date the mode/lastSyncedAt fields. Surface stable
   // defaults so the client doesn't need to special-case them.
@@ -185,12 +158,6 @@ export const onRequestPut: PagesFunction<Env> = async ({ params, env, request })
   const contentLength = parseInt(request.headers.get('content-length') ?? '0', 10);
   if (contentLength > MAX_PAYLOAD_BYTES) {
     return errorResponse(`payload too large (max ${MAX_PAYLOAD_BYTES} bytes)`, 413);
-  }
-
-  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
-  const rateCheck = await checkPutRateLimit(env, ip);
-  if (!rateCheck.ok) {
-    return errorResponse(rateCheck.reason, 429);
   }
 
   let raw: unknown;
@@ -245,6 +212,29 @@ export const onRequestPut: PagesFunction<Env> = async ({ params, env, request })
   }
 
   const now = new Date();
+  const unchanged =
+    nextLabel === existing.label &&
+    nextMode === (existing.mode ?? 'snapshot') &&
+    JSON.stringify(nextChampions) === JSON.stringify(existing.champions);
+  const lastSyncedAt = existing.lastSyncedAt ?? existing.createdAt;
+  if (unchanged && now.getTime() - Date.parse(lastSyncedAt) < UNCHANGED_REFRESH_MS) {
+    return jsonResponse({
+      id,
+      mode: nextMode,
+      lastSyncedAt,
+      expiresAt: existing.expiresAt,
+    });
+  }
+
+  const hour = Math.floor(now.getTime() / HOUR_MS);
+  const savesThisHour = existing.saves?.hour === hour ? existing.saves.count : 0;
+  if (savesThisHour >= SAVE_LIMIT_HOUR) {
+    return errorResponse(
+      `rate limit: ${SAVE_LIMIT_HOUR} live-share updates per hour exceeded`,
+      429,
+    );
+  }
+
   const expiresAt = new Date(now.getTime() + SHARE_TTL_SECONDS * 1000);
   const updated: StoredShare = {
     label: nextLabel,
@@ -254,6 +244,7 @@ export const onRequestPut: PagesFunction<Env> = async ({ params, env, request })
     expiresAt: expiresAt.toISOString(),
     lastSyncedAt: now.toISOString(),
     deleteToken: existing.deleteToken,
+    saves: { hour, count: savesThisHour + 1 },
   };
 
   try {
