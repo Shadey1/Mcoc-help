@@ -57,12 +57,12 @@
      own token so a designer knob later stays scoped. */
   --war-map-bg: #fbfaf6;
 
-  /* Typography — next/font injects --font-* CSS variables; we point our
-     semantic names at them. Generic fallback chain in case fonts fail to load. */
-  --font-display: var(--font-fraunces), "Fraunces", "Georgia", serif;
-  --font-body: var(--font-libre-franklin), "Libre Franklin", "Inter", system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", "SF Mono", "Consolas", monospace;
-  --font-burst: var(--font-bungee), "Bungee", "Impact", sans-serif;
+  /* Typography — the faces and their size-matched "… Fallback" partners are
+     declared in fonts.css. Generic fallback chain in case fonts fail to load. */
+  --font-display: "Fraunces", "Fraunces Fallback", "Georgia", serif;
+  --font-body: "Libre Franklin", "Libre Franklin Fallback", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", "SF Mono", "Consolas", monospace;
+  --font-burst: "Bungee", "Bungee Fallback", "Impact", sans-serif;
 }
 
 /* ─── Dark mode ──────────────────────────────────────────────────
